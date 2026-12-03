@@ -90,6 +90,7 @@ test("the garden provides walking, discovery, projects and an accessible text fa
   assert.match(html, /id="garden-counter"[^>]*aria-live="polite"/);
   assert.match(html, /id="garden-list"[^>]*aria-labelledby="garden-list-title"/);
   assert.doesNotMatch(html, /garden-view-toggle|View as list/i);
+  assert.doesNotMatch(html, /garden-expand-button|garden-collapse-button|garden-zones|Expand garden|garden-zone-list/);
   assert.match(gardenSource, /list\.classList\.add\("visually-hidden"\)/);
   assert.match(gardenSource, /list\.classList\.remove\("visually-hidden"\)/);
   assert.equal((html.match(/data-move="(?:up|down|left|right)"/g) ?? []).length, 4);
@@ -104,7 +105,15 @@ test("the garden provides walking, discovery, projects and an accessible text fa
   assert.doesNotMatch(gardenSource, /localStorage|\.innerHTML\s*=|\beval\s*\(/);
   assert.match(styles, /\.garden-dpad button \{ min-width: 48px; min-height: 48px/);
   assert.match(styles, /\.garden-heading p:last-child[^}]*font-size: 17px/s);
-  assert.match(styles, /\.garden-zone-list li[^}]*font: 14px/s);
+  assert.doesNotMatch(styles, /garden-zone-list|garden-layout\.is-expanded/);
+  assert.match(html, /class="footer-snowfall" aria-hidden="true"/);
+  const snowfallMarkup = html.match(/<div class="footer-snowfall"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  assert.equal((snowfallMarkup.match(/<i><\/i>/g) ?? []).length, 16, "footer snowfall has a sparse set of flakes");
+  assert.match(styles, /@keyframes footer-snow-fall/);
+  assert.match(styles, /\.footer-snowfall i \{[^}]*animation: footer-snow-fall/s);
+  assert.doesNotMatch(html, /footer-snowdrift/);
+  assert.doesNotMatch(styles, /footer-snowdrift/);
+  assert.match(styles, /\.footer-snowfall i \{ top: var\(--rest-y, 35%\); translate: none; opacity: \.55; animation: none; \}/);
 });
 
 test("garden collision and pathfinding keep every discovery reachable", () => {

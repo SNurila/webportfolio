@@ -62,7 +62,6 @@ export async function initializeGarden({
   const panelTitle = documentRef.querySelector("#garden-panel-title");
   const panelDescription = documentRef.querySelector("#garden-panel-description");
   const panelProjects = documentRef.querySelector("#garden-panel-projects");
-  const zoneList = documentRef.querySelector("#garden-zones");
   const progressTrack = documentRef.querySelector("#garden-progress-track");
   const progressFill = documentRef.querySelector("#garden-progress-fill");
   const achievementCount = documentRef.querySelector("#garden-achievement-count");
@@ -71,16 +70,13 @@ export async function initializeGarden({
   const journalClose = documentRef.querySelector("#garden-journal-close");
   const journalSummary = documentRef.querySelector("#garden-journal-summary");
   const journalContent = documentRef.querySelector("#garden-journal-content");
-  const expandButton = documentRef.querySelector("#garden-expand-button");
-  const expandedCounter = documentRef.querySelector("#garden-expanded-counter");
-  const collapseButton = documentRef.querySelector("#garden-collapse-button");
   const resetButton = documentRef.querySelector("#garden-reset-button");
   const achievementToast = documentRef.querySelector("#garden-achievement-toast");
   const interactionHint = documentRef.querySelector("#garden-interaction-hint");
   const panelMeta = documentRef.querySelector("#garden-panel-meta");
   const panelStamp = documentRef.querySelector("#garden-panel-stamp");
 
-  if (!canvas || !game || !list || !listContent || !counter || !panel || !panelTitle || !panelDescription || !panelProjects || !zoneList) return null;
+  if (!canvas || !game || !list || !listContent || !counter || !panel || !panelTitle || !panelDescription || !panelProjects) return null;
 
   let data;
   try {
@@ -127,7 +123,6 @@ export async function initializeGarden({
   let sceneryVisible = false;
   let visibilityObserver = null;
   let toastTimer = 0;
-  let expanded = false;
   let discoverySparkle = null;
 
   function messages() {
@@ -165,23 +160,6 @@ export async function initializeGarden({
       progressFill.style.width = `${(discovered.size / technologies.length) * 100}%`;
     }
     if (achievementCount) achievementCount.textContent = format("garden.achievementCount", { count: progressState.unlocked.size });
-    if (expandedCounter) expandedCounter.textContent = format("garden.counter", { found: discovered.size, total: technologies.length });
-  }
-
-  function renderZones() {
-    const fragment = documentRef.createDocumentFragment();
-    data.zones.forEach((zone) => {
-      const zoneTech = technologies.filter((technology) => technology.zoneId === zone.id);
-      const found = zoneTech.filter((technology) => discovered.has(technology.id)).length;
-      const item = makeElement(documentRef, "li", "", "");
-      item.dataset.pending = String(found < zoneTech.length);
-      const marker = makeElement(documentRef, "span", "zone-marker", "");
-      marker.setAttribute("aria-hidden", "true");
-      item.append(marker, makeElement(documentRef, "span", "zone-name", text(zone.labelKey, zone.id)));
-      if (zoneTech.length) item.append(makeElement(documentRef, "span", "zone-count", format("garden.foundInZone", { found, total: zoneTech.length })));
-      fragment.append(item);
-    });
-    zoneList.replaceChildren(fragment);
   }
 
   function renderJournal() {
@@ -328,7 +306,6 @@ export async function initializeGarden({
       const result = countDiscovery ? progressState.discover(object.id) : { newDiscovery: false, unlocked: [] };
       showTechnology(object);
       renderCounter(result.newDiscovery ? localized(object).name : "");
-      renderZones();
       renderJournal();
       announceAchievement(result.unlocked);
       if (result.newDiscovery) discoverySparkle = { x: object.x, y: object.y, at: windowRef.performance?.now?.() ?? Date.now() };
@@ -923,10 +900,8 @@ export async function initializeGarden({
 
   function refreshLocale() {
     renderCounter();
-    renderZones();
     renderJournal();
     renderList();
-    if (expanded && expandButton) expandButton.textContent = text("garden.collapseButton");
     if (interactionHint) interactionHint.textContent = text("garden.interactionHint");
     if (selectedId && objectsById.has(selectedId)) showObject(objectsById.get(selectedId), false);
     else {
@@ -947,18 +922,6 @@ export async function initializeGarden({
     if (player.moving) completeMove();
   }
 
-  function setExpanded(next) {
-    expanded = next;
-    game.classList.toggle("is-expanded", expanded);
-    documentRef.body.classList.toggle("garden-is-expanded", expanded);
-    if (expandButton) {
-      expandButton.setAttribute("aria-expanded", String(expanded));
-      expandButton.textContent = text(expanded ? "garden.collapseButton" : "garden.expandButton");
-    }
-    windowRef.requestAnimationFrame(resizeCanvas);
-    if (expanded) canvas.focus({ preventScroll: true });
-  }
-
   function openJournal() {
     renderJournal();
     if (typeof journal?.showModal === "function") journal.showModal();
@@ -976,13 +939,8 @@ export async function initializeGarden({
     progressState.reset();
     showNoNearby();
     renderCounter();
-    renderZones();
     renderJournal();
     draw();
-  }
-
-  function handleDocumentKeydown(event) {
-    if (event.key === "Escape" && expanded) setExpanded(false);
   }
 
   function handleVisibilityChange() {
@@ -994,7 +952,6 @@ export async function initializeGarden({
   game.hidden = false;
   list.classList.add("visually-hidden");
   renderCounter();
-  renderZones();
   renderJournal();
   renderList();
   updateInteractionHint();
@@ -1009,10 +966,7 @@ export async function initializeGarden({
   documentRef.querySelector("#garden-inspect")?.addEventListener("click", inspectNearby);
   journalButton?.addEventListener("click", openJournal);
   journalClose?.addEventListener("click", closeJournal);
-  expandButton?.addEventListener("click", () => setExpanded(!expanded));
-  collapseButton?.addEventListener("click", () => setExpanded(false));
   resetButton?.addEventListener("click", resetProgress);
-  documentRef.addEventListener("keydown", handleDocumentKeydown);
   documentRef.addEventListener("visibilitychange", handleVisibilityChange);
   const motionQuery = windowRef.matchMedia?.("(prefers-reduced-motion: reduce)");
   motionQuery?.addEventListener?.("change", updateReducedMotion);
@@ -1047,9 +1001,7 @@ export async function initializeGarden({
       visibilityObserver?.disconnect();
       motionQuery?.removeEventListener?.("change", updateReducedMotion);
       windowRef.removeEventListener("resize", resizeCanvas);
-      documentRef.removeEventListener("keydown", handleDocumentKeydown);
       documentRef.removeEventListener("visibilitychange", handleVisibilityChange);
-      documentRef.body.classList.remove("garden-is-expanded");
     }
   };
 }

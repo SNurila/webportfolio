@@ -108,19 +108,16 @@
               <p class="garden-achievement-count" id="garden-achievement-count" data-i18n="garden.achievementCount">Achievements: {count}</p>
               <div class="garden-top-actions">
                 <button type="button" id="garden-journal-button" data-i18n="garden.journalButton">Discovery journal</button>
-                <button type="button" id="garden-expand-button" aria-expanded="false" data-i18n="garden.expandButton">Expand garden</button>
                 <button type="button" id="garden-reset-button" data-i18n="garden.resetButton">Reset progress</button>
               </div>
             </div>
           </div>
           <div class="garden-layout" id="garden-game" hidden>
-            <div class="garden-expanded-bar"><p id="garden-expanded-counter"></p><button type="button" id="garden-collapse-button" data-i18n="garden.collapseButton">Exit expanded garden</button></div>
             <div class="garden-world-column">
               <div class="garden-canvas-frame">
                 <canvas id="garden-canvas" width="768" height="448" tabindex="0" aria-label="Top-down pixel garden with flower beds and bookish study zones" aria-describedby="garden-controls-copy" data-i18n-aria-label="garden.mapLabel"></canvas>
                 <span class="garden-interaction-hint" id="garden-interaction-hint" hidden data-i18n="garden.interactionHint">E — Inspect</span>
               </div>
-              <ul class="garden-zone-list" id="garden-zones" aria-label="Garden zones" data-i18n-aria-label="garden.zonesTitle"></ul>
               <div class="garden-controls-wrap">
                 <div class="garden-instructions" id="garden-controls-copy">
                   <h4 data-i18n="garden.instructionsTitle">How to explore</h4>
@@ -181,6 +178,10 @@
         <div class="footer-bottom"><a class="footer-home" href="#home" data-i18n="footer.home">Back to top</a><p data-i18n="footer.signature">Salamat Nurila · KBTU Information Systems</p></div>
         <figure class="footer-art">
           <img class="library-backdrop" src="./assets/library-background.png" width="2048" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">
+          <div class="footer-snowfall" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
           <object class="pixel-scene" id="pixel-scene" data="./assets/pixel-play.svg" type="image/svg+xml" width="2048" height="512" role="img" aria-label="A pixel-art girl holds a ball while an orange cat waits in a library" data-i18n-aria-label="footer.animationAlt">A pixel-art girl holds a ball while an orange cat waits in a library.</object>
           <button class="pet-play-button" id="pet-play-button" type="button"><span class="pet-toy-mark" aria-hidden="true"></span><span data-i18n="footer.playButton">Throw the ball</span></button>
           <span id="pet-play-caption" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
