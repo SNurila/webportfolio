@@ -11,8 +11,8 @@ export function getMessage(messages, path) {
 
 export function getRequiredMessagePaths(documentRef = document) {
   const paths = new Set();
-  documentRef.querySelectorAll("[data-i18n], [data-i18n-aria-label], [data-i18n-content], [data-i18n-alt]").forEach((element) => {
-    [element.dataset.i18n, element.dataset.i18nAriaLabel, element.dataset.i18nContent, element.dataset.i18nAlt]
+  documentRef.querySelectorAll("[data-i18n], [data-i18n-aria-label], [data-i18n-content], [data-i18n-alt], [data-i18n-placeholder]").forEach((element) => {
+    [element.dataset.i18n, element.dataset.i18nAriaLabel, element.dataset.i18nContent, element.dataset.i18nAlt, element.dataset.i18nPlaceholder]
       .filter(Boolean)
       .forEach((path) => paths.add(path));
   });
@@ -92,11 +92,26 @@ function applyMessages(locale, messages, documentRef = document) {
     if (typeof value === "string") element.setAttribute("alt", value);
   });
 
-  const languageSelect = documentRef.querySelector("#language-select");
-  if (languageSelect) languageSelect.value = locale;
+  documentRef.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const value = getMessage(messages, element.dataset.i18nPlaceholder);
+    if (typeof value === "string") element.setAttribute("placeholder", value);
+  });
+
+  syncLanguagePicker(documentRef, locale);
   documentRef.documentElement.lang = locale;
   activeLocale = locale;
   activeMessages = messages;
+}
+
+function syncLanguagePicker(documentRef, locale) {
+  const currentLabel = documentRef.querySelector("#language-current");
+  let selectedLabel = "";
+  documentRef.querySelectorAll("[data-locale-choice]").forEach((button) => {
+    const selected = button.dataset.localeChoice === locale;
+    button.setAttribute("aria-pressed", String(selected));
+    if (selected) selectedLabel = button.textContent.trim();
+  });
+  if (currentLabel && selectedLabel) currentLabel.textContent = selectedLabel;
 }
 
 function updateLanguageStatus(documentRef, key) {
@@ -133,8 +148,7 @@ export async function initializeI18n({ documentRef = document, windowRef = windo
   } catch {
     activeLocale = "en";
     activeMessages = null;
-    const select = documentRef.querySelector("#language-select");
-    if (select) select.value = "en";
+    syncLanguagePicker(documentRef, "en");
     documentRef.documentElement.lang = "en";
     return { locale: "en", loaded: false };
   }
@@ -168,8 +182,7 @@ export async function setLanguage(locale, { documentRef = document, windowRef = 
     return true;
   } catch {
     if (requestId === requestSequence) {
-      const select = documentRef.querySelector("#language-select");
-      if (select) select.value = activeLocale;
+      syncLanguagePicker(documentRef, activeLocale);
       updateLanguageStatus(documentRef, "ui.languageError");
     }
     return false;

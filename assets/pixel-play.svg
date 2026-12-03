@@ -1,105 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220" shape-rendering="crispEdges">
-  <style>
-    .girl-body { animation: girl-shift 2.8s steps(3, end) infinite; }
-    .girl-arm { transform-box: fill-box; transform-origin: 8% 20%; animation: throw 2.8s steps(4, end) infinite; }
-    .cat-tail { transform-box: fill-box; transform-origin: 12% 95%; animation: tail-swish 1.8s steps(2, end) infinite alternate; }
-    .cat-paw { transform-box: fill-box; transform-origin: center; animation: catch-paw 2.8s steps(4, end) infinite; }
-    .cat-bob { transform-box: fill-box; transform-origin: center bottom; animation: cat-pounce 2.8s steps(5, end) infinite; }
-    .toy { animation: ball-flight 2.8s steps(8, end) infinite; }
-    @keyframes girl-shift {
-      0%, 30%, 100% { transform: translateY(0); }
-      40%, 58% { transform: translateY(-2px); }
-      70% { transform: translateY(-1px); }
-    }
-    @keyframes throw {
-      0%, 26%, 100% { transform: rotate(0); }
-      34% { transform: rotate(8deg); }
-      42%, 52% { transform: rotate(-20deg); }
-      66% { transform: rotate(-8deg); }
-      76% { transform: rotate(0); }
-    }
-    @keyframes tail-swish { to { transform: rotate(-12deg); } }
-    @keyframes catch-paw {
-      0%, 43%, 100% { transform: translate(0, 0); }
-      56%, 68% { transform: translate(-10px, -14px); }
-      76% { transform: translate(-4px, -5px); }
-    }
-    @keyframes cat-pounce {
-      0%, 43%, 100% { transform: translateY(0); }
-      54% { transform: translateY(-7px); }
-      64%, 70% { transform: translateY(-14px); }
-      78% { transform: translateY(-3px); }
-    }
-    @keyframes ball-flight {
-      0%, 27%, 100% { transform: translate(0, 0); opacity: 1; }
-      40% { transform: translate(42px, -26px); opacity: 1; }
-      53% { transform: translate(84px, -25px); opacity: 1; }
-      65%, 70% { transform: translate(112px, 12px); opacity: 1; }
-      77%, 98% { transform: translate(112px, 12px) scale(.45); opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .girl-body, .girl-arm, .cat-tail, .cat-paw, .cat-bob, .toy { animation: none; }
-    }
-  </style>
-
-  <!-- Original animated foreground characters; the library backdrop is a separate licensed asset. -->
-
-  <g transform="translate(500 2) scale(.82)">
-
-  <!-- Girl: blocky hair, face, sweater and crossed legs. -->
-  <g class="girl-body">
-  <path d="M104 166h28v12h-12v12H76v-12h28zm28 12h28v12h-28z" fill="#A53860"/>
-  <path d="M76 188h40v12H76zm84-10h28v12h-28z" fill="#FFA5AB"/>
-  <rect x="122" y="116" width="96" height="48" fill="#DA627D"/>
-  <rect x="110" y="128" width="24" height="24" fill="#DA627D"/>
-  <rect x="206" y="128" width="24" height="24" fill="#DA627D"/>
-  <path d="M134 164h72v12h-72zm12 12h48v12h-48z" fill="#450920"/>
-  <path d="M134 46h72v12h12v48h-12v12h-72v-12h-12V58h12z" fill="#FFA5AB"/>
-  <path d="M122 58h12V46h12V34h60v12h12v24h-12V58h-24v12h-24v-12h-24v36h-12z" fill="#450920"/>
-  <rect x="158" y="77" width="8" height="8" fill="#450920"/>
-  <rect x="190" y="77" width="8" height="8" fill="#450920"/>
-  <path d="M166 96h20v6h-20z" fill="#A53860"/>
-  <rect x="144" y="106" width="48" height="10" fill="#FFA5AB"/>
-  <path d="M114 122h16v12h-16zm96 0h16v12h-16z" fill="#FFA5AB"/>
-  <path d="M142 132h12v8h-12zm12 8h28v6h-28z" fill="#450920"/>
-  <g class="girl-arm">
-    <rect x="202" y="120" width="24" height="14" fill="#DA627D"/>
-    <rect x="222" y="132" width="14" height="14" fill="#FFA5AB"/>
-    <rect x="234" y="142" width="32" height="12" fill="#FFA5AB"/>
-    <rect x="260" y="138" width="14" height="12" fill="#FFA5AB"/>
-  </g>
-  <path d="M116 132h14v22h-14zm12 18h30v12h-30z" fill="#FFA5AB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 512" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">
+  <g id="pet-girl" transform="translate(696 250)">
+    <!-- Original pixel character, at rest with the toy held in her outstretched hand. -->
+    <path d="M50 151h28v17H63v13H31v-13h19zm43 0h27v17h-14v13H84v-13h9z" fill="#450920"/>
+    <path d="M31 169h34v13H31zm61 0h29v13H92z" fill="#DA627D"/>
+    <path d="M31 91h104v68H31z" fill="#DA627D"/>
+    <path d="M19 105h19v39H19zm108 0h18v36h-18z" fill="#FFA5AB"/>
+    <path d="M42 12h73v70H42z" fill="#FFA5AB"/>
+    <path d="M30 26h13V12h14V0h54v12h15v29h-14V27h-22v13H65V27H43v41H30z" fill="#450920"/>
+    <rect x="57" y="42" width="8" height="9" fill="#450920"/>
+    <rect x="91" y="42" width="8" height="9" fill="#450920"/>
+    <path d="M67 62h20v6H67z" fill="#A53860"/>
+    <path d="M40 92h19v14H40zm81 0h18v14h-18z" fill="#FFA5AB"/>
+    <path d="M32 104h15v28H32zm14 22h28v13H46z" fill="#FFA5AB"/>
+    <g id="girl-arm" transform="rotate(0 116 91)">
+      <path d="M105 80h24v23h-24z" fill="#DA627D"/>
+      <path d="M124 83h36v15h-36z" fill="#FFA5AB"/>
+      <path d="M154 78h20v20h-20z" fill="#FFA5AB"/>
+      <g id="held-ball" transform="translate(170 67)">
+        <rect width="20" height="20" fill="#DA627D"/>
+        <path d="M5 4h10v12H5z" fill="#FFA5AB"/>
+        <path d="M2 2h4v4H2zm12 12h4v4h-4z" fill="#A53860"/>
+      </g>
+    </g>
+    <path d="M16 106h20v22H16zm17 22h41v15H33z" fill="#FFA5AB"/>
   </g>
 
-  <!-- Original pixel ball starts at the girl's hand and flies to the cat's paw. -->
-  <g class="toy">
-    <rect x="276" y="138" width="16" height="16" fill="#DA627D"/>
-    <path d="M280 134h8v4h-8zm0 20h8v4h-8z" fill="#A53860"/>
-    <path d="M280 142h8v8h-8z" fill="#FFA5AB"/>
+  <g id="flying-ball" visibility="hidden">
+    <rect x="0" y="0" width="20" height="20" fill="#DA627D"/>
+    <path d="M5 4h10v12H5z" fill="#FFA5AB"/>
+    <path d="M2 2h4v4H2zm12 12h4v4h-4z" fill="#A53860"/>
   </g>
 
-  <!-- The smaller original cat hops and reaches left to catch the pixel ball. -->
-  <g transform="translate(400 198) scale(.78) translate(-400 -198)">
-  <g class="cat-bob">
-  <g class="cat-tail">
-    <path d="M478 158h14v-20h12v-20h-12v16h-14z" fill="#FF9F43"/>
-    <rect x="486" y="112" width="12" height="12" fill="#FFA5AB"/>
-  </g>
-  <path d="M386 160h18v-12h14v-10h58v10h16v36h-12v12h-72v-12h-22z" fill="#FF9F43"/>
-  <path d="M414 166h24v28h-24z" fill="#FFA5AB"/>
-  <path d="M412 106h12V94h14v12h22V94h14v12h12v42h-12v10h-50v-10h-12z" fill="#FF9F43"/>
-  <path d="M414 106h12v12h-12zm60 0h12v12h-12z" fill="#FFA5AB"/>
-  <rect x="428" y="124" width="6" height="8" fill="#450920"/>
-  <rect x="454" y="124" width="6" height="8" fill="#450920"/>
-  <path d="M440 136h8v6h-8z" fill="#450920"/>
-  <path d="M434 146h20v4h-20z" fill="#FFA5AB"/>
-  <g class="cat-paw">
-    <rect x="388" y="174" width="24" height="12" fill="#FFA5AB"/>
-    <rect x="382" y="182" width="12" height="8" fill="#FF9F43"/>
-  </g>
-  <path d="M466 184h18v10h-18z" fill="#FFA5AB"/>
-  <rect x="532" y="182" width="10" height="8" fill="#FFA5AB"/>
-  </g>
-  </g>
+  <!-- Quadruped orange cat: four separately animated paws, shown in profile. -->
+  <g id="cat-runner" transform="translate(1310 306)">
+    <g id="cat-tail">
+      <path d="M131 63h12V42h11V21h-12v16h-11z" fill="#FF9F43"/>
+      <path d="M133 21h12v11h-12z" fill="#FFA5AB"/>
+    </g>
+    <g id="cat-leg-back-far">
+      <path d="M103 80h13v25h-13z" fill="#E88432"/>
+      <path d="M98 101h23v12H98z" fill="#FF9F43"/>
+      <path d="M101 109h19v5h-19z" fill="#FFA5AB"/>
+    </g>
+    <g id="cat-leg-front-far">
+      <path d="M27 79h13v27H27z" fill="#E88432"/>
+      <path d="M21 102h24v12H21z" fill="#FF9F43"/>
+      <path d="M24 109h19v5H24z" fill="#FFA5AB"/>
+    </g>
+    <g id="cat-body">
+      <path d="M31 47h99v45H31z" fill="#FF9F43"/>
+      <path d="M45 78h41v23H45z" fill="#FFA5AB"/>
+    </g>
+    <path d="M9 26h12V12h13V0h17v12h20v14h12v43H72v12H20V77H9z" fill="#FF9F43"/>
+    <path d="M12 27h12v13H12zm56 0h12v13H68z" fill="#FFA5AB"/>
+    <rect x="25" y="40" width="7" height="8" fill="#450920"/>
+    <rect x="51" y="40" width="7" height="8" fill="#450920"/>
+    <path d="M37 52h9v6h-9z" fill="#450920"/>
+    <path d="M30 61h26v5H30z" fill="#FFA5AB"/>
+    <g id="cat-leg-back-near">
+      <path d="M119 81h13v25h-13z" fill="#FF9F43"/>
+      <path d="M115 102h25v12h-25z" fill="#FF9F43"/>
+      <path d="M119 109h19v5h-19z" fill="#FFA5AB"/>
+    </g>
+    <g id="cat-leg-front-near">
+      <path d="M47 80h13v27H47z" fill="#FF9F43"/>
+      <path d="M42 102h26v12H42z" fill="#FF9F43"/>
+      <path d="M46 109h19v5H46z" fill="#FFA5AB"/>
+    </g>
   </g>
 </svg>

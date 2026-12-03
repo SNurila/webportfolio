@@ -4,6 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { getPreferredLocale, initializeI18n, setLanguage, validateLocaleMessages } from "../js/i18n.js";
+import { PET_STATES, PetFetchMachine } from "../js/pet-animation.js";
+import { TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "../js/terminal.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => readFile(path.join(root, relativePath), "utf8");
@@ -17,7 +19,7 @@ const gardenSource = await read("js/garden.js");
 const stackMap = JSON.parse(await read("data/stack.json"));
 
 function requiredPathsFromHtml(source) {
-  return [...source.matchAll(/data-i18n(?:-aria-label|-content|-alt)?="([^"]+)"/g)].map((match) => match[1]);
+  return [...source.matchAll(/data-i18n(?:-aria-label|-content|-alt|-placeholder)?="([^"]+)"/g)].map((match) => match[1]);
 }
 
 function sameShape(left, right) {
@@ -111,7 +113,11 @@ test("the portfolio has one page route and anchor-based navigation", async () =>
   assert.match(html, /<main\b[^>]*id="main-content"/);
   assert.match(html, /<footer\b/);
   assert.match(html, /class="skip-link"/);
-  assert.match(html, /id="language-select"/);
+  assert.match(html, /id="language-picker"/);
+  assert.match(html, /class="language-options" role="group" data-i18n-aria-label="aria\.languageOptions"/);
+  assert.equal((html.match(/data-locale-choice=/g) ?? []).length, 3);
+  assert.match(styles, /\.language-options\s*\{[^}]*background:\s*var\(--surface\)/s);
+  assert.match(styles, /\.language-option\[aria-pressed="true"\][^}]*background:\s*var\(--accent\)/s);
   assert.match(html, /id="primary-menu"/);
   assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1);
   for (const anchor of ["#home", "#tech-stack"]) assert.ok(html.includes(`href="${anchor}"`), `missing ${anchor} navigation`);
@@ -169,26 +175,24 @@ test("the footer uses the licensed library background behind the original reduce
   const libraryBackground = await readFile(path.join(root, "assets/library-background.png"));
   const assetRegister = await read("docs/asset-licenses.md");
   const libraryLicense = await read("assets/licenses/vscode-pets-MIT-LICENSE.txt");
-  assert.match(html, /data-i18n-alt="footer\.animationAlt"/);
+  assert.match(html, /data-i18n-aria-label="footer\.animationAlt"/);
   assert.match(html, /id="pet-play-button"/);
   assert.match(html, /id="pet-play-caption" class="visually-hidden" role="status" aria-live="polite"/);
   assert.match(html, /class="library-backdrop" src="\.\/assets\/library-background\.png" width="2048" height="512"/);
   assert.equal(libraryBackground.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
   assert.equal(libraryBackground.readUInt32BE(16), 2048);
   assert.equal(libraryBackground.readUInt32BE(20), 512);
-  assert.match(art, /girl-arm/);
-  assert.match(art, /girl-body/);
-  assert.match(art, /cat-tail/);
-  assert.match(art, /cat-bob/);
-  assert.match(art, /catch-paw/);
-  assert.match(art, /ball-flight/);
-  assert.match(art, /scale\(\.78\)/);
-  assert.match(art, /prefers-reduced-motion: reduce/);
-  assert.match(art, /viewBox="0 0 1440 220"/);
-  assert.doesNotMatch(art, /<rect width="1440" height="220" fill=/);
-  assert.doesNotMatch(art, /Original rose library shelves/);
-  assert.doesNotMatch(art, /fill="#(?:FFF1F2|FFFFFF)"/i);
-  assert.match(html, /class="pixel-scene"[^>]+width="1440" height="220"/);
+  assert.match(art, /id="pet-girl"/);
+  assert.match(art, /id="girl-arm"/);
+  assert.match(art, /id="held-ball"/);
+  assert.match(art, /id="flying-ball" visibility="hidden"/);
+  assert.match(art, /id="cat-tail"/);
+  assert.match(art, /id="cat-runner"/);
+  const catPaws = [...art.matchAll(/id="cat-leg-(?:front|back)-(?:far|near)"/g)];
+  assert.equal(catPaws.length, 4, "the original cat artwork has four paw groups");
+  assert.doesNotMatch(art, /@keyframes|animation:/);
+  assert.match(art, /viewBox="0 0 2048 512"/);
+  assert.match(html, /<object class="pixel-scene" id="pixel-scene"[^>]+width="2048" height="512"/);
   assert.match(styles, /\.footer-inner\s*\{[^}]*padding:\s*42px 0 0/s);
   assert.match(styles, /\.footer-art\s*\{[^}]*left:\s*50%;[^}]*width:\s*100vw;[^}]*margin:\s*0;[^}]*transform:\s*translateX\(-50%\)[^}]*aspect-ratio:\s*4 \/ 1/s);
   assert.match(styles, /\.library-backdrop\s*\{[^}]*object-fit:\s*contain;[^}]*object-position:\s*center bottom/s);
@@ -197,19 +201,19 @@ test("the footer uses the licensed library background behind the original reduce
   assert.match(assetRegister, /\| AST-26 \| VS Code Pets dark large library background/);
   assert.match(assetRegister, /AI-generated and adapted/);
   assert.match(libraryLicense, /Permission is hereby granted/);
-  assert.match(mainSource, /initializePetPlay/);
-  assert.match(mainSource, /localScenePath\}\?replay=\$\{Date\.now\(\)\}/);
-  assert.match(mainSource, /reducedMotion \? 200 : 2200/);
-  assert.doesNotMatch(html, /pet-fetch-ball/);
+  const petSource = await read("js/pet-animation.js");
+  assert.match(mainSource, /initializePetAnimation/);
+  assert.match(petSource, /IDLE:\s*"IDLE"[\s\S]*THROWING:\s*"THROWING"[\s\S]*CHASING:\s*"CHASING"[\s\S]*CATCHING:\s*"CATCHING"[\s\S]*RETURNING:\s*"RETURNING"/);
+  assert.match(petSource, /getBoundingClientRect/);
+  assert.match(petSource, /requestAnimationFrame/);
   for (const locale of localeCodes) {
     assert.ok(!("animationCaption" in locales[locale].footer), `${locale} still has a visible pet caption`);
     assert.ok(locales[locale].footer.playButton, `${locale} is missing the pet play label`);
-    assert.ok(locales[locale].footer.animationPlaying, `${locale} is missing the pet play announcement`);
+    for (const state of Object.values(PET_STATES)) assert.ok(locales[locale].footer.states[state], `${locale} is missing ${state} status copy`);
     const textFallbackDescription = { en: /screen-reader-accessible text/, ru: /Текстовая версия/, kk: /мәтіндік нұсқа/ }[locale];
     assert.match(locales[locale].garden.listDescription, textFallbackDescription, `${locale} is missing the accessible garden text description`);
   }
-  assert.match(locales.en.footer.animationAlt, /smaller orange cat to catch/);
-  assert.match(locales.en.footer.animationPlaying, /throws the ball.*catches it/);
+  assert.match(locales.en.footer.animationAlt, /holds a ball.*cat waits/);
   assert.match(html, /id="privacy-title"/);
   assert.match(styles, /--font-body:\s*"Lucida Console", Monaco, "Cascadia Mono", Consolas, monospace/);
   assert.doesNotMatch(styles, /"Courier New"/);
@@ -218,6 +222,86 @@ test("the footer uses the licensed library background behind the original reduce
   assert.match(styles, /--button-hover:\s*#DA627D/);
   assert.match(styles, /\.privacy-note > p:last-child\s*\{[^}]*color:\s*var\(--accent-deep\)[^}]*font-size:\s*16px[^}]*font-weight:\s*600/s);
   for (const color of ["#FFA5AB", "#DA627D", "#A53860", "#450920"]) assert.ok(styles.includes(color), `missing palette color ${color}`);
+});
+
+test("the pet fetch interaction is user-triggered, sequential and replayable", () => {
+  let time = 0;
+  let frameCallback = null;
+  let nextFrameId = 1;
+  const transitions = [];
+  const events = [];
+  const machine = new PetFetchMachine({
+    now: () => time,
+    requestFrame(callback) { frameCallback = callback; return nextFrameId++; },
+    cancelFrame() { frameCallback = null; },
+    onPrepare: () => events.push("prepare"),
+    onRelease: () => events.push("release"),
+    onCatch: () => events.push("catch"),
+    onStateChange: (next) => { transitions.push(next); events.push(`state:${next}`); }
+  });
+  const advance = (milliseconds) => {
+    assert.equal(typeof frameCallback, "function", "an active animation should have one scheduled frame");
+    const callback = frameCallback;
+    frameCallback = null;
+    time += milliseconds;
+    callback(time);
+  };
+
+  assert.equal(machine.state, PET_STATES.IDLE);
+  assert.equal(frameCallback, null, "the initial state schedules no animation");
+  assert.equal(machine.start(), true);
+  assert.equal(machine.start(), false, "a repeated activation cannot overlap the active sequence");
+  assert.deepEqual(transitions, [PET_STATES.THROWING]);
+
+  advance(520);
+  assert.equal(machine.state, PET_STATES.CHASING);
+  assert.ok(events.indexOf("release") < events.indexOf(`state:${PET_STATES.CHASING}`), "the ball is released before the cat starts chasing");
+  advance(1050);
+  assert.equal(machine.state, PET_STATES.CATCHING);
+  assert.equal(events.filter((event) => event === "catch").length, 1);
+  advance(1400);
+  assert.equal(machine.state, PET_STATES.RETURNING);
+  advance(900);
+  assert.equal(machine.state, PET_STATES.IDLE);
+  assert.equal(frameCallback, null, "the idle state leaves no animation frame pending");
+  assert.deepEqual(transitions, ["THROWING", "CHASING", "CATCHING", "RETURNING", "IDLE"]);
+
+  assert.equal(machine.start(), true, "the interaction can be replayed after returning to idle");
+  assert.equal(events.filter((event) => event === "release").length, 1);
+  machine.destroy();
+});
+
+test("reduced-motion pet play skips travel movement and preserves the one-second catch pause", () => {
+  let time = 0;
+  let frameCallback = null;
+  const reducedFrames = [];
+  const machine = new PetFetchMachine({
+    now: () => time,
+    reducedMotion: true,
+    requestFrame(callback) { frameCallback = callback; return 1; },
+    cancelFrame() { frameCallback = null; },
+    onFrame: (state, progress, elapsed, reducedMotion) => reducedFrames.push({ state, progress, elapsed, reducedMotion })
+  });
+  const advance = (milliseconds) => {
+    const callback = frameCallback;
+    assert.equal(typeof callback, "function");
+    frameCallback = null;
+    time += milliseconds;
+    callback(time);
+  };
+
+  machine.start();
+  advance(1);
+  assert.equal(machine.state, PET_STATES.CHASING);
+  advance(1);
+  assert.equal(machine.state, PET_STATES.CATCHING);
+  advance(1000);
+  assert.equal(machine.state, PET_STATES.RETURNING);
+  advance(1);
+  assert.equal(machine.state, PET_STATES.IDLE);
+  assert.ok(reducedFrames.every((frame) => frame.reducedMotion));
+  assert.equal(reducedFrames.some((frame) => frame.state === PET_STATES.CATCHING && frame.elapsed >= 1000), true);
+  machine.destroy();
 });
 
 test("runtime files exclude private academic results and do not implement tracking", async () => {
@@ -248,22 +332,30 @@ test("language switching updates copy, metadata, page language, URL and preferen
   for (const match of html.matchAll(/data-i18n-aria-label="([^"]+)"/g)) translatedNodes.push({ dataset: { i18nAriaLabel: match[1] }, setAttribute(name, value) { this[name] = value; } });
   for (const match of html.matchAll(/data-i18n-content="([^"]+)"/g)) translatedNodes.push({ dataset: { i18nContent: match[1] }, setAttribute(name, value) { this[name] = value; } });
   for (const match of html.matchAll(/data-i18n-alt="([^"]+)"/g)) translatedNodes.push({ dataset: { i18nAlt: match[1] }, setAttribute(name, value) { this[name] = value; } });
+  for (const match of html.matchAll(/data-i18n-placeholder="([^"]+)"/g)) translatedNodes.push({ dataset: { i18nPlaceholder: match[1] }, setAttribute(name, value) { this[name] = value; } });
 
-  const languageSelect = { value: "en" };
+  const languageCurrent = { textContent: "English" };
+  const languageOptions = ["en", "ru", "kk"].map((locale, index) => ({
+    dataset: { localeChoice: locale },
+    textContent: ["English", "Русский", "Қазақша"][index],
+    setAttribute(name, value) { this[name] = value; }
+  }));
   const status = translatedNodes.find((node) => node.dataset.i18n === "ui.languageReady");
   const storageValues = new Map();
   const fakeDocument = {
     documentElement: { lang: "en" },
     querySelectorAll(selector) {
-      if (selector === "[data-i18n], [data-i18n-aria-label], [data-i18n-content], [data-i18n-alt]") return translatedNodes;
+      if (selector === "[data-i18n], [data-i18n-aria-label], [data-i18n-content], [data-i18n-alt], [data-i18n-placeholder]") return translatedNodes;
       if (selector === "[data-i18n]") return translatedNodes.filter((node) => node.dataset.i18n);
       if (selector === "[data-i18n-aria-label]") return translatedNodes.filter((node) => node.dataset.i18nAriaLabel);
       if (selector === "[data-i18n-content]") return translatedNodes.filter((node) => node.dataset.i18nContent);
       if (selector === "[data-i18n-alt]") return translatedNodes.filter((node) => node.dataset.i18nAlt);
+      if (selector === "[data-i18n-placeholder]") return translatedNodes.filter((node) => node.dataset.i18nPlaceholder);
+      if (selector === "[data-locale-choice]") return languageOptions;
       return [];
     },
     querySelector(selector) {
-      if (selector === "#language-select") return languageSelect;
+      if (selector === "#language-current") return languageCurrent;
       if (selector === "#language-status") return status;
       return null;
     }
@@ -281,23 +373,27 @@ test("language switching updates copy, metadata, page language, URL and preferen
   const initial = await initializeI18n({ documentRef: fakeDocument, windowRef: fakeWindow, fetchImpl });
   assert.deepEqual(initial, { locale: "ru", loaded: true });
   assert.equal(fakeDocument.documentElement.lang, "ru");
-  assert.equal(languageSelect.value, "ru");
+  assert.equal(languageCurrent.textContent, "Русский");
+  assert.equal(languageOptions.find((option) => option.dataset.localeChoice === "ru")["aria-pressed"], "true");
+  assert.equal(languageOptions.find((option) => option.dataset.localeChoice === "en")["aria-pressed"], "false");
   assert.equal(translatedNodes.find((node) => node.dataset.i18n === "meta.title.home").textContent, locales.ru.meta.title.home);
   assert.equal(translatedNodes.find((node) => node.dataset.i18nAriaLabel === "aria.primaryNavigation")["aria-label"], locales.ru.aria.primaryNavigation);
   assert.equal(translatedNodes.find((node) => node.dataset.i18nContent === "meta.description.home").content, locales.ru.meta.description.home);
-  assert.equal(translatedNodes.find((node) => node.dataset.i18nAlt === "footer.animationAlt").alt, locales.ru.footer.animationAlt);
+  assert.equal(translatedNodes.find((node) => node.dataset.i18nPlaceholder === "terminal.placeholder").placeholder, locales.ru.terminal.placeholder);
+  assert.equal(translatedNodes.find((node) => node.dataset.i18nAriaLabel === "footer.animationAlt")["aria-label"], locales.ru.footer.animationAlt);
   assert.equal(storageValues.get("portfolio.locale"), "ru");
 
   assert.equal(await setLanguage("kk", { documentRef: fakeDocument, windowRef: fakeWindow, fetchImpl }), true);
   assert.equal(fakeDocument.documentElement.lang, "kk");
-  assert.equal(languageSelect.value, "kk");
+  assert.equal(languageCurrent.textContent, "Қазақша");
+  assert.equal(languageOptions.find((option) => option.dataset.localeChoice === "kk")["aria-pressed"], "true");
   assert.equal(fakeWindow.history.lastUrl, "/index.html?lang=kk#main-content");
   assert.equal(storageValues.get("portfolio.locale"), "kk");
 
   const incompleteFetch = async () => ({ ok: true, async json() { return { ...locales.ru, privacy: { ...locales.ru.privacy, body: "" } }; } });
   assert.equal(await setLanguage("ru", { documentRef: fakeDocument, windowRef: fakeWindow, fetchImpl: incompleteFetch }), false);
   assert.equal(fakeDocument.documentElement.lang, "kk");
-  assert.equal(languageSelect.value, "kk");
+  assert.equal(languageCurrent.textContent, "Қазақша");
   assert.equal(translatedNodes.find((node) => node.dataset.i18n === "home.name").textContent, locales.kk.home.name);
   assert.equal(status.textContent, locales.kk.ui.languageError);
 });
@@ -326,17 +422,18 @@ test("console-generated profile links use safe new-tab attributes without a foot
 });
 
 test("console uses safe local DOM output, and the page keeps accessibility and static-host safeguards", async () => {
-  const commands = [...html.matchAll(/data-command="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(commands, ["help", "about", "projects", "courses", "education", "hobbies", "contact"]);
+  assert.deepEqual(TERMINAL_COMMANDS, ["help", "about", "projects", "courses", "education", "hobbies", "contact", "theme", "secret", "clear"]);
   assert.doesNotMatch(mainSource, /stackResponse|command === "stack"|tools:\s*"stack"|tech:\s*"stack"/);
   assert.match(html, /role="log"[^>]*aria-live="polite"/);
-  assert.match(html, /<label for="terminal-input"/);
-  assert.match(html, /id="terminal-clear"/);
+  assert.match(html, /<label class="terminal-prompt" for="terminal-input"/);
+  assert.match(html, /data-i18n-placeholder="terminal\.placeholder"/);
+  assert.match(mainSource, /terminalEntries\.push/);
+  assert.match(mainSource, /terminalHistory\.record/);
   assert.match(html, /<details class="primary-menu"/);
   assert.match(mainSource, /Escape/);
   assert.match(mainSource, /textContent/);
-  assert.match(mainSource, /commandAliases/);
   assert.doesNotMatch(mainSource, /\.innerHTML\s*=|\beval\s*\(|new Function\s*\(/);
+  assert.doesNotMatch(await read("js/terminal.js"), /localStorage|sessionStorage|\.innerHTML\s*=|\beval\s*\(|new Function\s*\(/);
   assert.match(styles, /@media \(max-width: 360px\)/);
   assert.match(styles, /@media \(max-width: 520px\)/);
   assert.match(styles, /@media \(max-width: 760px\)/);
@@ -345,4 +442,22 @@ test("console uses safe local DOM output, and the page keeps accessibility and s
   const packageManifest = JSON.parse(await read("package.json"));
   assert.equal(Object.keys(packageManifest.dependencies ?? {}).length, 0);
   assert.equal(Object.keys(packageManifest.devDependencies ?? {}).length, 0);
+});
+
+test("terminal command completion and in-memory history follow keyboard expectations", () => {
+  assert.equal(resolveCommand("  WHOAMI  "), "about");
+  assert.deepEqual(completeCommand("edu"), { value: "education", matches: ["education"] });
+  assert.deepEqual(completeCommand("c").matches, ["courses", "contact", "clear"]);
+  assert.deepEqual(completeCommand("xyz"), { value: "xyz", matches: [] });
+
+  const history = new TerminalInputHistory(2);
+  history.record("about");
+  history.record("projects");
+  history.record("contact");
+  assert.equal(history.previous("draft"), "contact");
+  assert.equal(history.previous("contact"), "projects");
+  assert.equal(history.previous("projects"), "projects");
+  assert.equal(history.next(), "contact");
+  assert.equal(history.next(), "draft");
+  assert.equal(history.next(), null);
 });

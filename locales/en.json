@@ -16,44 +16,79 @@
   },
   "aria": {
     "homeLink": "Salamat Nurila — home",
-    "primaryNavigation": "Main navigation"
+    "primaryNavigation": "Main navigation",
+    "languageOptions": "Choose a language"
   },
   "nav": {
     "home": "Home",
+    "projects": "Projects",
     "stack": "Tech stack"
   },
   "home": {
     "eyebrow": "KBTU · Information Systems",
     "name": "Salamat Nurila",
     "role": "Information Systems student · SWE",
+    "tagline": "Building software and exploring technology.",
     "intro": "I’m based in Almaty, Kazakhstan, and focus on software engineering while studying Information Systems at KBTU. I speak Kazakh, Russian, and English.",
-    "stackLink": "Browse my tech stack",
+    "projectsLink": "View projects",
+    "githubLink": "GitHub",
     "note": "A personal record of what I study, build and enjoy."
+  },
+  "projects": {
+    "eyebrow": "Selected work",
+    "title": "Featured projects",
+    "description": "A few projects from my coursework and independent practice.",
+    "items": [
+      {
+        "title": "Parkinson’s Voice Project",
+        "description": "A coursework project using FastAPI and SQLAlchemy.",
+        "technologies": ["Python", "FastAPI", "SQLAlchemy"]
+      },
+      {
+        "title": "ML Batch Prediction Pipeline",
+        "description": "A batch workflow using scikit-learn and pandas, with SQLite storage, scheduled runs and logging.",
+        "technologies": ["Python", "scikit-learn", "pandas", "SQLite"]
+      },
+      {
+        "title": "Stock Price Prediction API",
+        "description": "An exploration of closing-price prediction with Random Forest regression, FastAPI and Docker.",
+        "technologies": ["Python", "FastAPI", "Docker"]
+      }
+    ],
+    "projectNumber": "Project {number}"
   },
   "terminal": {
     "eyebrow": "Interactive portfolio",
     "title": "Explore my work from the console.",
-    "description": "Choose a command or type one below. The console runs locally in your browser.",
+    "description": "Type a command or choose one from help. This console runs locally in your browser.",
     "windowLabel": "nurila@portfolio:~",
     "localBadge": "LOCAL",
     "commandsHeading": "Quick commands",
-    "commandHelp": "Help",
+    "commandHelp": "Show available commands",
     "commandAbout": "About me",
-    "commandProjects": "Projects",
+    "commandProjects": "View my projects",
     "commandCourses": "Completed subjects",
-    "commandEducation": "Education",
+    "commandEducation": "Academic background",
     "commandHobbies": "Hobbies",
-    "commandContact": "Contact",
+    "commandContact": "Professional profiles",
+    "commandTheme": "Change console colors",
+    "commandSecret": "Find a hidden note",
+    "commandClear": "Clear the transcript",
     "outputLabel": "Console output",
     "formLabel": "Portfolio command input",
     "inputLabel": "Command",
+    "prompt": "visitor@portfolio:~$",
+    "placeholder": "Type a command…",
+    "keyboardHint": "↑↓ history · Tab complete · Enter run",
+    "matches": "Matches: {commands}",
+    "noMatch": "No matching command.",
     "runButton": "Run",
     "clearButton": "Clear",
     "hintPrefix": "Try",
     "hintSuffix": "or press Enter.",
     "initial": "Ready. Type help or choose a command.",
     "responses": {
-      "help": "Commands: help, about, projects, courses, education, hobbies, contact, clear. All responses use local portfolio content.",
+      "help": "Available commands:",
       "about": "I’m Salamat Nurila, based in Almaty, Kazakhstan. I study Information Systems at KBTU with a focus on software engineering (SWE), and speak Kazakh, Russian, and English. I’m a Formula 1 fan and enjoy art and music.",
       "projects": [
         "Parkinson’s voice project — FastAPI and SQLAlchemy are used in the project.",
@@ -73,6 +108,9 @@
       "education": "Current studies: Information Systems at Kazakh-British Technical University (KBTU). Previous school: Aktobe No. 61 Secondary Comprehensive School.",
       "hobbies": "I’m a Formula 1 fan. I also enjoy art and music.",
       "contact": "Choose a public professional profile:",
+      "themeRose": "Console colors switched to rose.",
+      "themeDark": "Console colors switched to plum.",
+      "secret": "The library cat is waiting for someone to throw the ball.",
       "unknown": "Command not found. Type help to see the available commands."
     },
     "linkedin": "Open LinkedIn profile in a new tab",
@@ -195,9 +233,15 @@
   "footer": {
     "home": "Back to top",
     "signature": "Salamat Nurila · KBTU Information Systems",
-    "animationAlt": "Pixel-art girl throws a ball for a smaller orange cat to catch in front of rose-colored library shelves.",
+    "animationAlt": "A pixel-art girl holds a ball while an orange cat waits in a library. Activate Throw the ball to play.",
     "playButton": "Throw the ball",
-    "animationPlaying": "The girl throws the ball. The smaller orange cat jumps up and catches it!"
+    "states": {
+      "IDLE": "The girl is holding the ball. The cat is waiting.",
+      "THROWING": "The girl is throwing the ball.",
+      "CHASING": "The cat is running toward the ball.",
+      "CATCHING": "The cat caught the ball and is taking a short rest.",
+      "RETURNING": "The cat is returning to its place."
+    }
   },
   "contact": {
     "linkedinLabel": "Open LinkedIn profile in a new tab",

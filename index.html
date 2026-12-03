@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#FFA5AB">
+    <meta name="theme-color" content="#FFF1EB">
     <meta name="description" content="Salamat Nurila is based in Almaty and studies Information Systems at KBTU, with a focus on software engineering." data-i18n-content="meta.description.home">
     <title data-i18n="meta.title.home">Salamat Nurila — Information Systems student</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -20,16 +20,22 @@
           <summary><span data-i18n="ui.menu">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
           <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="aria.primaryNavigation">
             <ul class="nav-list">
-              <li><a href="#home" aria-current="page" data-i18n="nav.home">Home</a></li>
-              <li><a href="#tech-stack" data-i18n="nav.stack">Tech stack</a></li>
+              <li><a href="#home" aria-current="page" data-section-link="home" data-i18n="nav.home">Home</a></li>
+              <li><a href="#featured-projects" data-section-link="featured-projects" data-i18n="nav.projects">Projects</a></li>
+              <li><a href="#tech-stack" data-section-link="tech-stack" data-i18n="nav.stack">Tech stack</a></li>
             </ul>
           </nav>
         </details>
         <div class="language-control">
-          <label for="language-select" data-i18n="ui.languageLabel">Language</label>
-          <select id="language-select" name="language" autocomplete="off">
-            <option value="en">English</option><option value="ru">Русский</option><option value="kk">Қазақша</option>
-          </select>
+          <span class="language-label" id="language-label" data-i18n="ui.languageLabel">Language</span>
+          <details class="language-picker" id="language-picker">
+            <summary aria-labelledby="language-label language-current"><span id="language-current">English</span></summary>
+            <div class="language-options" role="group" data-i18n-aria-label="aria.languageOptions" aria-label="Choose a language">
+              <button class="language-option" type="button" data-locale-choice="en" aria-pressed="true">English</button>
+              <button class="language-option" type="button" data-locale-choice="ru" aria-pressed="false">Русский</button>
+              <button class="language-option" type="button" data-locale-choice="kk" aria-pressed="false">Қазақша</button>
+            </div>
+          </details>
         </div>
       </div>
     </header>
@@ -40,8 +46,12 @@
           <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span><span data-i18n="home.eyebrow">KBTU · Information Systems</span></p>
           <h1 id="home-title" data-i18n="home.name">Salamat Nurila</h1>
           <p class="hero-subtitle" data-i18n="home.role">Information Systems student · SWE</p>
+          <p class="hero-statement" data-i18n="home.tagline">Building software and exploring technology.</p>
           <p class="page-lead" data-i18n="home.intro">I’m based in Almaty and focus on software engineering while studying Information Systems at KBTU. I speak Kazakh, Russian, and English.</p>
-          <p class="hero-links"><a class="editorial-link" href="#tech-stack"><span data-i18n="home.stackLink">Browse my tech stack</span><span class="icon-arrow" aria-hidden="true">↘</span></a></p>
+          <div class="hero-links">
+            <a class="editorial-link" href="#featured-projects"><span data-i18n="home.projectsLink">View projects</span><span class="icon-arrow" aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="https://github.com/SNurila" target="_blank" rel="noopener noreferrer" data-i18n="home.githubLink">GitHub</a>
+          </div>
           <p class="hero-footnote" data-i18n="home.note">A personal record of what I study, build and enjoy.</p>
         </div>
 
@@ -53,34 +63,30 @@
           </div>
           <div class="terminal-window">
             <div class="terminal-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="terminal.windowLabel">nurila@portfolio:~</span><span class="terminal-live"><span class="status-indicator" aria-hidden="true"></span><span data-i18n="terminal.localBadge">LOCAL</span></span></div>
-            <div class="terminal-content">
-              <div class="terminal-commands">
-                <h3 data-i18n="terminal.commandsHeading">Quick commands</h3>
-                <div class="command-list">
-                  <button type="button" class="command-chip" data-command="help"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandHelp">Help</span></button>
-                  <button type="button" class="command-chip" data-command="about"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandAbout">About me</span></button>
-                  <button type="button" class="command-chip" data-command="projects"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandProjects">Projects</span></button>
-                  <button type="button" class="command-chip" data-command="courses"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandCourses">Subjects</span></button>
-                  <button type="button" class="command-chip" data-command="education"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandEducation">Education</span></button>
-                  <button type="button" class="command-chip" data-command="hobbies"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandHobbies">Hobbies</span></button>
-                  <button type="button" class="command-chip" data-command="contact"><span class="command-prompt" aria-hidden="true">›</span><span data-i18n="terminal.commandContact">Contact</span></button>
-                </div>
+            <div class="terminal-console">
+              <div class="terminal-log" id="terminal-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Console output" data-i18n-aria-label="terminal.outputLabel" tabindex="0">
+                <p class="terminal-response" data-i18n="terminal.initial">Type help to see available commands.</p>
               </div>
-              <div class="terminal-console">
-                <div class="terminal-log" id="terminal-log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Console output" data-i18n-aria-label="terminal.outputLabel" tabindex="0">
-                  <p class="terminal-response" data-i18n="terminal.initial">Ready. Type help or choose a command.</p>
-                </div>
-                <form class="terminal-form" id="terminal-form" aria-label="Portfolio command input" data-i18n-aria-label="terminal.formLabel">
-                  <label for="terminal-input"><span aria-hidden="true">›</span><span data-i18n="terminal.inputLabel">Command</span></label>
-                  <input id="terminal-input" name="command" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Type a portfolio command" data-i18n-aria-label="terminal.inputLabel">
-                  <button class="terminal-submit" type="submit" data-i18n="terminal.runButton">Run</button>
-                  <button class="terminal-clear" type="button" id="terminal-clear" data-i18n="terminal.clearButton">Clear</button>
-                </form>
-                <p class="terminal-hint"><span data-i18n="terminal.hintPrefix">Try</span> <kbd>projects</kbd>, <kbd>courses</kbd>, <kbd>education</kbd> <span data-i18n="terminal.hintSuffix">or press Enter.</span></p>
-              </div>
+              <form class="terminal-form" id="terminal-form" aria-label="Portfolio command input" data-i18n-aria-label="terminal.formLabel">
+                <label class="terminal-prompt" for="terminal-input"><span aria-hidden="true">$</span><span class="visually-hidden" data-i18n="terminal.inputLabel">Command</span></label>
+                <input id="terminal-input" name="command" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Type a command…" data-i18n-placeholder="terminal.placeholder" aria-describedby="terminal-feedback">
+                <button class="terminal-submit" type="submit" data-i18n="terminal.runButton">Run</button>
+              </form>
+              <p class="terminal-hint" id="terminal-feedback" role="status" aria-live="polite" data-i18n="terminal.keyboardHint">↑↓ history · Tab complete · Enter run</p>
             </div>
           </div>
         </section>
+      </section>
+
+      <section class="projects-section" id="featured-projects" aria-labelledby="projects-title" data-reveal>
+        <div class="projects-heading">
+          <div>
+            <p class="section-kicker" data-i18n="projects.eyebrow">Selected work</p>
+            <h2 id="projects-title" data-i18n="projects.title">Featured projects</h2>
+          </div>
+          <p data-i18n="projects.description">A few projects from my coursework and independent practice.</p>
+        </div>
+        <div class="featured-project-grid" id="featured-project-grid"></div>
       </section>
 
       <section class="stack-section" id="tech-stack" aria-labelledby="stack-title" data-reveal>
@@ -155,7 +161,7 @@
         <div class="footer-bottom"><a class="footer-home" href="#home" data-i18n="footer.home">Back to top</a><p data-i18n="footer.signature">Salamat Nurila · KBTU Information Systems</p></div>
         <figure class="footer-art">
           <img class="library-backdrop" src="./assets/library-background.png" width="2048" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">
-          <img class="pixel-scene" src="./assets/pixel-play.svg" width="1440" height="220" loading="lazy" decoding="async" alt="Pixel-art girl throws a ball for a smaller orange cat to catch in a library" data-i18n-alt="footer.animationAlt">
+          <object class="pixel-scene" id="pixel-scene" data="./assets/pixel-play.svg" type="image/svg+xml" width="2048" height="512" role="img" aria-label="A pixel-art girl holds a ball while an orange cat waits in a library" data-i18n-aria-label="footer.animationAlt">A pixel-art girl holds a ball while an orange cat waits in a library.</object>
           <button class="pet-play-button" id="pet-play-button" type="button"><span class="pet-toy-mark" aria-hidden="true"></span><span data-i18n="footer.playButton">Throw the ball</span></button>
           <span id="pet-play-caption" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
         </figure>
