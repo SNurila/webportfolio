@@ -26,7 +26,7 @@ Select English, Русский or Қазақша from the header. If browser sto
 - `js/i18n.js` validates and applies local JSON translations, accessible names, metadata, the document language and the optional locale preference. The header uses a keyboard-operable, locally styled language disclosure; changing language updates the page, status message and garden without reloading.
 - `locales/en.json`, `locales/ru.json` and `locales/kk.json` are parallel content sources. They hold console responses, featured project summaries, garden names/descriptions/project summaries, animation status text and the technology catalog separately from presentation.
 - `data/stack.json` defines the 16×16 tile size, 48×28 garden map, zones, 20 interactive technologies, project shed and tool-to-project relationships.
-- `assets/` contains the original initials favicon and static girl/cat foreground sprites, plus the locally licensed VS Code Pets library background. JavaScript animates the original SVG characters only on user activation; CSS adds decorative falling snow, with motion disabled for reduced-motion preferences. The scene keeps the complete background at its native 4:1 ratio; its MIT notice and attribution are in `assets/licenses/` and `docs/asset-licenses.md`.
+- `assets/` contains the original initials favicon and girl/cat foreground sprites, plus the locally licensed VS Code Pets library background. JavaScript animates the original SVG characters only on user activation; CSS adds falling snow with no snow piles, and holds flakes still for reduced-motion preferences. The scene keeps the complete background at its native 4:1 ratio; its MIT notice and attribution are in `assets/licenses/` and `docs/asset-licenses.md`.
 - `.agents/skills/` contains two MIT-licensed development guidance packages. They are not website libraries and must not be uploaded.
 - `docs/` contains planning, design, privacy, licensing and diagram records. `docs/content-inventory.md` and `docs/private-todos.md` are local-only planning files ignored by Git; do not publish or deploy them.
 - `tests/site.test.js` uses Node's built-in test runner; no npm package installation is required.
@@ -48,7 +48,7 @@ node --check js/garden-state.js
 node --check js/pet-animation.js
 ```
 
-On 3 December 2026, `npm test` passed 19 tests, including garden reachability, collision, duplicate-discovery, achievement/reset, and pet-state checks. Chrome loaded the local page and exposed the garden controls and localized content in its accessibility tree; the native browser controller did not complete a visual scroll to the garden or a mobile viewport check. JavaScript syntax and diff checks should be rerun after the final edit. Screen-reader use, other browsers, public hosting and human EN/RU/KK terminology review remain unverified.
+On 4 December 2026, `npm test` passed 19 tests, including garden reachability, collision, duplicate-discovery, achievement/reset and pet-state checks. Chrome loaded the local page during desktop review; a current post-snowfall-removal footer review, mobile viewport review and screen-reader session are not recorded. Run the syntax and repository checks above after changes; the current recorded results are in §13 of `docs/requirements.md`. Other browsers, public hosting and human EN/RU/KK terminology review remain unverified.
 
 ## Deploy to InfinityFree
 

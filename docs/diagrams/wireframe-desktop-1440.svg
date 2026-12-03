@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2820" viewBox="0 0 1440 2820" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2860" viewBox="0 0 1440 2860" role="img" aria-labelledby="title desc">
 <title id="title">Desktop portfolio wireframe at 1440 pixels</title>
-<desc id="desc">Light rose and burgundy single-page portfolio with hero and local console, walkable canvas technology garden with flowers and a larger player, categorized stack, privacy note and a compact full-width library scene. The localized semantic technology list is screen-reader accessible and appears visually only if canvas setup fails.</desc>
+<desc id="desc">Rose and burgundy single-page portfolio with Home, Projects and Tech Stack navigation, hero and local console, walkable technology garden, categorized stack, privacy note and viewport-wide 4:1 library footer. Semantic garden text remains accessible without a visible list toggle. The footer uses licensed library art, original pets and falling snow only.</desc>
 <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#A53860" stroke-opacity=".16"/></pattern></defs>
 <rect width="1440" height="2820" fill="#FFA5AB"/>
 <g font-family="Courier New, monospace" fill="#450920">
   <rect x="42" y="24" width="1356" height="82" rx="4" fill="#FFF1F2" stroke="#450920" stroke-width="2"/>
   <rect x="66" y="43" width="42" height="42" fill="#450920"/><text x="76" y="70" fill="#FFF1F2" font-size="15">SN</text>
   <text x="124" y="70" font-size="16">Salamat Nurila</text>
-  <rect x="528" y="42" width="382" height="46" fill="#450920"/><text x="568" y="70" fill="#FFF1F2" font-size="15">Home     Tech stack</text>
+  <rect x="528" y="42" width="382" height="46" fill="#450920"/><text x="568" y="70" fill="#FFF1F2" font-size="15">Home   Projects   Stack</text>
   <text x="1198" y="70" font-size="14">Language</text><rect x="1285" y="43" width="92" height="40" fill="#FFF1F2" stroke="#450920"/><text x="1297" y="68" font-size="13">English ▾</text>
 
   <rect x="42" y="132" width="1356" height="1155" rx="4" fill="#FFF1F2" stroke="#450920" stroke-width="2"/>
@@ -55,9 +55,20 @@
 
   <rect x="42" y="2142" width="1356" height="315" fill="#FFF1F2" stroke="#450920" stroke-width="2"/><text x="92" y="2194" fill="#A53860" font-size="14">PRIVACY</text><text x="92" y="2236" font-size="23">A small, local preference</text><text x="92" y="2276" font-size="15">Only the selected language may be saved. Garden discoveries remain in memory and reset on reload.</text><text x="92" y="2306" font-size="15">No analytics/tracking scripts, tracking cookies or visitor message collection.</text><text x="92" y="2388" font-size="13">Back to top</text><text x="1122" y="2388" font-size="13">Salamat Nurila · KBTU Information Systems</text>
 </g>
-  <rect x="0" y="2490" width="1440" height="220" fill="#FFC1C6" stroke="#450920" stroke-width="4"/>
-  <g fill="#450920"><rect x="36" y="2510" width="280" height="140"/><rect x="44" y="2518" width="264" height="124" fill="#A53860"/><rect x="1124" y="2510" width="280" height="140"/><rect x="1132" y="2518" width="264" height="124" fill="#A53860"/></g>
-  <g fill="#FFB6BD"><rect x="58" y="2528" width="18" height="28"/><rect x="84" y="2533" width="22" height="23"/><rect x="116" y="2528" width="15" height="28"/><rect x="144" y="2531" width="20" height="25"/><rect x="174" y="2528" width="18" height="28"/><rect x="204" y="2533" width="20" height="23"/><rect x="234" y="2528" width="18" height="28"/><rect x="264" y="2531" width="20" height="25"/><rect x="1146" y="2528" width="20" height="28"/><rect x="1176" y="2533" width="18" height="23"/><rect x="1206" y="2528" width="18" height="28"/><rect x="1236" y="2531" width="20" height="25"/><rect x="1266" y="2528" width="18" height="28"/><rect x="1296" y="2533" width="20" height="23"/><rect x="1326" y="2528" width="18" height="28"/><rect x="1356" y="2531" width="20" height="25"/></g>
-  <g><rect x="520" y="2580" width="102" height="62" fill="#DA627D"/><rect x="546" y="2556" width="54" height="28" fill="#450920"/><rect x="544" y="2582" width="56" height="42" fill="#FFA5AB"/><rect x="550" y="2592" width="7" height="7" fill="#450920"/><rect x="584" y="2592" width="7" height="7" fill="#450920"/><rect x="544" y="2622" width="58" height="18" fill="#A53860"/><rect x="550" y="2640" width="16" height="18" fill="#450920"/><rect x="582" y="2640" width="16" height="18" fill="#450920"/><rect x="792" y="2602" width="96" height="52" fill="#FF9F43"/><rect x="806" y="2574" width="20" height="30" fill="#FF9F43"/><rect x="852" y="2574" width="20" height="30" fill="#FF9F43"/><rect x="814" y="2618" width="8" height="8" fill="#450920"/><rect x="850" y="2618" width="8" height="8" fill="#450920"/><rect x="826" y="2630" width="16" height="7" fill="#450920"/></g>
-  <rect y="2670" width="1440" height="24" fill="#A53860"/>
+  <rect x="0" y="2490" width="1440" height="360" fill="#17131B" stroke="#450920" stroke-width="4"/>
+  <g fill="#27202D" stroke="#4A3543" stroke-width="5">
+    <rect x="12" y="2505" width="250" height="198"/><rect x="278" y="2505" width="252" height="198"/>
+    <rect x="545" y="2505" width="252" height="198"/><rect x="812" y="2505" width="252" height="198"/>
+    <rect x="1078" y="2505" width="350" height="198"/>
+  </g>
+  <g fill="#151E35" stroke="#583B39" stroke-width="4">
+    <rect x="300" y="2522" width="102" height="156"/><rect x="575" y="2522" width="102" height="156"/>
+    <rect x="844" y="2522" width="102" height="156"/><rect x="1110" y="2522" width="102" height="156"/>
+  </g>
+  <g fill="#D8A266"><rect x="316" y="2540" width="8" height="28"/><rect x="336" y="2550" width="8" height="18"/><rect x="356" y="2533" width="8" height="35"/><rect x="382" y="2544" width="8" height="24"/><rect x="590" y="2546" width="8" height="22"/><rect x="614" y="2534" width="8" height="34"/><rect x="644" y="2542" width="8" height="26"/><rect x="858" y="2537" width="8" height="31"/><rect x="883" y="2549" width="8" height="19"/><rect x="918" y="2539" width="8" height="29"/><rect x="1124" y="2544" width="8" height="24"/><rect x="1152" y="2535" width="8" height="33"/><rect x="1184" y="2548" width="8" height="20"/></g>
+  <g fill="#392721"><rect x="18" y="2708" width="1404" height="138"/><rect x="0" y="2768" width="1440" height="82" fill="#241A1F"/></g>
+  <g fill="#FFF1F2" opacity=".9"><rect x="140" y="2540" width="5" height="5"/><rect x="390" y="2600" width="5" height="5"/><rect x="698" y="2518" width="5" height="5"/><rect x="1010" y="2580" width="5" height="5"/><rect x="1320" y="2550" width="5" height="5"/><rect x="836" y="2650" width="5" height="5"/><rect x="510" y="2678" width="5" height="5"/></g>
+  <rect x="1190" y="2510" width="220" height="54" fill="#A53860"/><text x="1212" y="2544" font-family="Courier New, monospace" font-size="16" fill="#FFF1F2">Throw the ball</text>
+  <g><rect x="500" y="2670" width="92" height="70" fill="#DA627D"/><rect x="518" y="2635" width="58" height="42" fill="#450920"/><rect x="516" y="2672" width="60" height="34" fill="#FFA5AB"/><rect x="530" y="2684" width="8" height="8" fill="#450920"/><rect x="556" y="2684" width="8" height="8" fill="#450920"/><rect x="500" y="2690" width="20" height="26" fill="#FFA5AB"/><rect x="574" y="2693" width="28" height="9" fill="#FFA5AB"/><rect x="516" y="2718" width="26" height="20" fill="#A53860"/><rect x="558" y="2718" width="24" height="20" fill="#450920"/></g>
+  <g><rect x="796" y="2694" width="102" height="42" fill="#FF9F43"/><rect x="812" y="2676" width="20" height="22" fill="#FF9F43"/><rect x="862" y="2676" width="20" height="22" fill="#FF9F43"/><rect x="808" y="2704" width="8" height="8" fill="#450920"/><rect x="842" y="2704" width="8" height="8" fill="#450920"/><rect x="875" y="2701" width="30" height="7" fill="#FF9F43"/><rect x="810" y="2734" width="25" height="12" fill="#FFA5AB"/><rect x="858" y="2734" width="25" height="12" fill="#FFA5AB"/></g>
 </svg>

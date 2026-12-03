@@ -15,9 +15,11 @@ cloud "Static file origin\n(local server / intended InfinityFree)" as Origin {
   artifact "js/main.js" as Main
   artifact "js/i18n.js" as I18n
   artifact "js/garden.js" as GardenModule
+  artifact "js/pet-animation.js" as PetModule
   artifact "data/stack.json\ntile map, zones, plants, projects" as MapData
   artifact "locales/en.json\nlocales/ru.json\nlocales/kk.json" as Locales
   artifact "assets/pixel-play.svg" as Art
+  artifact "assets/library-background.png\nlocally stored · MIT" as LibraryArt
 }
 
 package "Visitor browser — local runtime" as Browser {
@@ -29,7 +31,9 @@ package "Visitor browser — local runtime" as Browser {
   component "Technology / project panel" as Panel
   component "Semantic text alternative\nscreen reader + canvas-failure fallback" as List
   component "Categorized stack renderer" as Stack
-  component "Privacy + compact library pixel pets\ngirl tosses; smaller cat catches; replay; no caption" as Footer
+  component "Privacy footer and 4:1 library scene\nfull image visible · no caption" as Footer
+  component "Pet fetch state machine\nIDLE → THROWING → CHASING → CATCHING\n→ RETURNING → IDLE" as PetFSM
+  component "Decorative CSS snowfall\nno piles or drifts; reduced-motion static" as Snow
   component "Locale controller\nvalidated JSON and lang metadata" as LocaleController
   artifact "In-memory game state\nplayer + discoveries" as GameState
   artifact "Optional localStorage\nportfolio.locale only" as Preference
@@ -62,6 +66,13 @@ LocaleController --> DOM : text, names, metadata and html lang
 LocaleController --> Garden : refresh panel, list, zones and canvas labels
 LocaleController --> Preference : guarded locale-only read/write
 Art --> Footer : original animated SVG, static under reduced motion
+LibraryArt --> Footer : licensed background, no crop
+Styles --> Snow : CSS flakes
+Snow --> Footer : decorative overlay
+Main --> PetModule : initialize on locale setup
+PetModule --> PetFSM : one visitor-triggered sequence
+PetFSM --> Art : arm, ball, four-paw cat poses
+PetFSM --> Footer : button state and localized live status
 Console --> DOM : textContent output and profile links
 Stack --> DOM : DOM nodes / textContent
 Visitor --> Garden : arrows, WASD, D-pad, tap/click, E or Inspect
@@ -72,13 +83,13 @@ note bottom of Browser
   Language query parameter wins over saved locale, then English.
   Storage failure leaves in-memory language switching available.
   Garden movement and discoveries are never persisted or transmitted.
-  The semantic list stays in the accessibility tree; it appears visually only if the canvas fails.
+  The semantic text alternative stays in the accessibility tree; it appears visually only if the canvas fails. No visible list toggle exists.
   Signposts point toward zones that still have undiscovered plants.
 end note
 
 legend bottom
   No application server, database, authentication, external game engine or runtime dependency.
-  No game textures, sounds, sprites or logo are reused.
+  No game code, foreground sprites, textures, sounds or logo are reused. The library image has a separate MIT record.
   InfinityFree is the intended static host; no deployment is recorded yet.
 endlegend
 @enduml

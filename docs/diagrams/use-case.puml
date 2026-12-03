@@ -13,16 +13,16 @@ actor "Screen reader" as ScreenReader
 
 rectangle "Single-page static portfolio" {
   usecase "Read Almaty/SWE introduction\nand spoken languages\nFR-01" as UC_Home
-  usecase "Navigate Home and\nTech Stack anchors\nFR-11" as UC_Navigation
+  usecase "Navigate Home, Projects\nand Tech Stack anchors\nFR-11" as UC_Navigation
   usecase "Request projects, courses,\neducation or hobbies\nwith local console commands" as UC_Content
   usecase "Review grouped stack\ncatalog and project context\nFR-04" as UC_Stack
   usecase "Explore 20 technologies\nin the tile garden\nFR-13" as UC_Garden
   usecase "Walk, avoid obstacles\nand discover plants\nAC-26–AC-27" as UC_Walk
   usecase "Inspect a technology\nor project shed\nAC-27" as UC_Inspect
-  usecase "Access localized technology\ntext alternative\nFR-14" as UC_List
+  usecase "Access localized semantic\ntechnology text alternative\nFR-14" as UC_List
   usecase "Change English, Russian\nor Kazakh\nFR-08–FR-10" as UC_Language
   usecase "Read privacy statement\nand pixel-art footer\nFR-07" as UC_Privacy
-  usecase "Replay the original girl\nthrowing a ball for the\nsmaller cat to catch\nFR-15" as UC_PetPlay
+  usecase "Activate localized throw\ncontrol to play the original\ngirl-and-cat fetch scene\nFR-15, AC-32" as UC_PetPlay
   usecase "Use local contact command\nto open supplied profiles\nFR-07, FR-12" as UC_Contact
   usecase "Move one tile per input\nwith reduced motion\nNFR-14" as UC_Reduced
 }
@@ -56,10 +56,13 @@ end note
 legend bottom
   One HTML route; Projects, Learning, About and Education pages are not routes.
   Console commands use local text and never execute or save input.
-  Pet play uses original local SVG/CSS with a compact library backdrop;
-  the girl throws a ball for the smaller cat to catch, and the control
-  replays the sequence. The action is not persisted and has no visible caption.
+  Pet play uses original foreground SVG art over the locally licensed,
+  full-width 4:1 library background. Clicking or keyboard-activating
+  the button triggers IDLE → THROWING → CHASING → CATCHING → RETURNING
+  → IDLE once; it never autoplays. The cat catches the ball and returns.
+  Decorative snow falls, with no snow piles or drifts. Play is not persisted.
   No footer contact block; contact links appear on explicit request.
-  No account, backend, tracking, game asset, sound or external runtime dependency.
+  No account, backend, tracking, reused foreground game asset, sound or external runtime dependency.
+  One locally stored MIT-licensed library background is recorded in the asset register.
 endlegend
 @enduml
