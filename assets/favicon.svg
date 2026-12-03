@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">SN portfolio mark</title>
+  <rect x="3" y="3" width="58" height="58" fill="#450920" stroke="#FFA5AB" stroke-width="2"/>
+  <path d="M12 15h40M12 49h40" stroke="#A53860" stroke-width="2"/>
+  <text x="32" y="40" fill="#FFA5AB" font-family="Courier New,monospace" font-size="21" font-weight="700" text-anchor="middle">SN</text>
+</svg>

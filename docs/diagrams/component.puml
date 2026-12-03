@@ -1,0 +1,84 @@
+@startuml portfolio_components
+title KBTU Portfolio — Static Site and Pixel Garden
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+
+actor "Visitor" as Visitor
+
+cloud "Static file origin\n(local server / intended InfinityFree)" as Origin {
+  artifact "index.html\nhero, console, garden, footer" as Page
+  artifact "css/styles.css" as Styles
+  artifact "js/main.js" as Main
+  artifact "js/i18n.js" as I18n
+  artifact "js/garden.js" as GardenModule
+  artifact "data/stack.json\ntile map, zones, plants, projects" as MapData
+  artifact "locales/en.json\nlocales/ru.json\nlocales/kk.json" as Locales
+  artifact "assets/pixel-play.svg" as Art
+}
+
+package "Visitor browser — local runtime" as Browser {
+  component "Single-page shell\nanchors and sections" as Shell
+  component "Responsive navigation" as Navigation
+  component "Fixed local console\nallowlisted content commands" as Console
+  component "Garden controller\npathfinding, collision, camera" as Garden
+  component "Canvas renderer\n16×16 colored rectangles" as Renderer
+  component "Technology / project panel" as Panel
+  component "Semantic text alternative\nscreen reader + canvas-failure fallback" as List
+  component "Categorized stack renderer" as Stack
+  component "Privacy + compact library pixel pets\ngirl tosses; smaller cat catches; replay; no caption" as Footer
+  component "Locale controller\nvalidated JSON and lang metadata" as LocaleController
+  artifact "In-memory game state\nplayer + discoveries" as GameState
+  artifact "Optional localStorage\nportfolio.locale only" as Preference
+  artifact "Rendered DOM and canvas" as DOM
+}
+
+cloud "External profile sites" as Profiles {
+  component "LinkedIn" as LinkedIn
+  component "GitHub" as GitHub
+}
+
+Visitor --> Origin : requests relative static files
+Origin --> Browser : HTML, CSS, JS and JSON
+Page --> Shell : semantic structure
+Styles --> DOM : rose palette, responsive layout, focus, reduced motion
+Main --> Navigation : mobile disclosure and anchors
+Main --> Console : fixed local commands
+Main --> Stack : active-locale category cards
+Main --> GardenModule : initialize after locale load
+GardenModule --> Garden : map + translated-content provider
+MapData --> Garden : 48×28 map, seven zones, 20 plants
+Garden --> Renderer : position, camera and discovery state
+Renderer --> DOM : canvas pixels
+Garden --> GameState : memory only; reset on leave/reload
+Garden --> Panel : selected plant / project shed details
+Garden --> List : technology fallback content
+Locales --> LocaleController : local JSON dictionaries
+I18n --> LocaleController : validate/apply locale
+LocaleController --> DOM : text, names, metadata and html lang
+LocaleController --> Garden : refresh panel, list, zones and canvas labels
+LocaleController --> Preference : guarded locale-only read/write
+Art --> Footer : original animated SVG, static under reduced motion
+Console --> DOM : textContent output and profile links
+Stack --> DOM : DOM nodes / textContent
+Visitor --> Garden : arrows, WASD, D-pad, tap/click, E or Inspect
+Visitor --> LinkedIn : explicit console contact command
+Visitor --> GitHub : explicit console contact command
+
+note bottom of Browser
+  Language query parameter wins over saved locale, then English.
+  Storage failure leaves in-memory language switching available.
+  Garden movement and discoveries are never persisted or transmitted.
+  The semantic list stays in the accessibility tree; it appears visually only if the canvas fails.
+  Signposts point toward zones that still have undiscovered plants.
+end note
+
+legend bottom
+  No application server, database, authentication, external game engine or runtime dependency.
+  No game textures, sounds, sprites or logo are reused.
+  InfinityFree is the intended static host; no deployment is recorded yet.
+endlegend
+@enduml

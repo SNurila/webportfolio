@@ -1,0 +1,131 @@
+# Portfolio design and architecture
+
+**Project:** KBTU Information Systems personal portfolio
+**Updated:** 3 December 2026
+**Status:** Single-page local implementation; public deployment and final content/translation review are outstanding.
+
+## Design direction
+
+The page uses the approved #FFA5AB, #DA627D, #A53860 and #450920 palette, with pink-only page surfaces, a quiet grid texture, crisp outlined panels and a locally available fixed-width system font with a blocky pixel treatment. Controls use brighter rose fills with dark-rose hover states for contrast against the page. The hero pairs Salamat’s name, Almaty/SWE/language introduction and a local interactive console. Visitors can request projects, subjects, education, hobbies and contact links from the console. The tech-stack section presents a walkable garden with 20 plant discoveries, original pixel flowers, a larger player sprite, high-contrast zone labels and a project tool shed. The same technology details remain in semantic text for screen readers and appear visibly if the canvas is unavailable; no visible list toggle is shown. The original pixel-art girl throws a ball to a smaller orange cat in front of rose library bookcases in a shorter, screen-wide footer scene. The localized button replays the local SVG fetch choreography, and a hidden live region announces it; there is no visible caption.
+
+The grouped-card reference informed only the independently authored technology layout. The pixel scene is original SVG/CSS work; no logo, font, image, code, animation or proprietary asset is copied. There is no cube, 3D scene, WebGL, external component or runtime library.
+
+## Sitemap
+
+```text
+/index.html
+  ├── #home          Identity, introduction, console
+  ├── #tech-stack    Interactive 20-item flower garden, accessible text alternative and eight stack categories
+  └── footer         Privacy statement and full-width interactive pixel pets
+
+Local console commands (no separate route):
+  help / about / projects / courses / education / hobbies / contact / clear
+```
+
+The earlier Projects, Learning, About and Education HTML pages have been removed at the student's request. The console now returns those details in place. The only page navigation is a set of in-page anchors; the language selector remains in the shared header.
+
+## Page and component structure
+
+| Component | Content and behavior |
+| --- | --- |
+| Header | Brand initials, anchor navigation to Home/Tech stack, language selector and native mobile disclosure |
+| Hero copy | Student name, Almaty location, KBTU/Information Systems, SWE focus and spoken languages |
+| Local console | Quick command buttons, keyboard input, live output, clear control and profile links for the contact command |
+| Tech garden | A 48×28 top-down tile map, rendered as 16×16 pixel tiles on canvas; 20 plants, seven zones/signposts, collision, follow camera, keyboard/D-pad/click movement, inspect panel and discovery count |
+| Garden text alternative | Semantic descriptions and project context for the same 20 technologies; screen-reader accessible and visible if canvas setup fails |
+| Full stack catalog | Eight data-driven cards with localized category headings/descriptions and tool labels from JSON |
+| Footer | Privacy statement, page signature and full-width 4:1 library scene with the entire background image visible, plus an original animated girl, smaller cat, ball toss/catch and localized replay control; no added gap after the scene, visible caption or contact panel |
+
+The HTML provides semantic header, nav, main, section and footer landmarks with one `h1`. Console input is resolved through a fixed command allowlist, normalized to lowercase and rendered using DOM APIs and `textContent`. It cannot execute shell commands or arbitrary code. Input and history are not sent or stored.
+
+## Navigation mechanism
+
+The desktop header links to `#home` and `#tech-stack`. At widths up to 760 px, the native `<details>/<summary>` menu discloses those links. JavaScript closes it when an anchor is selected, closes it on Escape and restores focus to the summary. If JavaScript is unavailable, the HTML starts open and the anchor navigation remains usable. The page has no internal HTML route propagation.
+
+Console commands are the content access path: fixed commands return local descriptions directly in the live console. The `contact` command adds only the supplied LinkedIn and GitHub external links; there is no footer contact block. The technology catalog is not exposed as a console command. Those links open in a new tab with `rel="noopener noreferrer"`.
+
+## Multilingual content architecture
+
+The English HTML is a readable baseline. Stable `data-i18n`, `data-i18n-aria-label`, `data-i18n-content` and `data-i18n-alt` attributes identify UI copy, metadata and the pixel scene alternative text. `locales/en.json`, `locales/ru.json` and `locales/kk.json` share one schema for interface strings, console responses, garden descriptions/projects and stack categories. `data/stack.json` stores the map geometry, zone/technology identifiers and project-to-technology relationships. Technical product names remain as their established names; category labels, descriptions, command labels, metadata and accessible names are localized.
+
+At startup, `js/i18n.js` loads the English dictionary and checks required page keys. It compares the selected JSON structure with English before applying it. The stack catalog, garden panel and semantic text alternative are built from the active locale with DOM APIs and `textContent`; changing locale rebuilds the catalog, console response, open garden panel, zone labels, text alternative and pixel scene alternative text. The canvas signs use icon-like arrows rather than tiny embedded labels. The page's `lang` attribute and metadata are updated. If a locale is missing or incomplete, the previous complete language remains active. UTF-8 supports Russian and Kazakh characters.
+
+## LocalStorage and fallback behavior
+
+The site stores one value: `portfolio.locale` with `en`, `ru` or `kk`. Garden discoveries, player position, console input, visitor identity, project preferences and contact data remain in memory and are not persisted. Storage reads and writes are guarded. A valid `?lang=` value takes priority over stored preference; when storage is blocked, the current selection and URL still work for the session. English is the default when neither source has a supported locale. The URL updates with `history.replaceState` without a reload.
+
+The page includes no analytics or tracking script and does not capture UTM/yclid values or set tracking cookies. Analytics/CRM and cookie-capture names in the technology catalog describe student-provided work context only. The hosting provider and external profile sites may process requests under their own policies; the privacy wording should be checked against actual host behavior before launch.
+
+## Responsive and accessibility behavior
+
+The layout uses fluid gutters and breakpoints at 1040, 760, 520 and 360 px. On narrow screens, the hero stacks the introduction above the console; the garden becomes one column, the D-pad and inspect control remain touch-sized, zone labels wrap at the available width, and the compact library pet animation spans the viewport. Tool chips wrap, command controls maintain practical 44 px targets and the console output can scroll without widening the page. The intended range is 360–1920 CSS px; source rules alone do not prove the absence of overflow at every width.
+
+The markup includes a skip link, labelled language select, live console output and live discovery counter, focusable canvas, labelled controls, semantic headings and keyboard-visible focus. A semantic text alternative offers all game content to screen readers while the canvas is active and becomes visible automatically if canvas initialization fails; the visible “View as list” control was removed at the student’s request. The player can walk with arrows/WASD, D-pad or click/tap; E or Inspect opens an adjacent object, and tapping an object walks to it before opening. Plant appearance changes on discovery, not skill level. Scroll reveals use IntersectionObserver as progressive enhancement. Entrance/reveal movement is brief, and `prefers-reduced-motion` disables smooth movement and decorative transitions; the garden advances one tile per keypress and the footer art becomes static. Screen-reader, contrast-tool, usability and broad cross-browser verification remain pending.
+
+## Architectural decisions and trade-offs
+
+| ID | Decision | Alternative | Benefit | Trade-off |
+| --- | --- | --- | --- | --- |
+| ADR-01 | One static HTML page with anchor sections and console-based content access | Five separate page routes | Matches the requested experience, avoids broken/deep routes on static hosting, keeps console central | Long page; visitors need command labels or anchors to locate information |
+| ADR-02 | JSON dictionaries hold localized console responses and stack category data | Hard-coded locale branches in JavaScript or duplicated pages | Content stays reviewable apart from layout, three locale schemas can be compared | Larger JSON files and an additional data-rendering step |
+| ADR-03 | Native `<details>/<summary>` for mobile navigation with small JS enhancement | Custom modal or JS-only menu | Built-in disclosure and keyboard behavior; navigation remains visible if JS fails | Native styling differs slightly among browsers |
+| ADR-04 | Store only selected locale with URL and English fallback | Cookies/server preference or no persistence | Works on static hosting and minimizes stored visitor data | Browser storage may be blocked or cleared; locale query may appear in copied URLs |
+| ADR-05 | Data-driven outlined stack cards with text labels | Remote logo/icon service or copied technology badges | Recreates the supplied grouped-card direction using original assets and no dependencies | No official product logos; dense categories require responsive wrapping |
+| ADR-06 | Fixed local command map and safe text-node output | Static content links, remote terminal service or unrestricted shell | Projects and education are directly discoverable through the requested console without a backend | Command responses can become long; output is scrollable and command names are English |
+| ADR-07 | No analytics, tracking or UTM/yclid capture in this portfolio | Reuse CRM measurement integrations at runtime | Keeps the public portfolio from collecting or transmitting visitor data | The stack catalog documents tool experience without an interactive demo |
+| ADR-08 | Brief one-shot section reveal and a small original SVG pixel animation | Continuous scroll-linked movement or page transitions | Adds motion without a dependency and respects reduced motion | Browsers without IntersectionObserver show sections immediately; the art stays static when motion is reduced |
+| ADR-09 | Use a locally available fixed-width system font with antialiasing disabled where supported and a subtle block shadow on headings | Download and bundle a bitmap or Minecraft font | Gives the page an original pixel-inspired treatment without a remote asset or redistributed font | Exact glyphs vary by operating system; this is not a bitmap or Minecraft font |
+| ADR-10 | Draw the garden from original colored canvas rectangles and a local JSON tile map | Copy a commercial game’s sprites/textures or add an external game engine | Keeps the game static-host compatible, original and dependency-free while preserving collision and camera behavior | More custom drawing logic and no sound/asset library; exact visual polish depends on manual browser review |
+| ADR-11 | Keep garden progress in memory and provide a semantic text alternative without a visible list toggle | Persist discoveries or add another visible control | Avoids extra visitor state and keeps stack details available to assistive technology | Discoveries reset after reload; visual users use the garden when canvas works, while a visible list appears only as a canvas-failure fallback |
+| ADR-12 | Draw a repeating ball toss/catch sequence in the original footer SVG and let the button replay that local scene | Reuse extension sprites, code or runtime; animate unrelated overlay pieces | Keeps the girl’s throw, the smaller cat’s pounce and the ball’s landing synchronized in one local asset without a dependency | The short scene loops while motion is allowed; reduced-motion settings leave a still scene, and the interaction does not reproduce the extension’s full pet panel or behavior |
+| ADR-13 | Draw an original short library backdrop and a flower-rich garden using local rectangles, and increase garden type/avatar scale and contrast | Keep the plain garden view and tall blank footer art | Improves scene context and readability without adding image assets or dependencies | The garden is denser and the pixel library remains a stylized illustration rather than a photo-real room |
+
+## Requirements-to-component mapping
+
+| Requirement area | Component | Status and note |
+| --- | --- | --- |
+| FR-01 introduction | Hero copy | Student-supplied intro and KBTU identity |
+| FR-02 education | Console `education` | KBTU, Information Systems and Aktobe school are present |
+| FR-03 completed subjects | Console `courses` | Six supplied subjects; no grades shown |
+| FR-04 skills/projects | Garden, text fallback, full stack catalog and console `projects` | Supplied tools and summaries; no proficiency levels, statistics or unreviewed project links |
+| FR-13 tech exploration | `js/garden.js`, `data/stack.json`, translated list/panel | 20 plants, progress counter, signs, bloom-on-discovery and project shed; memory-only state |
+| FR-14 accessible alternative | Semantic garden list, visually hidden while canvas works and visible on canvas failure | Same 20 items are readable without a visible list toggle |
+| FR-15 pet interaction | Footer “Throw the ball” button and original pixel scene | Replays the local girl-and-cat toss/catch sequence, translated live status, no saved state |
+| FR-05 hobbies/achievements/activities | Console `hobbies`; private planning TODO | Formula 1, art and music are present; score claims and unsupplied activities remain unpublished |
+| FR-06 future plans | Not shown | Student input still required; no placeholder is published |
+| FR-07 contact/privacy | Footer privacy statement and console `contact` command | Public profile links appear only after an explicit local command; no form or personal email |
+| FR-08–FR-10 localization | Header selector, JSON locales and `js/i18n.js` | Complete key/schema checks are automated; human language review remains open |
+| FR-11 navigation | Anchor navigation and fixed console commands | Single-page structure; removed routes have no links |
+| FR-12 reviewed links | Contact command | LinkedIn/GitHub only, both with safe new-tab attributes |
+| NFR-01–NFR-03 responsive/accessibility | `css/styles.css`, semantic HTML, `js/main.js` | Safeguards exist; broad manual verification remains outstanding |
+| NFR-04–NFR-05 privacy/security | Static files, locale-only localStorage, memory-only garden state | No backend or tracking runtime; host privacy review remains open |
+| NFR-13–NFR-15 game/accessibility/readability | Canvas renderer, screen-reader text alternative, larger high-contrast UI, flowers and reduced-motion movement | Original rectangles, keyboard and touch controls; browser/accessibility review remains open |
+| NFR-06 performance | No external runtime assets | Payload/LCP not measured |
+| NFR-07/NFR-09 locale maintainability | `locales/*.json`, `js/i18n.js` | Parallel locale schema, content separated from presentation |
+| NFR-08/NFR-10 browser/static behavior | One static route and relative assets | Local testing is required; no deployment claim |
+| NFR-11 free hosting | Static file structure | InfinityFree deployment is not recorded |
+| NFR-12 source/rights | Content inventory and asset register | Claims are student-supplied; project contribution and translations still require review |
+
+## Repository structure
+
+```text
+index.html
+css/styles.css
+js/main.js, js/i18n.js
+locales/en.json, locales/ru.json, locales/kk.json
+data/stack.json
+assets/favicon.svg, assets/pixel-play.svg, assets/README.md
+docs/requirements.md, docs/backlog.md, docs/content-inventory.md
+docs/privacy-ethics.md, docs/asset-licenses.md, docs/design.md
+docs/diagrams/*.puml and low-fidelity SVG wireframes
+tests/site.test.js
+README.md, AGENTS.md, package.json, .gitignore
+```
+
+The content inventory and private TODO are local-only files ignored by Git. Deploy `index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`; `data/stack.json` is required for the garden. Do not upload `.agents/`, `.git/`, `tests/` or private planning documents.
+
+## Diagrams, wireframes and reuse
+
+The editable architecture sources are [use-case.puml](diagrams/use-case.puml) and [component.puml](diagrams/component.puml). The desktop and mobile SVGs are low-fidelity planning artifacts; update them when the current hero/console/stack composition changes. See [diagrams/README.md](diagrams/README.md) for status.
+
+The portfolio uses no third-party UI component, logo, font or runtime library. Header, console, stack cards, grid texture, glyphs, favicon and animated pixel characters are original local work. The footer places the girl-and-cat animation over a locally stored 4:1 VS Code Pets library background, with the image's full composition visible. Its source, pinned file revision, MIT notice and attribution are recorded in [the asset register](asset-licenses.md) and `assets/licenses/`. No other reference code, words or images are copied.

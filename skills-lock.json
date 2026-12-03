@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "skills": {
+    "frontend-design": {
+      "source": "Ilm-Alan/frontend-design",
+      "commit": "f8966e6cc9b90247aa102d71f7e675ec3462b419",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "45002204f1a9256bc26e301aaa5bbb0697207d7ae8c60662c531784f0c056004",
+      "installMode": "copy"
+    },
+    "make-interfaces-feel-better": {
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "commit": "6d9f2f1df10e8ce2ae1708598a73b0506fb98794",
+      "sourceType": "github",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "computedHash": "076aa566b86b44e1691a4167ea88a85d6853c5f2eb00c39cc719ce5fa21d0731",
+      "installMode": "copy"
+    }
+  }
+}

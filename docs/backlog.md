@@ -1,0 +1,76 @@
+# KBTU Personal Portfolio — Prioritized Backlog
+
+**Updated:** 3 December 2026
+**Status:** Single-page local redesign, walkable tech garden and screen-wide interactive pixel pet scene are implemented locally. Content and translation review remain open; verification, deployment and release evidence are outstanding.
+**Planning basis:** [Requirements baseline](requirements.md).
+**Team assumption:** Individual student project, as stated in the assignment brief.
+
+## 1. Product goal
+
+Deliver an original, truthful, privacy-conscious portfolio for a KBTU Information Systems student. Visitors can explore approved education, learning, skills/projects and interests in English, Russian or Kazakh on desktop and mobile. The release is intended for free static InfinityFree hosting and must have verifiable engineering evidence. The implementation is not yet recorded as deployed or teacher-approved.
+
+## 2. MoSCoW priorities and status
+
+| Priority | Backlog item | Related requirements/stories | Iteration | Current status and exit evidence |
+| --- | --- | --- | --- | --- |
+| **Must** | **PBI-01 — Requirements baseline.** Maintain scope, FR/NFR, stories, acceptance criteria, traceability and DoD. | All FR/NFR, US-01–US-12 | I1 | **Draft baseline present.** Teacher checkpoint/feedback remains unrecorded; see `docs/requirements.md`. |
+| **Must** | **PBI-02 — Verified content inventory and privacy review.** Classify content and record sources, claims, assets and human review. | FR-01–FR-07, NFR-04, NFR-12; US-01–US-06 | I1 | **Inventory drafted; review open.** Supplied content is separated into public, private and omitted items. Student wording, project contribution, external destinations and all translations still need review. |
+| **Must** | **PBI-03 — Design package.** Sitemap, 1440/390 low-fidelity wireframes, diagrams, architecture and design trade-offs. | FR-08–FR-11, NFR-01–NFR-03, NFR-07; US-07–US-10 | I1 | **Updated for the approved single-page scope.** PlantUML sources describe the hero console, stack catalog, locale controller, privacy footer and console contact command; the desktop/mobile wireframes match this structure. They are not browser screenshots. |
+| **Must** | **PBI-04 — Portfolio structure and content.** Implement approved information using semantic HTML, CSS and vanilla JS. | FR-01–FR-07, FR-11–FR-12; US-01–US-06, US-08 | I1 | **Single-page redesign implemented locally.** The console returns projects, coursework, education, hobbies and contact details; the stack is a separate section with an interactive garden, text list and categorized cards. Future plans and extracurricular details remain omitted pending student input. |
+| **Must** | **PBI-05 — Three complete locales.** JSON locale files, selector, metadata and human-reviewed EN/RU/KK content. | FR-08–FR-10, FR-13, NFR-07, NFR-09; US-07 | I1 | **Technical behavior implemented.** All three JSON files have matching structure and include the garden; human translation/terminology approval and hosted check remain open. |
+| **Must** | **PBI-06 — GitHub and AI-workflow evidence.** Meaningful commits, repository guidance and required prompt/tool/review evidence. | NFR-05, NFR-07, NFR-12 | I1–I2 | **Partially present.** README and AGENTS.md exist; project-local design skills and lock file are present. A meaningful commit history and complete AI evidence log are not recorded here. |
+| **Must** | **PBI-07 — Quality, security and usability.** Execute required tests, link each AC to actual results, and complete manual/browser/accessibility checks. | All NFR; AC-01–AC-31 | I2 | **Automated checks passed on 3 Dec 2026:** `npm test` 14/14; JavaScript syntax, locale/map JSON parsing and consistency, SVG XML parsing and `git diff --check` passed. Safari desktop inspection confirmed the garden, opened its 20-item text alternative and showed the full-width footer art. Locale switching/fallback is automated; manual native-menu selection, mobile, screen-reader, other-browser, console-error, performance and deployed behavior checks remain open. |
+| **Must** | **PBI-08 — Independent code review.** Review scope, security, accessibility and maintainability; document dispositions with evidence. | NFR-03–NFR-07, NFR-10, NFR-12 | I2 | **Not recorded as started.** Require real review findings and evidence; do not fabricate suggestions or reviewers. |
+| **Must** | **PBI-09 — Free deployment and launch checks.** Publish to a free InfinityFree subdomain over HTTPS and verify the public site. | NFR-05, NFR-08, NFR-10, NFR-11; AC-17, AC-20, AC-22, AC-23 | I2 | **Not deployed.** Need public URL, commit/release reference, launch date, hosted checks and any host limitations. |
+| **Must** | **PBI-10 — Submission package and reflection.** Prepare report, source/diagram links, evidence, demo and reflection. | Requirements DoD | I2 | **Outstanding.** Prepare after verification and deployment evidence exist. |
+| **Should** | **PBI-11 — Performance and refinement.** Measure payload/LCP and correct observed usability issues. | NFR-02, NFR-06, NFR-10 | I2 | **Visual refinements implemented; measurements outstanding.** Record device, network/tool and result before claiming performance targets. |
+| **Must** | **PBI-12 — Accessible motion and interaction polish.** Use purposeful CSS feedback/entrance motion and honor reduced-motion. | NFR-02, NFR-03, NFR-14 | I1/I2 | **Implemented locally.** Console output, responsive D-pad, smooth one-tile garden movement, discovery changes and original footer art use local CSS/vanilla JS; reduced motion disables interpolation and footer animation. The removed cube remains out of scope. |
+| **Must** | **PBI-16 — Interactive tech garden and project shed.** Draw a 16×16 tile world from local map JSON; support collision, camera, keyboard/mobile/click movement, translated plant inspection and discovery count. | FR-13, NFR-13–NFR-14; US-11 | I2 | **Implemented locally.** 20 technology plants across seven zones, signs, project shed and bloom-on-discovery are present. Visual/device testing remains outstanding. |
+| **Must** | **PBI-17 — Accessible garden text alternative.** Provide the same localized technology/project descriptions as semantic text with live discovery announcements; show it when canvas setup fails. | FR-14, NFR-14; US-11 | I2 | **Implemented locally.** The semantic list is screen-reader accessible and visible on canvas failure. The visible toggle was removed per student request; assistive-technology verification remains open. |
+| **Must** | **PBI-18 — Full-width interactive pixel pets.** Give the original footer girl and cat a localized click/tap/keyboard ball toss/catch interaction in a compact library scene; make the cat smaller, keep it screen-wide and honor reduced motion. | FR-15, NFR-01, NFR-03; US-12; AC-30, AC-32 | I2 | **Implemented locally.** The original SVG has a 220px rose-library backdrop, a moving girl, a smaller hopping cat that catches the ball and a replay control; no visible caption, translated live status or saved state. Visual/device review remains outstanding. |
+| **Must** | **PBI-19 — Garden readability and visual polish.** Add original flowers, enlarge the garden player and interface text, raise contrast, remove the visible list toggle, and make the footer a compact library scene. | NFR-03, NFR-15; US-13; AC-28, AC-33 | I2 | **Implemented locally.** Canvas flowers/player, larger labels, accessible no-toggle fallback and shorter library footer are authored in local code/SVG; browser and assistive-technology review remains open. |
+| **Could** | **PBI-13 — Additional language.** Consider only after all required locales and evidence are complete. | FR-08–FR-10, NFR-09 | I2, stretch | **Not selected.** English, Russian and Kazakh remain the full current language set. |
+| **Won't (current scope)** | **PBI-14 — Backend, authentication or private gallery.** Revisit only with a documented need and threat model. | Out of scope | Not planned | **Excluded.** No public requirement justifies the added hosting/security burden. |
+| **Won't (current scope)** | **PBI-15 — Server-backed contact form, analytics, tracking or paid domain/hosting.** Use an approved external professional contact route. | FR-07, NFR-04, NFR-11 | Not planned | **Excluded.** The site links to the supplied LinkedIn and GitHub profiles without collecting a message. |
+
+## 3. Two Agile development iterations
+
+The iterations are outcome-based. Calendar dates, teacher feedback and approvals are recorded only when real evidence exists.
+
+### Iteration 1 — Baseline, content and first local version
+
+**Goal:** produce an agreed requirements baseline, content/privacy plan, reviewable design, and usable multilingual local site.
+
+**Delivered artifacts:** requirements and MoSCoW backlog; content inventory and privacy/license plans; sitemap and architecture; one static page with a local content console, interactive floral tech garden with a screen-reader text alternative, categorized technology catalog and compact screen-wide library pet fetch interaction; responsive CSS; three JSON locales; language persistence/fallback; README and repository instructions; automated checks.
+
+**Open I1 exit items:** owner and human translation reviews; future-plan and extracurricular details or explicit omission; project contribution/link review; aligning visual wireframes with the single-page implementation and updating the diagrams for the tech garden; meaningful source-control and AI-workflow evidence. Therefore I1 is substantially delivered, not fully closed.
+
+### Iteration 2 — Verification, release and submission evidence
+
+**Goal:** verify the prototype against every acceptance criterion, correct defects, publish the approved files, and assemble truthful evidence.
+
+**Planned sequence:**
+
+1. Complete PBI-02 content, translation and rights reviews; resolve content dependencies or record a real scope decision.
+2. Extend the test/traceability record to the required at least 12 executed tests; complete keyboard/accessibility, mobile, cross-browser and independent usability reviews.
+3. Record security and performance observations; conduct an independent code review and document actual finding dispositions.
+4. Deploy only approved static files to the free InfinityFree subdomain and verify the HTTPS site, locale behavior, links and mobile layout.
+5. Assemble report, AI evidence, demo, screenshots and 400–600 word reflection after evidence is available.
+
+**I2 exit criteria:** each applicable acceptance criterion has a method, result and evidence reference; required manual/testing work is recorded; defects have dispositions; the public HTTPS deployment works in required languages; submission files include the required evidence and no credentials/private planning data.
+
+## 4. Dependencies and release gates
+
+- A content gap remains omitted until the student supplies an accurate fact or explicitly agrees to scope it out; generated copy cannot fill it.
+- Locale code parity does not mean translation accuracy. A competent human must review all three language versions.
+- A project link requires destination, contribution, license and privacy review. A publicly visible repository does not itself permit asset/code reuse.
+- Deployment depends on a ready InfinityFree account/subdomain and an approved public content set. Record hosting limitations instead of implying a successful launch.
+- Teacher checkpoint notes depend on actual teacher feedback. Leave approval and reviewer fields unfilled until received.
+- The public repository, submission attachments and hosted file set each need a separate privacy check; `docs/content-inventory.md` and `docs/private-todos.md` are local-only.
+
+## 5. Working agreement
+
+- Keep FR, NFR, US, AC and PBI IDs stable. A scope change must update the requirement, acceptance criteria, story, mapping and implementation notes together.
+- Mark items complete only when their exit evidence exists. Implementation alone does not prove translation, accessibility, hosting or teacher approval.
+- Review the MoSCoW order after real supervisor feedback or new risk evidence; protect privacy, core content, language support, required verification and free deployment ahead of optional polish.
+- Preserve a clear distinction between source-backed facts, student-reported facts, editorial draft wording and unverified claims.

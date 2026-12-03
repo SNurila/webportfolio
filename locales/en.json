@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "title": {
+      "home": "Salamat Nurila — Information Systems student"
+    },
+    "description": {
+      "home": "Salamat Nurila is based in Almaty, Kazakhstan, and studies Information Systems at KBTU with a focus on software engineering. She speaks Kazakh, Russian, and English."
+    }
+  },
+  "ui": {
+    "skipLink": "Skip to main content",
+    "menu": "Menu",
+    "languageLabel": "Language",
+    "languageReady": "English content is active.",
+    "languageError": "That language could not be loaded. The previous language is still active."
+  },
+  "aria": {
+    "homeLink": "Salamat Nurila — home",
+    "primaryNavigation": "Main navigation"
+  },
+  "nav": {
+    "home": "Home",
+    "stack": "Tech stack"
+  },
+  "home": {
+    "eyebrow": "KBTU · Information Systems",
+    "name": "Salamat Nurila",
+    "role": "Information Systems student · SWE",
+    "intro": "I’m based in Almaty, Kazakhstan, and focus on software engineering while studying Information Systems at KBTU. I speak Kazakh, Russian, and English.",
+    "stackLink": "Browse my tech stack",
+    "note": "A personal record of what I study, build and enjoy."
+  },
+  "terminal": {
+    "eyebrow": "Interactive portfolio",
+    "title": "Explore my work from the console.",
+    "description": "Choose a command or type one below. The console runs locally in your browser.",
+    "windowLabel": "nurila@portfolio:~",
+    "localBadge": "LOCAL",
+    "commandsHeading": "Quick commands",
+    "commandHelp": "Help",
+    "commandAbout": "About me",
+    "commandProjects": "Projects",
+    "commandCourses": "Completed subjects",
+    "commandEducation": "Education",
+    "commandHobbies": "Hobbies",
+    "commandContact": "Contact",
+    "outputLabel": "Console output",
+    "formLabel": "Portfolio command input",
+    "inputLabel": "Command",
+    "runButton": "Run",
+    "clearButton": "Clear",
+    "hintPrefix": "Try",
+    "hintSuffix": "or press Enter.",
+    "initial": "Ready. Type help or choose a command.",
+    "responses": {
+      "help": "Commands: help, about, projects, courses, education, hobbies, contact, clear. All responses use local portfolio content.",
+      "about": "I’m Salamat Nurila, based in Almaty, Kazakhstan. I study Information Systems at KBTU with a focus on software engineering (SWE), and speak Kazakh, Russian, and English. I’m a Formula 1 fan and enjoy art and music.",
+      "projects": [
+        "Parkinson’s voice project — FastAPI and SQLAlchemy are used in the project.",
+        "ML Batch Prediction Pipeline — a scikit-learn and pandas batch workflow with SQLite storage, scheduled runs and logging.",
+        "Stock Price Prediction API — an exploration of closing-price prediction with Random Forest regression, FastAPI and Docker.",
+        "AI Telegram Assistant — a Python assistant with language-model responses, knowledge-based answers, fallback handling and conversation context.",
+        "AI Text Summarizer — a Flask web application using Hugging Face Transformers."
+      ],
+      "courses": [
+        "Calculus",
+        "Linear Algebra",
+        "Statistics",
+        "Programming",
+        "Discrete Mathematics",
+        "Machine Learning"
+      ],
+      "education": "Current studies: Information Systems at Kazakh-British Technical University (KBTU). Previous school: Aktobe No. 61 Secondary Comprehensive School.",
+      "hobbies": "I’m a Formula 1 fan. I also enjoy art and music.",
+      "contact": "Choose a public professional profile:",
+      "unknown": "Command not found. Type help to see the available commands."
+    },
+    "linkedin": "Open LinkedIn profile in a new tab",
+    "github": "Open GitHub profile in a new tab"
+  },
+  "stack": {
+    "eyebrow": "Tools & practice",
+    "title": "Explore my tech stack",
+    "description": "Walk the pixel garden to discover technologies. Discoveries track what you explore, not skill level.",
+    "catalogLabel": "Technology categories",
+    "categories": [
+      {
+        "title": "Languages",
+        "description": "Python is my main language for machine learning, APIs and scripts. Java 17 appears in my OOP final project, which used Singleton, Factory Method, Observer and Strategy patterns. I also use JavaScript, TypeScript, HTML, CSS and PHP.",
+        "tools": [
+          "Python",
+          "Java 17",
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "PHP"
+        ]
+      },
+      {
+        "title": "Backend & APIs",
+        "description": "FastAPI and SQLAlchemy are used in a Parkinson’s project. Flask is used for the AI Text Summarizer. I also use Django and Django REST Framework.",
+        "tools": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Flask",
+          "Django",
+          "Django REST Framework"
+        ]
+      },
+      {
+        "title": "Frontend & sites",
+        "description": "Angular; React, Vite, Tailwind and Vitest for Smart Campus Room Checker, built in Bolt; vanilla HTML, CSS and JavaScript for onlineurok.kz; and a WordPress theme built from scratch for effy.kz, alongside Elementor.",
+        "tools": [
+          "Angular",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Vitest",
+          "Bolt",
+          "WordPress",
+          "Custom WordPress themes",
+          "Elementor",
+          "Vanilla HTML/CSS/JS"
+        ]
+      },
+      {
+        "title": "Data & machine learning",
+        "description": "pandas, NumPy and scikit-learn with Logistic Regression, Random Forest, SVM and Gradient Boosting. I also use Hugging Face Transformers. The Telegram assistant uses Anthropic, Gemini and Groq (Llama 3.3 70B) as LLM backends.",
+        "tools": [
+          "pandas",
+          "NumPy",
+          "scikit-learn",
+          "Logistic Regression",
+          "Random Forest",
+          "SVM",
+          "Gradient Boosting",
+          "Hugging Face Transformers",
+          "Anthropic",
+          "Gemini",
+          "Groq",
+          "Llama 3.3 70B"
+        ]
+      },
+      {
+        "title": "Databases",
+        "description": "Relational database systems used in projects and coursework.",
+        "tools": [
+          "PostgreSQL",
+          "SQLite"
+        ]
+      },
+      {
+        "title": "DevOps & tooling",
+        "description": "Docker and Docker Compose; Git and GitHub; Plesk on hoster.kz; InfinityFree for this portfolio; and Python unittest, including in the expense tracker.",
+        "tools": [
+          "Docker",
+          "Docker Compose",
+          "Git",
+          "GitHub",
+          "Plesk",
+          "hoster.kz",
+          "InfinityFree",
+          "unittest"
+        ]
+      },
+      {
+        "title": "CRM integrations & measurement",
+        "description": "CRM work includes amoCRM webhooks, Yandex Metrica offline conversions, Google Tag Manager, Google Sheets, Albato and Radist.Online, plus UTM and yclid cookie capture. This portfolio does not run those analytics or tracking integrations.",
+        "tools": [
+          "amoCRM",
+          "Webhooks",
+          "Yandex Metrica",
+          "Google Tag Manager",
+          "Google Sheets",
+          "Albato",
+          "Radist.Online",
+          "UTM",
+          "yclid"
+        ]
+      },
+      {
+        "title": "Fundamentals & learning",
+        "description": "Networking fundamentals, LeetCode and algorithm patterns. Flutter is my current starting point for mobile development.",
+        "tools": [
+          "Networking fundamentals",
+          "LeetCode",
+          "Algorithm patterns",
+          "Flutter"
+        ]
+      }
+    ],
+    "fullCatalog": "Full categorized stack"
+  },
+  "footer": {
+    "home": "Back to top",
+    "signature": "Salamat Nurila · KBTU Information Systems",
+    "animationAlt": "Pixel-art girl throws a ball for a smaller orange cat to catch in front of rose-colored library shelves.",
+    "playButton": "Throw the ball",
+    "animationPlaying": "The girl throws the ball. The smaller orange cat jumps up and catches it!"
+  },
+  "contact": {
+    "linkedinLabel": "Open LinkedIn profile in a new tab",
+    "githubLabel": "Open GitHub profile in a new tab"
+  },
+  "privacy": {
+    "label": "Privacy",
+    "heading": "A small, local preference",
+    "body": "This portfolio stores only the selected language when browser storage is available. Garden discoveries stay in page memory and reset when you leave or reload. It does not load analytics or tracking scripts, set tracking cookies, or collect contact submissions. LinkedIn and GitHub have their own privacy practices."
+  },
+  "garden": {
+    "eyebrow": "A walkable pixel garden",
+    "description": "Discover 20 technologies in a walkable garden. Move with arrow keys or WASD, use the on-screen pad, or tap a tile. Stand beside a plant and press E, tap it, or select Inspect. Your progress resets when you leave.",
+    "mapLabel": "Top-down interactive pixel garden with flower beds. Use arrow keys or WASD to walk; click a tile to walk there.",
+    "counter": "Discovered {found} of {total}",
+    "announcement": "Discovered {name}. {found} of {total} technologies found.",
+    "instructionsTitle": "How to explore",
+    "movement": "Arrow keys or WASD move one tile at a time.",
+    "interact": "Stand beside a plant or shed and press E, or tap it.",
+    "clickWalk": "Click or tap an open tile to walk there.",
+    "listTitle": "Garden technologies",
+    "listDescription": "A screen-reader-accessible text version of the garden technologies, descriptions and supplied project context.",
+    "zonesTitle": "Garden zones",
+    "foundInZone": "{found} of {total} found",
+    "panelInitialTitle": "Choose a plant to inspect",
+    "panelInitialDescription": "Walk next to a plant and press E, tap a plant, or visit the tool shed.",
+    "projectsLabel": "Projects using this technology",
+    "noProjects": "No specific project is listed for this stack item.",
+    "toolsLabel": "Tools used",
+    "projectShed": "Project tool shed",
+    "projectShedDescription": "Projects and the technologies supplied for each one.",
+    "nextZone": "Signposts point to zones with undiscovered plants.",
+    "zones": {
+      "backend": "Backend bed",
+      "greenhouse": "Greenhouse",
+      "frontend": "Frontend flower patch",
+      "data": "Data and ML orchard",
+      "seedling": "Seedling corner",
+      "shed": "Project tool shed",
+      "database": "Database pond"
+    },
+    "zoneSigns": {
+      "backend": "Backend",
+      "greenhouse": "Greenhouse",
+      "frontend": "Frontend",
+      "data": "Data / ML",
+      "seedling": "Seedlings",
+      "shed": "Projects",
+      "database": "Database"
+    },
+    "controls": {
+      "up": "Move north",
+      "down": "Move south",
+      "left": "Move west",
+      "right": "Move east",
+      "inspect": "Inspect nearby plant or shed"
+    },
+    "technologies": {
+      "python": {
+        "name": "Python",
+        "description": "Your main language for machine learning, APIs and scripts."
+      },
+      "fastapi": {
+        "name": "FastAPI",
+        "description": "An API framework listed for the Parkinson’s voice project and Stock Price Prediction API."
+      },
+      "flask": {
+        "name": "Flask",
+        "description": "A Python web framework used in the AI Text Summarizer."
+      },
+      "django": {
+        "name": "Django",
+        "description": "A web framework in your supplied technical stack; no specific project is listed here."
+      },
+      "drf": {
+        "name": "Django REST Framework",
+        "description": "A Django API toolkit in your supplied technical stack; no specific project is listed here."
+      },
+      "docker": {
+        "name": "Docker",
+        "description": "Used in the Stock Price Prediction API project."
+      },
+      "git": {
+        "name": "Git",
+        "description": "Version-control tool in your supplied stack; no specific project is listed here."
+      },
+      "github": {
+        "name": "GitHub",
+        "description": "Code hosting and version control in your supplied stack; no specific project is listed here."
+      },
+      "angular": {
+        "name": "Angular",
+        "description": "A frontend framework in your supplied technical stack; no specific project is listed here."
+      },
+      "react": {
+        "name": "React",
+        "description": "Used in the Smart Campus Room Checker."
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "description": "Used for the onlineurok.kz landing page."
+      },
+      "htmlcss": {
+        "name": "HTML / CSS",
+        "description": "Used for the onlineurok.kz landing page."
+      },
+      "java": {
+        "name": "Java 17",
+        "description": "Used in the OOP final project alongside GoF design patterns."
+      },
+      "pandas": {
+        "name": "pandas",
+        "description": "Used in the ML Batch Prediction Pipeline."
+      },
+      "numpy": {
+        "name": "NumPy",
+        "description": "A numerical-computing library in your supplied data and ML stack; no specific project is listed here."
+      },
+      "scikitlearn": {
+        "name": "scikit-learn",
+        "description": "Used in the ML Batch Prediction Pipeline and Stock Price Prediction API."
+      },
+      "huggingface": {
+        "name": "Hugging Face Transformers",
+        "description": "Used in the AI Text Summarizer."
+      },
+      "flutter": {
+        "name": "Flutter",
+        "description": "A new mobile-development learning focus you are just starting."
+      },
+      "postgresql": {
+        "name": "PostgreSQL",
+        "description": "A relational database in your supplied technical stack; no specific project is listed here."
+      },
+      "sqlite": {
+        "name": "SQLite",
+        "description": "Used for storage in the ML Batch Prediction Pipeline."
+      }
+    },
+    "projects": {
+      "parkinson": {
+        "name": "Parkinson’s voice project",
+        "summary": "FastAPI and SQLAlchemy are used in this project."
+      },
+      "mlBatch": {
+        "name": "ML Batch Prediction Pipeline",
+        "summary": "A scikit-learn and pandas workflow with SQLite storage, scheduled runs and logging."
+      },
+      "stockApi": {
+        "name": "Stock Price Prediction API",
+        "summary": "A closing-price prediction exploration using Random Forest regression, FastAPI and Docker."
+      },
+      "telegram": {
+        "name": "AI Telegram Assistant",
+        "summary": "A Python assistant using Anthropic, Gemini and Groq (Llama 3.3 70B) as language-model backends."
+      },
+      "summarizer": {
+        "name": "AI Text Summarizer",
+        "summary": "A Flask application using Hugging Face Transformers."
+      },
+      "smartCampus": {
+        "name": "Smart Campus Room Checker",
+        "summary": "Built in Bolt with React, Vite, Tailwind CSS and Vitest."
+      },
+      "onlineurok": {
+        "name": "onlineurok.kz landing page",
+        "summary": "A vanilla HTML, CSS and JavaScript landing page; PHP is used on its webhook side."
+      },
+      "effy": {
+        "name": "effy.kz WordPress theme",
+        "summary": "A custom WordPress theme built from scratch, alongside Elementor."
+      },
+      "expenseTracker": {
+        "name": "Expense tracker",
+        "summary": "Python testing with unittest."
+      },
+      "oopFinal": {
+        "name": "OOP final project",
+        "summary": "Java 17 with Singleton, Factory Method, Observer and Strategy patterns."
+      }
+    },
+    "controlsLabel": "Garden controls",
+    "dpadLabel": "Move around the garden",
+    "inspectButton": "Inspect nearby",
+    "panelKicker": "Garden notes",
+    "noNearbyTitle": "Nothing nearby yet",
+    "noNearby": "Move next to a plant or the project shed, then inspect it."
+  }
+}

@@ -1,0 +1,52 @@
+# Repository guidance
+
+## Scope and current state
+
+This is a single-page static portfolio for a KBTU Information Systems student. Keep it deployable to InfinityFree with semantic HTML5, CSS3, vanilla JavaScript and local JSON translations. The page contains a home introduction, local fixed-command console, interactive pixel garden for 20 technologies, plain-text garden fallback, full categorized stack, local contact command, privacy statement and a viewport-wide pixel-art footer. The visual system uses #FFA5AB, #DA627D, #A53860 and #450920 with sharp system monospace typography and outlined panels. The garden is drawn from original canvas rectangles and local JSON; it uses no borrowed game art or sounds.
+
+The owner explicitly changed the site structure to one page. Do not restore the Projects, Learning, About or Education HTML routes; expose those details through the console instead. Do not add a cube, 3D/WebGL interaction, backend, login, database, visitor analytics/tracking, paid API, framework, package dependency or build requirement. Technology references to analytics, CRM integrations or cookie capture describe student-provided work context only; never implement those integrations on this portfolio. Deployment is not recorded as complete.
+
+## Content and privacy rules
+
+- Publish only facts supplied by the student. Do not infer proficiency levels, dates, awards, experience, outcomes, career commitments or third-party consent.
+- Never put academic scores, student IDs, personal email, home address, phone, credentials, transcript details or unreviewed documents in website files, public commits, reports or screenshots.
+- Do not publish information about another person or any source data from health-related projects.
+- Keep unresolved personal details in ignored local `docs/private-todos.md`. Keep `docs/content-inventory.md` local and out of Git/deployment. A hidden UI element is not private.
+- Use original assets or assets whose source and license/permission are recorded in `docs/asset-licenses.md`. Ordinary external links are not permission to copy content.
+- External profile links must use `rel="noopener noreferrer"`; do not add visitor-submitted data collection.
+- The website may describe previously used analytics/CRM tools as supplied portfolio content; it must not load analytics scripts, capture UTM/yclid values, set tracking cookies or send visitor data.
+
+## Coding and design conventions
+
+- Use lowercase filenames, UTF-8 and relative internal paths.
+- Use semantic landmarks, one `h1`, ordered headings, descriptive links, keyboard-visible focus and controls with at least 44 px target size where practical.
+- Keep styles in `css/styles.css`, behavior in focused ES modules under `js/`, and all interface copy in all three locale files.
+- Keep localized console content and stack categories separate from presentation in `locales/*.json`. Keep the garden map/project relationships in `data/stack.json` and its translated copy in the matching locale files.
+- Build translated content with DOM APIs and `textContent`; do not inject locale data through `innerHTML`.
+- Validate all locale structures before switching. If a locale is missing or incomplete, keep the last complete language active.
+- Store only the selected locale (`portfolio.locale`) in `localStorage`. Keep garden discoveries in memory only; do not persist progress. Guard storage access and keep navigation usable if storage is disabled.
+- Respect `prefers-reduced-motion`; garden movement becomes one tile per input when reduced motion is active. Use a sharp system monospace font stack; do not load remote fonts, icon kits or runtime libraries.
+- Keep motion smooth, brief and reversible; ensure scroll reveals and status effects become static under reduced-motion.
+- The console may handle only a fixed allowlist of local content commands. Do not run shell commands, evaluate input, send it to a server or save command history.
+
+## Commands
+
+```sh
+python3 -m http.server 8000
+npm test
+node --check js/main.js
+node --check js/i18n.js
+node --check js/garden.js
+```
+
+Open <http://localhost:8000/> for local use. Node.js 20+ is needed only for `npm test`; the website needs no install or build.
+
+## Acceptance criteria for changes
+
+- Only `index.html` is a portfolio HTML route. No visible navigation or console response points to removed subpages.
+- All visible strings, metadata, image alternative text and accessible names have matching EN/RU/KK locale keys; garden technology/project entries, stack data and console results are complete in each locale.
+- Language switching updates visible copy and `<html lang>`, honors valid URL locale selection, and remembers the choice only when browser storage works.
+- The interface reflows from 360 to 1920 CSS px without horizontal overflow; navigation and controls work with keyboard and touch. The garden supports arrows/WASD, mobile D-pad, click/tap walking, adjacent inspection and a plain-text list.
+- Preserve visible focus, semantic landmarks, reduced-motion behavior, UTF-8, static-host compatibility and graceful translation fallback.
+- Run `npm test` after relevant code changes and report browser/manual checks separately. Do not infer mobile or cross-browser verification from source inspection.
+- Do not stage or upload the private inventory/TODO, secrets, unsupported claims or unlicensed assets.

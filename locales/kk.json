@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "title": {
+      "home": "Salamat Nurila — Ақпараттық жүйелер студенті"
+    },
+    "description": {
+      "home": "Саламат Нурила Алматыда тұрады және ҚБТУ-да Ақпараттық жүйелер мамандығында оқып, бағдарламалық инженерияға көңіл бөледі. Қазақ, орыс және ағылшын тілдерінде сөйлейді."
+    }
+  },
+  "ui": {
+    "skipLink": "Негізгі мазмұнға өту",
+    "menu": "Мәзір",
+    "languageLabel": "Тіл",
+    "languageReady": "Қазақша мазмұн қосылды.",
+    "languageError": "Бұл тілді жүктеу мүмкін болмады. Алдыңғы тіл қолданылып тұр."
+  },
+  "aria": {
+    "homeLink": "Salamat Nurila — басты бет",
+    "primaryNavigation": "Негізгі навигация"
+  },
+  "nav": {
+    "home": "Басты бет",
+    "stack": "Технологиялар жиыны"
+  },
+  "home": {
+    "eyebrow": "ҚБТУ · Ақпараттық жүйелер",
+    "name": "Salamat Nurila",
+    "role": "Ақпараттық жүйелер студенті · SWE",
+    "intro": "Мен Алматыда тұрамын және ҚБТУ-да Ақпараттық жүйелер мамандығында оқып, бағдарламалық инженерияға көңіл бөлемін. Қазақ, орыс және ағылшын тілдерінде сөйлеймін.",
+    "stackLink": "Технологиялар жиыным",
+    "note": "Оқуым, жасаған жұмыстарым және қызығушылықтарым туралы жеке шолу."
+  },
+  "terminal": {
+    "eyebrow": "Интерактивті портфолио",
+    "title": "Жұмыстарыммен консоль арқылы танысыңыз.",
+    "description": "Команданы таңдаңыз немесе төменге енгізіңіз. Консоль браузеріңізде жергілікті түрде жұмыс істейді.",
+    "windowLabel": "nurila@portfolio:~",
+    "localBadge": "ЖЕРГІЛІКТІ",
+    "commandsHeading": "Жылдам командалар",
+    "commandHelp": "Анықтама",
+    "commandAbout": "Өзім туралы",
+    "commandProjects": "Жобалар",
+    "commandCourses": "Аяқталған пәндер",
+    "commandEducation": "Білім",
+    "commandHobbies": "Қызығушылықтар",
+    "commandContact": "Байланыс",
+    "outputLabel": "Консоль шығысы",
+    "formLabel": "Портфолио командасын енгізу",
+    "inputLabel": "Команда",
+    "runButton": "Орындау",
+    "clearButton": "Тазалау",
+    "hintPrefix": "Мынаны көріңіз:",
+    "hintSuffix": "немесе Enter басыңыз.",
+    "initial": "Дайын. help деп енгізіңіз немесе команданы таңдаңыз.",
+    "responses": {
+      "help": "Командалар: help, about, projects, courses, education, hobbies, contact, clear. Жауаптар портфолионың жергілікті мазмұнынан алынады.",
+      "about": "Мен — Саламат Нурила, Алматыда тұрамын. ҚБТУ-да Ақпараттық жүйелер мамандығында оқып, бағдарламалық инженерияға (SWE) көңіл бөлемін. Қазақ, орыс және ағылшын тілдерінде сөйлеймін. Formula 1 жарыстарына жанкүйермін, өнер мен музыканы ұнатамын.",
+      "projects": [
+        "Паркинсон ауруына қатысты дауыс жобасында FastAPI және SQLAlchemy қолданылған.",
+        "ML Batch Prediction Pipeline — scikit-learn және pandas қолданатын пакеттік өңдеу ағыны; SQLite сақтауын, жоспарлы іске қосылуды және журнал жүргізуді қамтиды.",
+        "Stock Price Prediction API — Random Forest регрессиясы, FastAPI және Docker арқылы жабылу бағасын болжауды зерттеу жобасы.",
+        "AI Telegram Assistant — тілдік модель жауаптарын, білім қорына негізделген жауаптарды, резервтік өңдеуді және диалог контекстін қолданатын Python көмекшісі.",
+        "AI Text Summarizer — Hugging Face Transformers қолданатын Flask веб-қосымшасы."
+      ],
+      "courses": [
+        "Математикалық талдау",
+        "Сызықтық алгебра",
+        "Статистика",
+        "Бағдарламалау",
+        "Дискретті математика",
+        "Машиналық оқыту"
+      ],
+      "education": "Қазіргі оқуым: Қазақ-Британ техникалық университетіндегі (ҚБТУ) Ақпараттық жүйелер мамандығы. Бұрынғы мектебім: Ақтөбе қаласындағы №61 орта жалпы білім беретін мектеп.",
+      "hobbies": "Formula 1 жарыстарына жанкүйермін. Өнер мен музыканы да ұнатамын.",
+      "contact": "Қоғамға ашық кәсіби профильді таңдаңыз:",
+      "unknown": "Команда табылмады. Қолжетімді командаларды көру үшін help деп енгізіңіз."
+    },
+    "linkedin": "LinkedIn профилін жаңа қойындыда ашу",
+    "github": "GitHub профилін жаңа қойындыда ашу"
+  },
+  "stack": {
+    "eyebrow": "Құралдар мен тәжірибе",
+    "title": "Технологияларыммен танысыңыз",
+    "description": "Пиксельді бақты аралап, технологияларды табыңыз. Прогресс дағды деңгейін емес, ашқан элементтеріңізді көрсетеді.",
+    "catalogLabel": "Технология санаттары",
+    "categories": [
+      {
+        "title": "Бағдарламалау тілдері",
+        "description": "Python — машиналық оқыту, API және скрипттерге арналған негізгі тілім. Java 17 Singleton, Factory Method, Observer және Strategy үлгілері қолданылған ООП қорытынды жобасында пайдаланылды. JavaScript, TypeScript, HTML, CSS және PHP тілдерін де қолданамын.",
+        "tools": [
+          "Python",
+          "Java 17",
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "PHP"
+        ]
+      },
+      {
+        "title": "Бэкенд және API",
+        "description": "Паркинсон жобасында FastAPI мен SQLAlchemy қолданылды. AI Text Summarizer жобасында Flask пайдаланылды. Django және Django REST Framework те қолданамын.",
+        "tools": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Flask",
+          "Django",
+          "Django REST Framework"
+        ]
+      },
+      {
+        "title": "Фронтенд және сайттар",
+        "description": "Angular; Bolt платформасында жасалған Smart Campus Room Checker жобасына React, Vite, Tailwind және Vitest; onlineurok.kz сайтына таза HTML, CSS және JavaScript; effy.kz сайтына нөлден әзірленген WordPress тақырыбы және Elementor.",
+        "tools": [
+          "Angular",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Vitest",
+          "Bolt",
+          "WordPress",
+          "Өзім жасаған WordPress тақырыптары",
+          "Elementor",
+          "Таза HTML/CSS/JS"
+        ]
+      },
+      {
+        "title": "Деректер және машиналық оқыту",
+        "description": "pandas, NumPy және scikit-learn: Logistic Regression, Random Forest, SVM және Gradient Boosting. Hugging Face Transformers те қолданамын. Telegram көмекшісінде LLM жүйелері ретінде Anthropic, Gemini және Groq (Llama 3.3 70B) бар.",
+        "tools": [
+          "pandas",
+          "NumPy",
+          "scikit-learn",
+          "Logistic Regression",
+          "Random Forest",
+          "SVM",
+          "Gradient Boosting",
+          "Hugging Face Transformers",
+          "Anthropic",
+          "Gemini",
+          "Groq",
+          "Llama 3.3 70B"
+        ]
+      },
+      {
+        "title": "Дерекқорлар",
+        "description": "Жобалар мен оқу жұмысында пайдаланылған реляциялық дерекқор жүйелері.",
+        "tools": [
+          "PostgreSQL",
+          "SQLite"
+        ]
+      },
+      {
+        "title": "DevOps және құралдар",
+        "description": "Docker және Docker Compose; Git және GitHub; hoster.kz жүйесіндегі Plesk; осы портфолиоға InfinityFree; шығындарды есептеу жобасындағы Python unittest.",
+        "tools": [
+          "Docker",
+          "Docker Compose",
+          "Git",
+          "GitHub",
+          "Plesk",
+          "hoster.kz",
+          "InfinityFree",
+          "unittest"
+        ]
+      },
+      {
+        "title": "CRM интеграциясы және өлшеу",
+        "description": "CRM жұмысына amoCRM вебхуктары, Yandex Metrica офлайн-конверсиялары, Google Tag Manager, Google Sheets, Albato және Radist.Online, сондай-ақ UTM пен yclid cookie деректерін жинау кіреді. Бұл портфолио аналитика немесе бақылау құралдарын іске қоспайды.",
+        "tools": [
+          "amoCRM",
+          "Вебхуктар",
+          "Yandex Metrica",
+          "Google Tag Manager",
+          "Google Sheets",
+          "Albato",
+          "Radist.Online",
+          "UTM",
+          "yclid"
+        ]
+      },
+      {
+        "title": "Негіздер және оқу",
+        "description": "Желілік технологиялар негіздері, LeetCode және алгоритм үлгілері. Flutter — мобильді әзірлеуді енді бастап жатқан бағытым.",
+        "tools": [
+          "Желілік технологиялар негіздері",
+          "LeetCode",
+          "Алгоритм үлгілері",
+          "Flutter"
+        ]
+      }
+    ],
+    "fullCatalog": "Санаттар бойынша толық стек"
+  },
+  "footer": {
+    "home": "Жоғарыға өту",
+    "signature": "Salamat Nurila · ҚБТУ Ақпараттық жүйелер",
+    "animationAlt": "Қыздың қызғылт сары кішірек мысыққа доп лақтырып, оның допты қағып алған сәті бейнеленген пиксельдік сурет.",
+    "playButton": "Допты лақтыру",
+    "animationPlaying": "Қыз допты лақтырады, ал кішірек қызғылт сары мысық секіріп барып ұстап алады!"
+  },
+  "contact": {
+    "linkedinLabel": "LinkedIn профилін жаңа қойындыда ашу",
+    "githubLabel": "GitHub профилін жаңа қойындыда ашу"
+  },
+  "privacy": {
+    "label": "Құпиялылық",
+    "heading": "Тек жергілікті баптау",
+    "body": "Браузер жады қолжетімді болса, сайт тек таңдалған тілді сақтайды. Бақшадағы табылған технологиялар тек бет жадында болады және беттен шыққанда немесе қайта жүктегенде өшеді. Портфолио аналитика не бақылау скрипттерін жүктемейді, бақылау cookie файлдарын орнатпайды және келушілерден хабарлама жинамайды. LinkedIn пен GitHub платформаларының құпиялылық ережелері бөлек."
+  },
+  "garden": {
+    "eyebrow": "Аралайтын пиксельді бақ",
+    "description": "Бақта 20 технологияны ашыңыз. Бағыт пернелерімен немесе WASD арқылы жүріңіз, экрандағы басқару тақтасын пайдаланыңыз не ұяшықты түртіңіз. Өсімдіктің жанына барып E пернесін басыңыз, оны түртіңіз немесе «Қарау» түймесін таңдаңыз. Беттен шыққанда табылғандар саны қалпына келеді.",
+    "mapLabel": "Гүлзарлары бар интерактивті пиксельдік бақ. Бағыт пернелерімен немесе WASD арқылы жүріңіз; ұяшыққа өту үшін оны басыңыз.",
+    "counter": "Табылды: {found} / {total}",
+    "announcement": "«{name}» табылды. {total} технологияның {found} табылды.",
+    "instructionsTitle": "Бақты зерттеу",
+    "movement": "Бағыт пернелері немесе WASD бір ұяшыққа жылжытады.",
+    "interact": "Өсімдік не сарайдың жанына барып E пернесін басыңыз немесе нысанды түртіңіз.",
+    "clickWalk": "Бос ұяшықты басып, оған қарай жүріңіз.",
+    "listTitle": "Бақтағы технологиялар",
+    "listDescription": "Бақтағы 20 технологияның атаулары, сипаттамалары және жобалар туралы мәліметтері бар экраннан оқу құралына қолжетімді мәтіндік нұсқа.",
+    "zonesTitle": "Бақ аймақтары",
+    "foundInZone": "{total} ішінен {found} табылды",
+    "panelInitialTitle": "Өсімдікті таңдаңыз",
+    "panelInitialDescription": "Өсімдікке жақындап E пернесін басыңыз, өсімдікті түртіңіз немесе құрал-сайман сарайына барыңыз.",
+    "projectsLabel": "Осы технология қолданылған жобалар",
+    "noProjects": "Бұл стек элементі үшін нақты жоба көрсетілмеген.",
+    "toolsLabel": "Қолданылған құралдар",
+    "projectShed": "Жобалар сарайы",
+    "projectShedDescription": "Жобалар және әр жобаға көрсетілген технологиялар.",
+    "nextZone": "Белгілер әлі табылмаған өсімдіктері бар аймақтарды көрсетеді.",
+    "zones": {
+      "backend": "Backend төсекшесі",
+      "greenhouse": "Жылыжай",
+      "frontend": "Frontend гүлзар",
+      "data": "Деректер және ML бағы",
+      "seedling": "Жас өскіндер бұрышы",
+      "shed": "Жобалар сарайы",
+      "database": "Дерекқор тоғаны"
+    },
+    "zoneSigns": {
+      "backend": "Backend",
+      "greenhouse": "Жылыжай",
+      "frontend": "Frontend",
+      "data": "Дерек / ML",
+      "seedling": "Өскіндер",
+      "shed": "Жобалар",
+      "database": "Дерекқор"
+    },
+    "controls": {
+      "up": "Солтүстікке",
+      "down": "Оңтүстікке",
+      "left": "Батысқа",
+      "right": "Шығысқа",
+      "inspect": "Жақындағы өсімдік не сарайды қарау"
+    },
+    "technologies": {
+      "python": {
+        "name": "Python",
+        "description": "Машиналық оқыту, API және скрипттерге арналған негізгі тіліңіз."
+      },
+      "fastapi": {
+        "name": "FastAPI",
+        "description": "Паркинсонға қатысты дауыс жобасы мен Stock Price Prediction API үшін көрсетілген API фреймворкі."
+      },
+      "flask": {
+        "name": "Flask",
+        "description": "AI Text Summarizer жобасында қолданылған Python веб-фреймворкі."
+      },
+      "django": {
+        "name": "Django",
+        "description": "Сіз берген техникалық стекке кіретін веб-фреймворк; мұнда нақты жоба көрсетілмеген."
+      },
+      "drf": {
+        "name": "Django REST Framework",
+        "description": "Сіз берген стекке кіретін Django API құралдары; мұнда нақты жоба көрсетілмеген."
+      },
+      "docker": {
+        "name": "Docker",
+        "description": "Stock Price Prediction API жобасында қолданылған."
+      },
+      "git": {
+        "name": "Git",
+        "description": "Стегіңіздегі нұсқаларды басқару құралы; мұнда нақты жоба көрсетілмеген."
+      },
+      "github": {
+        "name": "GitHub",
+        "description": "Стегіңіздегі код хостингі және нұсқаларды басқару құралы; мұнда нақты жоба көрсетілмеген."
+      },
+      "angular": {
+        "name": "Angular",
+        "description": "Стегіңіздегі интерфейс фреймворкі; мұнда нақты жоба көрсетілмеген."
+      },
+      "react": {
+        "name": "React",
+        "description": "Smart Campus Room Checker жобасында қолданылған."
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "description": "onlineurok.kz бастапқы бетінде қолданылған."
+      },
+      "htmlcss": {
+        "name": "HTML / CSS",
+        "description": "onlineurok.kz бастапқы бетінде қолданылған."
+      },
+      "java": {
+        "name": "Java 17",
+        "description": "OOP қорытынды жобасында GoF үлгілерімен бірге қолданылған."
+      },
+      "pandas": {
+        "name": "pandas",
+        "description": "ML Batch Prediction Pipeline жобасында қолданылған."
+      },
+      "numpy": {
+        "name": "NumPy",
+        "description": "Деректер және машиналық оқыту стегіндегі сандық есептеу кітапханасы; нақты жоба көрсетілмеген."
+      },
+      "scikitlearn": {
+        "name": "scikit-learn",
+        "description": "ML Batch Prediction Pipeline және Stock Price Prediction API жобаларында қолданылған."
+      },
+      "huggingface": {
+        "name": "Hugging Face Transformers",
+        "description": "AI Text Summarizer жобасында қолданылған."
+      },
+      "flutter": {
+        "name": "Flutter",
+        "description": "Енді бастап жатқан мобильді әзірлеу бағытыңыз."
+      },
+      "postgresql": {
+        "name": "PostgreSQL",
+        "description": "Техникалық стегіңіздегі реляциялық дерекқор; мұнда нақты жоба көрсетілмеген."
+      },
+      "sqlite": {
+        "name": "SQLite",
+        "description": "ML Batch Prediction Pipeline жобасында деректерді сақтау үшін қолданылған."
+      }
+    },
+    "projects": {
+      "parkinson": {
+        "name": "Паркинсонға қатысты дауыс жобасы",
+        "summary": "Бұл жобада FastAPI және SQLAlchemy қолданылады."
+      },
+      "mlBatch": {
+        "name": "ML Batch Prediction Pipeline",
+        "summary": "scikit-learn және pandas жұмыс ағыны, SQLite сақтау орны, жоспарлы іске қосу және журнал жүргізу."
+      },
+      "stockApi": {
+        "name": "Stock Price Prediction API",
+        "summary": "Random Forest регрессиясы, FastAPI және Docker көмегімен жабылу бағасын болжауды зерттеу."
+      },
+      "telegram": {
+        "name": "AI Telegram Assistant",
+        "summary": "Тілдік модельдер ретінде Anthropic, Gemini және Groq (Llama 3.3 70B) қолданатын Python көмекшісі."
+      },
+      "summarizer": {
+        "name": "AI Text Summarizer",
+        "summary": "Hugging Face Transformers қолданатын Flask қолданбасы."
+      },
+      "smartCampus": {
+        "name": "Smart Campus Room Checker",
+        "summary": "Bolt ішінде React, Vite, Tailwind CSS және Vitest арқылы жасалған."
+      },
+      "onlineurok": {
+        "name": "onlineurok.kz бастапқы беті",
+        "summary": "Таза HTML, CSS және JavaScript арқылы жасалған бет; вебхуктар жағында PHP бар."
+      },
+      "effy": {
+        "name": "effy.kz WordPress тақырыбы",
+        "summary": "Нөлден жасалған WordPress тақырыбы және Elementor."
+      },
+      "expenseTracker": {
+        "name": "Шығындар трекері",
+        "summary": "Python unittest құралымен тестілеу."
+      },
+      "oopFinal": {
+        "name": "ООП қорытынды жобасы",
+        "summary": "Java 17 және Singleton, Factory Method, Observer, Strategy үлгілері."
+      }
+    },
+    "controlsLabel": "Бақшаны басқару",
+    "dpadLabel": "Бақшада қозғалу",
+    "inspectButton": "Жақындағыны қарау",
+    "panelKicker": "Бақша жазбалары",
+    "noNearbyTitle": "Әзірге жақын жерде ештеңе жоқ",
+    "noNearby": "Өсімдікке немесе жобалар сарайына жақындап, нысанды қараңыз."
+  }
+}

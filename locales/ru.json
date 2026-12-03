@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "title": {
+      "home": "Salamat Nurila — студентка направления «Информационные системы»"
+    },
+    "description": {
+      "home": "Саламат Нурила живёт в Алматы и изучает информационные системы в КБТУ, уделяя внимание разработке программного обеспечения. Она говорит на казахском, русском и английском языках."
+    }
+  },
+  "ui": {
+    "skipLink": "Перейти к основному содержимому",
+    "menu": "Меню",
+    "languageLabel": "Язык",
+    "languageReady": "Активен русский язык.",
+    "languageError": "Не удалось загрузить этот язык. Предыдущий язык остаётся активным."
+  },
+  "aria": {
+    "homeLink": "Salamat Nurila — главная",
+    "primaryNavigation": "Основная навигация"
+  },
+  "nav": {
+    "home": "Главная",
+    "stack": "Стек технологий"
+  },
+  "home": {
+    "eyebrow": "КБТУ · Информационные системы",
+    "name": "Salamat Nurila",
+    "role": "Студентка информационных систем · SWE",
+    "intro": "Я живу в Алматы, Казахстан, и изучаю информационные системы в КБТУ, уделяя внимание разработке программного обеспечения. Говорю на казахском, русском и английском.",
+    "stackLink": "Мой стек технологий",
+    "note": "Личная подборка того, что я изучаю, создаю и чем интересуюсь."
+  },
+  "terminal": {
+    "eyebrow": "Интерактивное портфолио",
+    "title": "Изучите мои работы через консоль.",
+    "description": "Выберите команду или введите её ниже. Консоль работает локально в браузере.",
+    "windowLabel": "nurila@portfolio:~",
+    "localBadge": "ЛОКАЛЬНО",
+    "commandsHeading": "Быстрые команды",
+    "commandHelp": "Справка",
+    "commandAbout": "Обо мне",
+    "commandProjects": "Проекты",
+    "commandCourses": "Завершённые дисциплины",
+    "commandEducation": "Образование",
+    "commandHobbies": "Интересы",
+    "commandContact": "Контакты",
+    "outputLabel": "Вывод консоли",
+    "formLabel": "Ввод команды портфолио",
+    "inputLabel": "Команда",
+    "runButton": "Запустить",
+    "clearButton": "Очистить",
+    "hintPrefix": "Попробуйте",
+    "hintSuffix": "или нажмите Enter.",
+    "initial": "Готово. Введите help или выберите команду.",
+    "responses": {
+      "help": "Команды: help, about, projects, courses, education, hobbies, contact, clear. Ответы формируются из локального содержимого портфолио.",
+      "about": "Я — Саламат Нурила, живу в Алматы, Казахстан. Изучаю информационные системы в КБТУ и уделяю внимание разработке программного обеспечения (SWE). Говорю на казахском, русском и английском. Я болею за Формулу-1, интересуюсь искусством и музыкой.",
+      "projects": [
+        "Проект о голосовых данных при болезни Паркинсона — в проекте используются FastAPI и SQLAlchemy.",
+        "ML Batch Prediction Pipeline — пакетный процесс на scikit-learn и pandas с хранением данных в SQLite, запуском по расписанию и журналированием.",
+        "Stock Price Prediction API — изучение прогнозирования цен закрытия с помощью регрессии Random Forest, FastAPI и Docker.",
+        "AI Telegram Assistant — помощник на Python с ответами языковой модели, ответами на основе базы знаний, резервной обработкой и контекстом диалога.",
+        "AI Text Summarizer — веб-приложение на Flask с использованием Hugging Face Transformers."
+      ],
+      "courses": [
+        "Математический анализ",
+        "Линейная алгебра",
+        "Статистика",
+        "Программирование",
+        "Дискретная математика",
+        "Машинное обучение"
+      ],
+      "education": "Текущее обучение: направление «Информационные системы» в Казахско-Британском техническом университете (КБТУ). Предыдущая школа: Актюбинская средняя общеобразовательная школа № 61.",
+      "hobbies": "Я болею за Формулу-1. Также мне интересны искусство и музыка.",
+      "contact": "Выберите публичный профессиональный профиль:",
+      "unknown": "Команда не найдена. Введите help, чтобы увидеть доступные команды."
+    },
+    "linkedin": "Открыть профиль LinkedIn в новой вкладке",
+    "github": "Открыть профиль GitHub в новой вкладке"
+  },
+  "stack": {
+    "eyebrow": "Инструменты и практика",
+    "title": "Изучите мой стек технологий",
+    "description": "Исследуйте пиксельный сад и находите технологии. Прогресс отражает ваши открытия, а не уровень навыков.",
+    "catalogLabel": "Категории технологий",
+    "categories": [
+      {
+        "title": "Языки программирования",
+        "description": "Python — мой основной язык для машинного обучения, API и скриптов. Java 17 использовалась в итоговом проекте по ООП с паттернами Singleton, Factory Method, Observer и Strategy. Также я использую JavaScript, TypeScript, HTML, CSS и PHP.",
+        "tools": [
+          "Python",
+          "Java 17",
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "PHP"
+        ]
+      },
+      {
+        "title": "Бэкенд и API",
+        "description": "FastAPI и SQLAlchemy используются в проекте о болезни Паркинсона. Flask применён в AI Text Summarizer. Также я работаю с Django и Django REST Framework.",
+        "tools": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Flask",
+          "Django",
+          "Django REST Framework"
+        ]
+      },
+      {
+        "title": "Фронтенд и сайты",
+        "description": "Angular; React, Vite, Tailwind и Vitest для Smart Campus Room Checker, созданного в Bolt; чистые HTML, CSS и JavaScript для onlineurok.kz; собственная тема WordPress, разработанная с нуля для effy.kz, а также Elementor.",
+        "tools": [
+          "Angular",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Vitest",
+          "Bolt",
+          "WordPress",
+          "Собственные темы WordPress",
+          "Elementor",
+          "Чистые HTML/CSS/JS"
+        ]
+      },
+      {
+        "title": "Данные и машинное обучение",
+        "description": "pandas, NumPy и scikit-learn с Logistic Regression, Random Forest, SVM и Gradient Boosting. Также я использую Hugging Face Transformers. В Telegram-помощнике применяются Anthropic, Gemini и Groq (Llama 3.3 70B) как LLM-бэкенды.",
+        "tools": [
+          "pandas",
+          "NumPy",
+          "scikit-learn",
+          "Logistic Regression",
+          "Random Forest",
+          "SVM",
+          "Gradient Boosting",
+          "Hugging Face Transformers",
+          "Anthropic",
+          "Gemini",
+          "Groq",
+          "Llama 3.3 70B"
+        ]
+      },
+      {
+        "title": "Базы данных",
+        "description": "Реляционные системы баз данных, использованные в проектах и учебных работах.",
+        "tools": [
+          "PostgreSQL",
+          "SQLite"
+        ]
+      },
+      {
+        "title": "DevOps и инструменты",
+        "description": "Docker и Docker Compose; Git и GitHub; Plesk на hoster.kz; InfinityFree для этого портфолио; Python unittest, в том числе в проекте учёта расходов.",
+        "tools": [
+          "Docker",
+          "Docker Compose",
+          "Git",
+          "GitHub",
+          "Plesk",
+          "hoster.kz",
+          "InfinityFree",
+          "unittest"
+        ]
+      },
+      {
+        "title": "CRM-интеграции и аналитика",
+        "description": "Работа с CRM включает вебхуки amoCRM, офлайн-конверсии Yandex Metrica, Google Tag Manager, Google Sheets, Albato и Radist.Online, а также сбор UTM и cookie yclid. Это портфолио не использует эти системы аналитики и отслеживания.",
+        "tools": [
+          "amoCRM",
+          "Вебхуки",
+          "Yandex Metrica",
+          "Google Tag Manager",
+          "Google Sheets",
+          "Albato",
+          "Radist.Online",
+          "UTM",
+          "yclid"
+        ]
+      },
+      {
+        "title": "Основы и обучение",
+        "description": "Основы сетевых технологий, LeetCode и алгоритмические паттерны. Flutter — новое направление, с которого я начинаю изучение мобильной разработки.",
+        "tools": [
+          "Основы сетевых технологий",
+          "LeetCode",
+          "Алгоритмические паттерны",
+          "Flutter"
+        ]
+      }
+    ],
+    "fullCatalog": "Весь стек по категориям"
+  },
+  "footer": {
+    "home": "Наверх",
+    "signature": "Salamat Nurila · Информационные системы, КБТУ",
+    "animationAlt": "Пиксельная иллюстрация: девушка бросает мяч маленькому рыжему коту, который ловит его на фоне розовых библиотечных стеллажей.",
+    "playButton": "Бросить мяч",
+    "animationPlaying": "Девушка бросает мяч, а рыжий кот поменьше подпрыгивает и ловит его!"
+  },
+  "contact": {
+    "linkedinLabel": "Открыть профиль LinkedIn в новой вкладке",
+    "githubLabel": "Открыть профиль GitHub в новой вкладке"
+  },
+  "privacy": {
+    "label": "Конфиденциальность",
+    "heading": "Только локальная настройка",
+    "body": "При доступности хранилища браузера сайт сохраняет только выбранный язык. Находки в саду остаются в памяти страницы и сбрасываются после ухода или перезагрузки. Портфолио не загружает скрипты аналитики или отслеживания, не устанавливает отслеживающие cookie и не собирает сообщения посетителей. У LinkedIn и GitHub собственные правила конфиденциальности."
+  },
+  "garden": {
+    "eyebrow": "Пиксельный сад для прогулок",
+    "description": "Откройте 20 технологий в саду. Передвигайтесь стрелками или WASD, экранной панелью либо касанием клетки. Встаньте рядом с растением и нажмите E, коснитесь его или выберите «Осмотреть». Прогресс сбрасывается после выхода.",
+    "mapLabel": "Интерактивный пиксельный сад с видом сверху и цветочными грядками. Перемещайтесь стрелками или WASD; нажмите на клетку, чтобы пройти к ней.",
+    "counter": "Найдено: {found} из {total}",
+    "announcement": "Найдена технология «{name}». Найдено {found} из {total}.",
+    "instructionsTitle": "Как исследовать сад",
+    "movement": "Стрелки или WASD перемещают на одну клетку.",
+    "interact": "Встаньте рядом с растением или сараем и нажмите E либо коснитесь объекта.",
+    "clickWalk": "Нажмите на свободную клетку, чтобы пройти к ней.",
+    "listTitle": "Технологии в саду",
+    "listDescription": "Текстовая версия 20 технологий, описаний и сведений о проектах, доступная программам чтения с экрана.",
+    "zonesTitle": "Зоны сада",
+    "foundInZone": "Найдено: {found} из {total}",
+    "panelInitialTitle": "Выберите растение",
+    "panelInitialDescription": "Подойдите к растению и нажмите E, коснитесь растения или посетите сарай.",
+    "projectsLabel": "Проекты с этой технологией",
+    "noProjects": "Для этого элемента стека конкретный проект не указан.",
+    "toolsLabel": "Использованные инструменты",
+    "projectShed": "Сарай проектов",
+    "projectShedDescription": "Проекты и технологии, указанные для каждого из них.",
+    "nextZone": "Указатели ведут к зонам с ещё не найденными растениями.",
+    "zones": {
+      "backend": "Грядка backend-разработки",
+      "greenhouse": "Теплица",
+      "frontend": "Цветник frontend-разработки",
+      "data": "Сад данных и машинного обучения",
+      "seedling": "Уголок молодых растений",
+      "shed": "Сарай проектов",
+      "database": "Пруд баз данных"
+    },
+    "zoneSigns": {
+      "backend": "Backend",
+      "greenhouse": "Теплица",
+      "frontend": "Frontend",
+      "data": "Данные / ML",
+      "seedling": "Новое",
+      "shed": "Проекты",
+      "database": "Базы данных"
+    },
+    "controls": {
+      "up": "На север",
+      "down": "На юг",
+      "left": "На запад",
+      "right": "На восток",
+      "inspect": "Осмотреть растение или сарай рядом"
+    },
+    "technologies": {
+      "python": {
+        "name": "Python",
+        "description": "Ваш основной язык для машинного обучения, API и скриптов."
+      },
+      "fastapi": {
+        "name": "FastAPI",
+        "description": "Фреймворк для API, указанный для проекта о болезни Паркинсона и Stock Price Prediction API."
+      },
+      "flask": {
+        "name": "Flask",
+        "description": "Веб-фреймворк Python, используемый в AI Text Summarizer."
+      },
+      "django": {
+        "name": "Django",
+        "description": "Веб-фреймворк из указанного вами технического стека; конкретный проект здесь не указан."
+      },
+      "drf": {
+        "name": "Django REST Framework",
+        "description": "Инструментарий API для Django из указанного вами стека; конкретный проект здесь не указан."
+      },
+      "docker": {
+        "name": "Docker",
+        "description": "Используется в проекте Stock Price Prediction API."
+      },
+      "git": {
+        "name": "Git",
+        "description": "Система контроля версий из вашего стека; конкретный проект здесь не указан."
+      },
+      "github": {
+        "name": "GitHub",
+        "description": "Хостинг кода и контроль версий из вашего стека; конкретный проект здесь не указан."
+      },
+      "angular": {
+        "name": "Angular",
+        "description": "Фреймворк для интерфейсов из вашего стека; конкретный проект здесь не указан."
+      },
+      "react": {
+        "name": "React",
+        "description": "Используется в Smart Campus Room Checker."
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "description": "Используется на посадочной странице onlineurok.kz."
+      },
+      "htmlcss": {
+        "name": "HTML / CSS",
+        "description": "Используются на посадочной странице onlineurok.kz."
+      },
+      "java": {
+        "name": "Java 17",
+        "description": "Использовался в итоговом проекте по ООП вместе с паттернами GoF."
+      },
+      "pandas": {
+        "name": "pandas",
+        "description": "Используется в ML Batch Prediction Pipeline."
+      },
+      "numpy": {
+        "name": "NumPy",
+        "description": "Библиотека для численных вычислений из вашего стека данных и ML; конкретный проект здесь не указан."
+      },
+      "scikitlearn": {
+        "name": "scikit-learn",
+        "description": "Используется в ML Batch Prediction Pipeline и Stock Price Prediction API."
+      },
+      "huggingface": {
+        "name": "Hugging Face Transformers",
+        "description": "Используется в AI Text Summarizer."
+      },
+      "flutter": {
+        "name": "Flutter",
+        "description": "Новое направление мобильной разработки, изучение которого вы только начинаете."
+      },
+      "postgresql": {
+        "name": "PostgreSQL",
+        "description": "Реляционная база данных из вашего стека; конкретный проект здесь не указан."
+      },
+      "sqlite": {
+        "name": "SQLite",
+        "description": "Используется для хранения данных в ML Batch Prediction Pipeline."
+      }
+    },
+    "projects": {
+      "parkinson": {
+        "name": "Проект с голосовыми данными при болезни Паркинсона",
+        "summary": "В проекте используются FastAPI и SQLAlchemy."
+      },
+      "mlBatch": {
+        "name": "ML Batch Prediction Pipeline",
+        "summary": "Рабочий процесс на scikit-learn и pandas, хранение в SQLite, запуск по расписанию и журналирование."
+      },
+      "stockApi": {
+        "name": "Stock Price Prediction API",
+        "summary": "Исследование прогноза цены закрытия с регрессией Random Forest, FastAPI и Docker."
+      },
+      "telegram": {
+        "name": "AI Telegram Assistant",
+        "summary": "Ассистент на Python с Anthropic, Gemini и Groq (Llama 3.3 70B) в качестве языковых моделей."
+      },
+      "summarizer": {
+        "name": "AI Text Summarizer",
+        "summary": "Приложение Flask с Hugging Face Transformers."
+      },
+      "smartCampus": {
+        "name": "Smart Campus Room Checker",
+        "summary": "Проект создан в Bolt с React, Vite, Tailwind CSS и Vitest."
+      },
+      "onlineurok": {
+        "name": "Посадочная страница onlineurok.kz",
+        "summary": "Страница на чистых HTML, CSS и JavaScript; PHP используется для webhook."
+      },
+      "effy": {
+        "name": "Тема WordPress для effy.kz",
+        "summary": "Тема WordPress, созданная с нуля, и Elementor."
+      },
+      "expenseTracker": {
+        "name": "Трекер расходов",
+        "summary": "Тестирование на Python с unittest."
+      },
+      "oopFinal": {
+        "name": "Итоговый проект по ООП",
+        "summary": "Java 17 и паттерны Singleton, Factory Method, Observer и Strategy."
+      }
+    },
+    "controlsLabel": "Управление садом",
+    "dpadLabel": "Перемещение по саду",
+    "inspectButton": "Осмотреть рядом",
+    "panelKicker": "Заметки из сада",
+    "noNearbyTitle": "Пока рядом ничего нет",
+    "noNearby": "Подойдите к растению или мастерской проектов и осмотрите объект."
+  }
+}
