@@ -1,28 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 512" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">
   <g id="pet-girl" transform="translate(696 250)">
-    <!-- Original pixel character, at rest with the toy held in her outstretched hand. -->
+    <!-- Two arms only: the left rests by her side; the right holds the toy until thrown. -->
     <path d="M50 151h28v17H63v13H31v-13h19zm43 0h27v17h-14v13H84v-13h9z" fill="#450920"/>
     <path d="M31 169h34v13H31zm61 0h29v13H92z" fill="#DA627D"/>
     <path d="M31 91h104v68H31z" fill="#DA627D"/>
-    <path d="M19 105h19v39H19zm108 0h18v36h-18z" fill="#FFA5AB"/>
     <path d="M42 12h73v70H42z" fill="#FFA5AB"/>
     <path d="M30 26h13V12h14V0h54v12h15v29h-14V27h-22v13H65V27H43v41H30z" fill="#450920"/>
     <rect x="57" y="42" width="8" height="9" fill="#450920"/>
     <rect x="91" y="42" width="8" height="9" fill="#450920"/>
     <path d="M67 62h20v6H67z" fill="#A53860"/>
-    <path d="M40 92h19v14H40zm81 0h18v14h-18z" fill="#FFA5AB"/>
-    <path d="M32 104h15v28H32zm14 22h28v13H46z" fill="#FFA5AB"/>
-    <g id="girl-arm" transform="rotate(0 116 91)">
-      <path d="M105 80h24v23h-24z" fill="#DA627D"/>
-      <path d="M124 83h36v15h-36z" fill="#FFA5AB"/>
-      <path d="M154 78h20v20h-20z" fill="#FFA5AB"/>
-      <g id="held-ball" transform="translate(170 67)">
+    <path d="M20 104h14v34H20zm6 32h22v12H26z" fill="#FFA5AB"/>
+    <path d="M19 101h21v13H19z" fill="#DA627D"/>
+    <g id="girl-arm" transform="rotate(0 121 98)">
+      <path d="M116 92h21v21h-21z" fill="#DA627D"/>
+      <path d="M128 109h13v26h-13zm7 19h17v11h-17z" fill="#FFA5AB"/>
+      <g id="held-ball" transform="translate(146 119)">
         <rect width="20" height="20" fill="#DA627D"/>
         <path d="M5 4h10v12H5z" fill="#FFA5AB"/>
         <path d="M2 2h4v4H2zm12 12h4v4h-4z" fill="#A53860"/>
       </g>
     </g>
-    <path d="M16 106h20v22H16zm17 22h41v15H33z" fill="#FFA5AB"/>
   </g>
 
   <g id="flying-ball" visibility="hidden">

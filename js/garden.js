@@ -1,4 +1,5 @@
 import { getMessage } from "./i18n.js";
+import { ACHIEVEMENTS, GardenProgress, findGardenPath, isWalkableCell } from "./garden-state.js";
 
 const TILE = 16;
 const WALK_MS = 140;
@@ -56,11 +57,28 @@ export async function initializeGarden({
   const list = documentRef.querySelector("#garden-list");
   const listContent = documentRef.querySelector("#garden-list-content");
   const counter = documentRef.querySelector("#garden-counter");
+  const progressArea = documentRef.querySelector(".garden-progress");
   const panel = documentRef.querySelector("#garden-panel");
   const panelTitle = documentRef.querySelector("#garden-panel-title");
   const panelDescription = documentRef.querySelector("#garden-panel-description");
   const panelProjects = documentRef.querySelector("#garden-panel-projects");
   const zoneList = documentRef.querySelector("#garden-zones");
+  const progressTrack = documentRef.querySelector("#garden-progress-track");
+  const progressFill = documentRef.querySelector("#garden-progress-fill");
+  const achievementCount = documentRef.querySelector("#garden-achievement-count");
+  const journalButton = documentRef.querySelector("#garden-journal-button");
+  const journal = documentRef.querySelector("#garden-journal");
+  const journalClose = documentRef.querySelector("#garden-journal-close");
+  const journalSummary = documentRef.querySelector("#garden-journal-summary");
+  const journalContent = documentRef.querySelector("#garden-journal-content");
+  const expandButton = documentRef.querySelector("#garden-expand-button");
+  const expandedCounter = documentRef.querySelector("#garden-expanded-counter");
+  const collapseButton = documentRef.querySelector("#garden-collapse-button");
+  const resetButton = documentRef.querySelector("#garden-reset-button");
+  const achievementToast = documentRef.querySelector("#garden-achievement-toast");
+  const interactionHint = documentRef.querySelector("#garden-interaction-hint");
+  const panelMeta = documentRef.querySelector("#garden-panel-meta");
+  const panelStamp = documentRef.querySelector("#garden-panel-stamp");
 
   if (!canvas || !game || !list || !listContent || !counter || !panel || !panelTitle || !panelDescription || !panelProjects || !zoneList) return null;
 
@@ -73,6 +91,7 @@ export async function initializeGarden({
   } catch {
     renderCatalogFallback(documentRef, listContent, messagesProvider?.());
     game.hidden = true;
+    if (progressArea) progressArea.hidden = true;
     list.classList.remove("visually-hidden");
     return null;
   }
@@ -81,6 +100,7 @@ export async function initializeGarden({
   if (!context) {
     renderCatalogFallback(documentRef, listContent, messagesProvider?.());
     game.hidden = true;
+    if (progressArea) progressArea.hidden = true;
     list.classList.remove("visually-hidden");
     return null;
   }
@@ -89,9 +109,10 @@ export async function initializeGarden({
   const objectsByCell = new Map(data.objects.map((object) => [object.x + "," + object.y, object]));
   const objectsById = new Map(data.objects.map((object) => [object.id, object]));
   const signsByCell = new Set(data.zones.map((zone) => zone.sign.x + "," + zone.sign.y));
-  const discovered = new Set();
+  const progressState = new GardenProgress(technologies);
+  const { discovered } = progressState;
   let reducedMotion = windowRef.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-  let player = { x: data.start.x, y: data.start.y, fromX: data.start.x, fromY: data.start.y, movedAt: 0, moving: false };
+  let player = { x: data.start.x, y: data.start.y, fromX: data.start.x, fromY: data.start.y, movedAt: 0, moving: false, facing: "down" };
   let camera = { x: 0, y: 0 };
   let metrics = { cssWidth: 0, cssHeight: 0, dpr: 1, zoom: 1, viewWidth: 0, viewHeight: 0 };
   let selectedId = "";
@@ -101,6 +122,13 @@ export async function initializeGarden({
   let frameId = 0;
   let pathTimer = 0;
   let resizeObserver = null;
+  let sceneryFrameId = 0;
+  let lastSceneryFrame = 0;
+  let sceneryVisible = false;
+  let visibilityObserver = null;
+  let toastTimer = 0;
+  let expanded = false;
+  let discoverySparkle = null;
 
   function messages() {
     return messagesProvider?.() ?? null;
@@ -132,6 +160,12 @@ export async function initializeGarden({
     counter.textContent = discoveryName
       ? format("garden.announcement", { name: discoveryName, found: discovered.size, total: technologies.length })
       : format("garden.counter", { found: discovered.size, total: technologies.length });
+    if (progressTrack && progressFill) {
+      progressTrack.setAttribute("aria-valuenow", String(discovered.size));
+      progressFill.style.width = `${(discovered.size / technologies.length) * 100}%`;
+    }
+    if (achievementCount) achievementCount.textContent = format("garden.achievementCount", { count: progressState.unlocked.size });
+    if (expandedCounter) expandedCounter.textContent = format("garden.counter", { found: discovered.size, total: technologies.length });
   }
 
   function renderZones() {
@@ -148,6 +182,73 @@ export async function initializeGarden({
       fragment.append(item);
     });
     zoneList.replaceChildren(fragment);
+  }
+
+  function renderJournal() {
+    if (!journalContent || !journalSummary) return;
+    journalSummary.textContent = format("garden.journalSummary", {
+      found: discovered.size, total: technologies.length, achievements: progressState.unlocked.size
+    });
+    const fragment = documentRef.createDocumentFragment();
+    data.zones.forEach((zone) => {
+      const zoneItems = technologies.filter((item) => item.zoneId === zone.id);
+      if (!zoneItems.length) return;
+      const section = makeElement(documentRef, "section", "journal-zone", "");
+      const heading = makeElement(documentRef, "h4", "", text(zone.labelKey, zone.id));
+      const count = makeElement(documentRef, "span", "journal-zone-count", format("garden.foundInZone", {
+        found: progressState.count(zone.id), total: zoneItems.length
+      }));
+      heading.append(count);
+      const items = makeElement(documentRef, "ul", "journal-items", "");
+      zoneItems.forEach((technology) => {
+        const found = discovered.has(technology.id);
+        const item = makeElement(documentRef, "li", found ? "is-found" : "", "");
+        item.append(
+          makeElement(documentRef, "span", "journal-icon", found ? "✿" : "?"),
+          makeElement(documentRef, "span", "", found ? localized(technology).name : text("garden.undiscovered"))
+        );
+        items.append(item);
+      });
+      section.append(heading, items);
+      fragment.append(section);
+    });
+    const achievementSection = makeElement(documentRef, "section", "journal-achievements", "");
+    achievementSection.append(makeElement(documentRef, "h4", "", text("garden.achievementsTitle")));
+    const achievementItems = makeElement(documentRef, "ul", "journal-items", "");
+    ACHIEVEMENTS.forEach(({ id }) => {
+      const found = progressState.unlocked.has(id);
+      const item = makeElement(documentRef, "li", found ? "is-found" : "", "");
+      item.append(
+        makeElement(documentRef, "span", "journal-icon", found ? "✦" : "?"),
+        makeElement(documentRef, "span", "", found ? text(`garden.achievements.${id}`) : text("garden.undiscovered"))
+      );
+      achievementItems.append(item);
+    });
+    achievementSection.append(achievementItems);
+    fragment.append(achievementSection);
+    journalContent.replaceChildren(fragment);
+  }
+
+  function announceAchievement(ids) {
+    if (!ids.length || !achievementToast) return;
+    if (toastTimer) windowRef.clearTimeout(toastTimer);
+    achievementToast.textContent = `${text("garden.achievementUnlocked")} ✦ ${ids.map((id) => text(`garden.achievements.${id}`)).join(" · ")}`;
+    achievementToast.classList.toggle("is-master", ids.includes("master"));
+    achievementToast.classList.remove("is-appearing");
+    // Restart the short entrance effect when several discoveries happen in a row.
+    void achievementToast.offsetWidth;
+    achievementToast.classList.add("is-appearing");
+    achievementToast.hidden = false;
+    toastTimer = windowRef.setTimeout(() => {
+      achievementToast.hidden = true;
+      achievementToast.classList.remove("is-appearing", "is-master");
+      toastTimer = 0;
+    }, 3000);
+  }
+
+  function updateInteractionHint() {
+    if (!interactionHint) return;
+    interactionHint.hidden = !data.objects.some((object) => Math.abs(object.x - player.x) + Math.abs(object.y - player.y) === 1);
   }
 
   function appendToolTags(parent, tools) {
@@ -187,6 +288,8 @@ export async function initializeGarden({
     const copy = localized(technology);
     panelTitle.textContent = copy.name;
     panelDescription.textContent = copy.description;
+    if (panelMeta) panelMeta.textContent = `${text(data.zones.find((zone) => zone.id === technology.zoneId)?.labelKey ?? "garden.zones.backend")} · ${text("garden.discoveredStatus")}`;
+    if (panelStamp) panelStamp.textContent = technology.zoneId === "data-orchard" ? "♣" : technology.zoneId === "database-pond" ? "◈" : "✿";
     const content = documentRef.createDocumentFragment();
     content.append(makeElement(documentRef, "h5", "garden-projects-heading", text("garden.projectsLabel")));
     const relatedProjects = projectsFor(technology.id);
@@ -211,6 +314,8 @@ export async function initializeGarden({
     const copy = localized(shed);
     panelTitle.textContent = copy.name;
     panelDescription.textContent = copy.description;
+    if (panelMeta) panelMeta.textContent = text("garden.zones.shed");
+    if (panelStamp) panelStamp.textContent = "⌂";
     const heading = makeElement(documentRef, "h5", "garden-projects-heading", text("garden.toolsLabel"));
     const projectList = makeElement(documentRef, "ul", "garden-shed-projects", "");
     data.projects.forEach((project) => projectList.append(addProjectCard(project)));
@@ -220,14 +325,13 @@ export async function initializeGarden({
   function showObject(object, countDiscovery = true) {
     selectedId = object.id;
     if (object.type === "technology") {
-      let newDiscovery = false;
-      if (countDiscovery && !discovered.has(object.id)) {
-        discovered.add(object.id);
-        newDiscovery = true;
-      }
+      const result = countDiscovery ? progressState.discover(object.id) : { newDiscovery: false, unlocked: [] };
       showTechnology(object);
-      renderCounter(newDiscovery ? localized(object).name : "");
+      renderCounter(result.newDiscovery ? localized(object).name : "");
       renderZones();
+      renderJournal();
+      announceAchievement(result.unlocked);
+      if (result.newDiscovery) discoverySparkle = { x: object.x, y: object.y, at: windowRef.performance?.now?.() ?? Date.now() };
     } else {
       renderCounter();
       showProjectShed(object);
@@ -239,6 +343,7 @@ export async function initializeGarden({
     selectedId = "";
     panelTitle.textContent = text("garden.noNearbyTitle");
     panelDescription.textContent = text("garden.noNearby");
+    if (panelMeta) panelMeta.textContent = "";
     panelProjects.replaceChildren();
   }
 
@@ -247,8 +352,7 @@ export async function initializeGarden({
   }
 
   function walkable(x, y) {
-    const cell = cellAt(x, y);
-    return !cell.startsWith("plant:") && !cell.startsWith("object:") && cell !== "water" && cell !== "fence" && !signsByCell.has(x + "," + y);
+    return isWalkableCell(data.map, signsByCell, x, y);
   }
 
   function cancelPath() {
@@ -260,33 +364,7 @@ export async function initializeGarden({
   }
 
   function findPath(goal) {
-    const start = { x: player.x, y: player.y };
-    const startKey = start.x + "," + start.y;
-    const queue = [start];
-    const previous = new Map([[startKey, null]]);
-    let found = null;
-    for (let index = 0; index < queue.length; index += 1) {
-      const point = queue[index];
-      if (goal(point.x, point.y)) { found = point; break; }
-      Object.values(DIRECTIONS).forEach(({ x: dx, y: dy }) => {
-        const x = point.x + dx;
-        const y = point.y + dy;
-        const key = x + "," + y;
-        if (previous.has(key) || !walkable(x, y)) return;
-        previous.set(key, point.x + "," + point.y);
-        queue.push({ x, y });
-      });
-    }
-    if (!found) return null;
-    const route = [];
-    let key = found.x + "," + found.y;
-    while (key !== startKey) {
-      const [x, y] = key.split(",").map(Number);
-      route.push({ x, y });
-      key = previous.get(key);
-      if (!key) return null;
-    }
-    return route.reverse();
+    return findGardenPath({ x: player.x, y: player.y }, goal, walkable);
   }
 
   function beginPath(route, target = null) {
@@ -328,6 +406,7 @@ export async function initializeGarden({
 
   function completeMove() {
     player.moving = false;
+    updateInteractionHint();
     draw();
     if (pendingClick) {
       const action = pendingClick;
@@ -357,6 +436,7 @@ export async function initializeGarden({
     }
     player.fromX = player.x;
     player.fromY = player.y;
+    player.facing = dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up";
     player.x = nextX;
     player.y = nextY;
     if (reducedMotion) {
@@ -439,49 +519,103 @@ export async function initializeGarden({
     else completeMove();
   }
 
+  function sceneryLoop(time) {
+    sceneryFrameId = 0;
+    if (!sceneryVisible || reducedMotion || documentRef.hidden) return;
+    if (time - lastSceneryFrame >= 100 && !player.moving) {
+      lastSceneryFrame = time;
+      draw(time);
+    }
+    sceneryFrameId = windowRef.requestAnimationFrame(sceneryLoop);
+  }
+
+  function startScenery() {
+    if (sceneryFrameId || !sceneryVisible || reducedMotion || documentRef.hidden) return;
+    sceneryFrameId = windowRef.requestAnimationFrame(sceneryLoop);
+  }
+
+  function stopScenery() {
+    if (!sceneryFrameId) return;
+    windowRef.cancelAnimationFrame(sceneryFrameId);
+    sceneryFrameId = 0;
+  }
+
   function fillTile(color, x, y) {
     context.fillStyle = color;
     context.fillRect(x * TILE, y * TILE, TILE, TILE);
   }
 
-  function drawTerrain(type, x, y) {
-    const colors = {
-      grass: "#83ad72", path: "#e5bd76", fence: "#450920", water: "#559ba5",
-      soil: "#a66f5b", greenhouse: "#afc787", flowerbed: "#dc9aa5", orchard: "#91bd70"
+  function pixel(color, x, y, width, height) {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  }
+
+  function hash(x, y, salt = 0) {
+    let value = Math.imul(x + 17 + salt, 374761393) + Math.imul(y + 31, 668265263);
+    value = Math.imul(value ^ (value >>> 13), 1274126177);
+    return (value ^ (value >>> 16)) >>> 0;
+  }
+
+  function drawTerrain(type, x, y, time) {
+    const px = x * TILE;
+    const py = y * TILE;
+    const seed = hash(x, y);
+    const grass = ["#71994f", "#789f55", "#80a65b", "#6f9651"][seed % 4];
+    const bases = {
+      grass, orchard: seed % 3 ? "#648c4d" : "#6d9652", path: "#b69a72",
+      fence: "#574036", water: "#3bb9bd", soil: "#815842", greenhouse: "#92b6a5", flowerbed: "#638d58"
     };
-    fillTile(colors[type] ?? colors.grass, x, y);
-    const seed = (x * 17 + y * 31) % 7;
-    if (type === "grass" || type === "orchard") {
-      context.fillStyle = seed % 2 ? "#638f5b" : "#b7d38d";
-      context.fillRect(x * TILE + (seed % 9) + 2, y * TILE + ((seed * 3) % 10) + 2, 2, 2);
+    fillTile(bases[type] ?? grass, x, y);
+    if (type === "grass" || type === "orchard" || type === "flowerbed") {
+      pixel(seed % 2 ? "#a8c471" : "#4e7944", px + 2 + seed % 9, py + 2 + (seed >>> 4) % 9, 2, 3);
+      if (seed % 5 === 0) pixel("#bdd284", px + 11, py + 10, 2, 2);
+      if (type === "flowerbed" && seed % 3 === 0) drawWildflower(x, y);
+      if (type === "orchard" && seed % 11 === 0) drawWildflower(x, y);
+      if (type === "grass" && seed % 17 === 0) drawWildflower(x, y);
+      if ((type === "grass" || type === "orchard") && seed % 41 === 0) {
+        pixel("#eee1bb", px + 3, py + 8, 5, 2);
+        pixel("#ae6a64", px + 4, py + 5, 3, 3);
+      }
     } else if (type === "path") {
-      context.fillStyle = "#bd914c";
-      context.fillRect(x * TILE + (seed % 10) + 2, y * TILE + ((seed * 5) % 9) + 3, 2, 2);
-    } else if (type === "soil" || type === "flowerbed") {
-      context.fillStyle = type === "soil" ? "#80503f" : "#bd6e82";
-      context.fillRect(x * TILE + 2, y * TILE + TILE - 4, TILE - 4, 2);
-    } else if (type === "water") {
-      context.fillStyle = seed % 2 ? "#b1e2d6" : "#377d8a";
-      context.fillRect(x * TILE + 2 + (seed % 5), y * TILE + 4 + (seed % 7), 5, 2);
-    } else if (type === "fence") {
-      context.fillStyle = "#f0c887";
-      context.fillRect(x * TILE + 1, y * TILE + 5, TILE - 2, 3);
-      context.fillRect(x * TILE + 2, y * TILE + 2, 3, TILE - 2);
-      context.fillRect(x * TILE + TILE - 5, y * TILE + 2, 3, TILE - 2);
+      pixel("#d5bb8c", px + 1, py + 1, 8 + seed % 5, 4);
+      pixel("#8e7b67", px + 1, py + 5, 10, 1);
+      pixel("#e2c89b", px + 5, py + 9, 10, 4);
+      pixel("#8e7b67", px + 5, py + 13, 10, 1);
+      pixel("#755c4b", px + seed % 13, py + 7, 2, 2);
+    } else if (type === "soil") {
+      pixel("#a77555", px + 1, py + 3, 14, 2);
+      pixel("#654637", px + 1, py + 12, 14, 2);
+      if (seed % 4 === 0) {
+        pixel("#4d7d49", px + 7, py + 8, 2, 5);
+        pixel("#72a35a", px + 4, py + 7, 4, 2);
+        pixel("#72a35a", px + 9, py + 6, 3, 2);
+      }
     } else if (type === "greenhouse") {
-      context.fillStyle = "#e2efb6";
-      context.fillRect(x * TILE + 3, y * TILE + 3, 2, 10);
-      context.fillRect(x * TILE + 11, y * TILE + 3, 2, 10);
+      pixel("#b8d8c1", px + 1, py + 2, 14, 1);
+      pixel("#d4eee1", px + 2, py + 3, 2, 9);
+      pixel("#547f75", px + 11, py + 2, 2, 13);
+      pixel("#5f8f73", px + 6, py + 11, 3, 3);
+    } else if (type === "water") {
+      pixel("#257e8e", px, py, 16, 2);
+      const shift = reducedMotion ? 0 : Math.floor(time / 470) % 5;
+      pixel("#9de9dc", px + 2 + (seed + shift) % 7, py + 6, 5, 2);
+      if (seed % 4 === 0) {
+        pixel("#3f9157", px + 4, py + 9, 7, 4);
+        pixel("#82b96d", px + 4, py + 9, 5, 2);
+      }
+    } else if (type === "fence") {
+      pixel("#b68755", px, py + 5, 16, 4);
+      pixel("#d5a36b", px, py + 3, 16, 2);
+      pixel("#3c292e", px + 2, py, 3, 16);
+      pixel("#8f6149", px + 3, py + 1, 2, 13);
     }
-    if ((type === "grass" || type === "orchard") && (x * 13 + y * 7) % 29 === 0) drawWildflower(x, y);
-    if (type === "flowerbed" && (x * 13 + y * 7) % 11 === 0) drawWildflower(x, y);
   }
 
   function drawWildflower(x, y) {
     const px = x * TILE;
     const py = y * TILE;
-    const variation = (x + y) % 3;
-    const petal = ["#FFB6BD", "#DA627D", "#FFF1F2"][variation];
+    const variation = (x + y) % 4;
+    const petal = ["#FFA5AB", "#E8C870", "#FFF1F2", "#C99DE1"][variation];
     context.fillStyle = "#527c49";
     context.fillRect(px + 7, py + 8, 2, 6);
     context.fillRect(px + 5, py + 10, 3, 2);
@@ -495,26 +629,112 @@ export async function initializeGarden({
     context.fillRect(px + 7, py + 6, 3, 3);
   }
 
+  function drawBush(px, py, bloom = false) {
+    pixel("#304e3d", px + 2, py + 9, 19, 7);
+    pixel("#4b7e4a", px, py + 5, 24, 8);
+    pixel("#79a75b", px + 3, py + 2, 7, 6);
+    pixel("#679853", px + 12, py + 1, 8, 7);
+    if (bloom) {
+      pixel("#ffb4bd", px + 5, py + 5, 3, 3);
+      pixel("#eed078", px + 16, py + 8, 3, 3);
+    }
+  }
+
+  function drawZoneStructures() {
+    const backend = data.zones.find((zone) => zone.id === "backend-bed")?.bounds;
+    if (backend) {
+      const x = backend.x * TILE;
+      const y = backend.y * TILE;
+      pixel("#52392f", x, y, backend.width * TILE, 3);
+      pixel("#c4925f", x, y, backend.width * TILE, 2);
+      for (let i = 0; i <= backend.width; i += 3) {
+        pixel("#684736", x + i * TILE, y - 3, 4, 11);
+        pixel("#d8ae73", x + i * TILE + 1, y - 3, 2, 7);
+      }
+    }
+    const greenhouse = data.zones.find((zone) => zone.id === "greenhouse")?.bounds;
+    if (greenhouse) {
+      const x = greenhouse.x * TILE;
+      const y = greenhouse.y * TILE;
+      pixel("#315955", x, y, greenhouse.width * TILE, 4);
+      pixel("#d4e5c8", x + 3, y + 1, greenhouse.width * TILE - 6, 2);
+      pixel("#315955", x, y, 3, greenhouse.height * TILE);
+      pixel("#315955", x + greenhouse.width * TILE - 3, y, 3, greenhouse.height * TILE);
+      for (let i = 4; i < greenhouse.width; i += 4) {
+        pixel("#4c8278", x + i * TILE, y, 3, greenhouse.height * TILE);
+      }
+    }
+    const frontend = data.zones.find((zone) => zone.id === "frontend-patch")?.bounds;
+    if (frontend) {
+      for (let i = 0; i < frontend.width; i += 3) {
+        drawBush((frontend.x + i) * TILE, frontend.y * TILE - 9, true);
+      }
+    }
+    const orchard = data.zones.find((zone) => zone.id === "data-orchard")?.bounds;
+    if (orchard) {
+      for (let i = 0; i < orchard.width; i += 4) {
+        drawBush((orchard.x + i) * TILE, orchard.y * TILE - 8, i % 2 === 0);
+      }
+    }
+    // Stone bank, reeds and stepping stones decorate the existing impassable pond.
+    for (let y = 19; y <= 23; y += 1) {
+      pixel("#697a71", 39 * TILE - 3, y * TILE + 2, 4, 11);
+      pixel("#d4bd91", 44 * TILE - 1, y * TILE + 3, 4, 10);
+    }
+    pixel("#9a9180", 40 * TILE + 2, 20 * TILE + 6, 13, 6);
+    pixel("#b6a88c", 42 * TILE + 4, 22 * TILE + 3, 13, 7);
+    pixel("#3b704d", 39 * TILE - 8, 20 * TILE - 4, 2, 15);
+    pixel("#3b704d", 39 * TILE - 4, 20 * TILE - 1, 2, 12);
+    pixel("#c79e68", 19 * TILE + 6, 24 * TILE + 4, 3, 11);
+    pixel("#6b8b55", 19 * TILE + 3, 24 * TILE + 2, 8, 3);
+    pixel("#ad8d5c", 25 * TILE + 2, 18 * TILE + 5, 8, 3);
+    pixel("#57382e", 26 * TILE + 4, 18 * TILE + 4, 2, 12);
+  }
+
   function drawPlant(technology, x, y) {
     const discoveredNow = discovered.has(technology.id);
     const px = x * TILE;
     const py = y * TILE;
     if (technology.zoneId === "data-orchard") {
-      context.fillStyle = "#67483b";
-      context.fillRect(px + 7, py + 8, 3, 7);
-      context.fillStyle = discoveredNow ? "#da627d" : "#56865b";
-      context.fillRect(px + 3, py + 2, 10, 7);
-      context.fillRect(px + 1, py + 4, 14, 4);
-      context.fillStyle = discoveredNow ? "#ffa5ab" : "#7ca66c";
-      context.fillRect(px + 4, py + 3, 3, 3);
-      context.fillRect(px + 10, py + 5, 3, 2);
+      pixel("#48382e", px + 5, py + 5, 8, 13);
+      pixel("#8b6249", px + 7, py + 4, 4, 13);
+      pixel("#2f563a", px - 5, py - 16, 27, 21);
+      pixel("#4e8a4d", px - 7, py - 10, 31, 12);
+      pixel("#79aa5d", px - 2, py - 18, 20, 9);
+      pixel("#91bb63", px + 1, py - 14, 8, 4);
+      pixel(discoveredNow ? "#ffa5ab" : "#edc570", px + 1, py - 6, 4, 4);
+      pixel(discoveredNow ? "#ffa5ab" : "#edc570", px + 13, py - 10, 4, 4);
+      return;
+    }
+    if (technology.zoneId === "greenhouse") {
+      pixel("#684d40", px + 1, py + 8, 14, 7);
+      pixel("#b87460", px + 3, py + 9, 10, 4);
+      pixel("#356d51", px + 7, py + 2, 2, 9);
+      pixel("#63a666", px + 3, py + 2, 5, 4);
+      pixel("#74b471", px + 9, py + 1, 5, 5);
+      if (discoveredNow) pixel("#ffa5ab", px + 6, py - 1, 4, 4);
+      return;
+    }
+    if (technology.zoneId === "database-pond") {
+      pixel("#48604b", px + 7, py + 5, 3, 11);
+      pixel("#70ac6e", px + 2, py + 3, 6, 4);
+      pixel("#70ac6e", px + 9, py + 1, 5, 5);
+      pixel(discoveredNow ? "#ffb3bd" : "#e7c678", px + 5, py - 2, 5, 6);
+      return;
+    }
+    if (technology.zoneId === "seedling-corner") {
+      pixel("#644333", px + 2, py + 12, 12, 3);
+      pixel("#386d4d", px + 7, py + 5, 2, 8);
+      pixel("#7fb761", px + 3, py + 5, 5, 3);
+      pixel("#7fb761", px + 9, py + 3, 5, 3);
+      if (discoveredNow) pixel("#ffa5ab", px + 6, py + 1, 4, 4);
       return;
     }
     context.fillStyle = "#527c49";
     context.fillRect(px + 7, py + 7, 2, 8);
     context.fillRect(px + 4, py + 10, 4, 2);
     context.fillRect(px + 8, py + 8, 4, 2);
-    const blossom = discoveredNow ? "#DA627D" : technology.zoneId === "seedling-corner" ? "#A53860" : "#C85D78";
+    const blossom = discoveredNow ? "#DA627D" : technology.zoneId === "backend-bed" ? "#e7c273" : "#C85D78";
     context.fillStyle = blossom;
     context.fillRect(px + 6, py + 1, 4, 4);
     context.fillRect(px + 2, py + 4, 4, 4);
@@ -527,15 +747,67 @@ export async function initializeGarden({
   function drawShed(x, y) {
     const px = x * TILE;
     const py = y * TILE;
+    pixel("#44302f", px, py + 3, 16, 13);
+    pixel("#9e6b4d", px + 2, py + 5, 12, 10);
+    pixel("#623c3a", px - 2, py + 2, 20, 4);
+    pixel("#b87a58", px + 2, py - 2, 12, 5);
+    pixel("#d7a675", px + 5, py + 7, 6, 8);
+    pixel("#4b3134", px + 7, py + 9, 2, 6);
+    pixel("#e6c894", px + 3, py + 6, 2, 2);
+  }
+
+  function drawBorderTree(x, y) {
+    const px = x * TILE;
+    const py = y * TILE;
+    pixel("#3b302f", px + 5, py - 5, 7, 20);
+    pixel("#9b7050", px + 7, py - 5, 3, 19);
+    pixel("#254837", px - 10, py - 29, 37, 24);
+    pixel("#3f7546", px - 12, py - 22, 40, 16);
+    pixel("#628d4d", px - 4, py - 32, 26, 14);
+    pixel("#8caf5b", px + 1, py - 28, 12, 5);
+    pixel("#a1b865", px + 14, py - 19, 6, 5);
+  }
+
+  function drawButterfly(time, baseX, baseY, phase) {
+    if (reducedMotion) return;
+    const x = Math.round(baseX + Math.sin(time / 920 + phase) * 13);
+    const y = Math.round(baseY + Math.cos(time / 720 + phase) * 8);
+    pixel("#513c50", x + 2, y + 1, 2, 5);
+    pixel("#ffcad0", x, y, 2, 3);
+    pixel("#e7c576", x + 4, y, 2, 3);
+    pixel("#d37398", x, y + 3, 2, 2);
+    pixel("#cf99d3", x + 4, y + 3, 2, 2);
+  }
+
+  function drawAmbient(time) {
+    if (reducedMotion) return;
+    // Three leaves drift within short, repeatable routes so the scene stays quiet.
+    [[5, 8, 0], [28, 11, 1.8], [42, 17, 3.6]].forEach(([tx, ty, phase]) => {
+      const x = Math.round(tx * TILE + Math.sin(time / 1250 + phase) * 10);
+      const y = Math.round(ty * TILE + (time / 220 + phase * 9) % 18);
+      pixel("#b7a260", x, y, 4, 2);
+      pixel("#697e49", x + 1, y + 2, 2, 2);
+    });
+    if (!discoverySparkle) return;
+    const elapsed = time - discoverySparkle.at;
+    if (elapsed >= 1000) { discoverySparkle = null; return; }
+    const x = discoverySparkle.x * TILE + 8;
+    const y = discoverySparkle.y * TILE + 4;
+    const spread = Math.round(4 + elapsed / 110);
+    [[-spread, -spread], [spread, -spread], [-spread, spread], [spread, spread]].forEach(([dx, dy]) => {
+      pixel("#fff1c8", x + dx, y + dy, 3, 3);
+      pixel("#da627d", x + dx + 1, y + dy - 2, 1, 7);
+    });
+  }
+
+  function drawInteractionMarker(object, time) {
+    const x = object.x * TILE + 4;
+    const y = object.y * TILE - 15 - (reducedMotion ? 0 : Math.round(Math.sin(time / 280) * 2));
+    pixel("#450920", x - 1, y - 1, 11, 12);
+    pixel("#fff1eb", x, y, 9, 10);
     context.fillStyle = "#450920";
-    context.fillRect(px + 2, py + 4, 12, 11);
-    context.fillStyle = "#da627d";
-    context.fillRect(px + 1, py + 2, 14, 4);
-    context.fillRect(px + 3, py, 10, 3);
-    context.fillStyle = "#fff1f2";
-    context.fillRect(px + 5, py + 7, 3, 3);
-    context.fillStyle = "#ffa5ab";
-    context.fillRect(px + 9, py + 9, 3, 6);
+    context.font = "bold 8px monospace";
+    context.fillText("E", x + 2, y + 8);
   }
 
   function drawSignArrow(direction, x, y) {
@@ -568,9 +840,12 @@ export async function initializeGarden({
     if (!found) drawSignArrow(zone.sign.direction, px + 8, py + 13);
   }
 
-  function drawPlayer(x, y) {
+  function drawPlayer(x, y, time) {
     const px = Math.round(x * TILE - 4);
     const py = Math.round(y * TILE - 8);
+    const step = player.moving && !reducedMotion ? Math.round(Math.sin((time - player.movedAt) / 38) * 2) : 0;
+    const breath = !player.moving && !reducedMotion ? Math.round(Math.sin(time / 650)) : 0;
+    const blink = !reducedMotion && Math.floor(time / 3200) % 9 === 0 && time % 3200 < 120;
     context.fillStyle = "rgb(69 9 32 / 24%)";
     context.fillRect(px + 2, py + 26, 22, 3);
     context.fillStyle = "#450920";
@@ -580,17 +855,20 @@ export async function initializeGarden({
     context.fillStyle = "#FFA5AB";
     context.fillRect(px + 6, py + 8, 12, 11);
     context.fillStyle = "#450920";
-    context.fillRect(px + 8, py + 12, 2, 2);
-    context.fillRect(px + 14, py + 12, 2, 2);
+    if (player.facing !== "up") {
+      const eyeOffset = player.facing === "right" ? 2 : player.facing === "left" ? -1 : 0;
+      context.fillRect(px + 8 + eyeOffset, py + 12, 2, blink ? 1 : 2);
+      context.fillRect(px + 14 + eyeOffset, py + 12, 2, blink ? 1 : 2);
+    }
     context.fillStyle = "#A53860";
     context.fillRect(px + 10, py + 16, 5, 2);
     context.fillStyle = "#DA627D";
-    context.fillRect(px + 5, py + 19, 15, 7);
-    context.fillRect(px + 2, py + 20, 4, 5);
-    context.fillRect(px + 19, py + 20, 4, 5);
+    context.fillRect(px + 5, py + 19 + breath, 15, 7);
+    context.fillRect(px + 2, py + 20 + breath - step, 4, 5);
+    context.fillRect(px + 19, py + 20 + breath + step, 4, 5);
     context.fillStyle = "#450920";
-    context.fillRect(px + 7, py + 26, 4, 3);
-    context.fillRect(px + 15, py + 26, 4, 3);
+    context.fillRect(px + 7, py + 26 - step, 4, 3);
+    context.fillRect(px + 15, py + 26 + step, 4, 3);
   }
 
   function updateCamera(x, y) {
@@ -605,7 +883,7 @@ export async function initializeGarden({
     const dpr = metrics.dpr;
     const zoom = metrics.zoom;
     context.setTransform(1, 0, 0, 1, 0, 0);
-    context.fillStyle = "#83ad72";
+    context.fillStyle = "#71994f";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.imageSmoothingEnabled = false;
     const progress = player.moving ? clamp((time - player.movedAt) / WALK_MS, 0, 1) : 1;
@@ -621,24 +899,40 @@ export async function initializeGarden({
       for (let x = left; x < right; x += 1) {
         const cell = cellAt(x, y);
         const object = objectsByCell.get(x + "," + y);
-        const terrain = cell.startsWith("plant:") || cell.startsWith("object:") ? "grass" : cell;
-        drawTerrain(terrain, x, y);
-        if (object?.type === "technology") drawPlant(object, x, y);
-        else if (object?.type === "project-shed") drawShed(x, y);
+        const zone = object && data.zones.find((item) => item.id === object.zoneId);
+        const terrain = object ? zone?.terrain ?? "grass" : cell;
+        drawTerrain(terrain, x, y, time);
       }
     }
+    drawZoneStructures();
+    [[3, 1], [14, 1], [32, 1], [45, 1], [2, 27], [14, 27], [32, 27], [45, 27]].forEach(([x, y]) => drawBorderTree(x, y));
+    data.objects.forEach((object) => {
+      if (object.type === "technology") drawPlant(object, object.x, object.y);
+      else if (object.type === "project-shed") drawShed(object.x, object.y);
+    });
     data.zones.forEach(drawSign);
-    drawPlayer(playerX, playerY);
+    if (!reducedMotion) {
+      drawButterfly(time, 38 * TILE, 6 * TILE, 0);
+      drawButterfly(time, 8 * TILE, 18 * TILE, 2);
+    }
+    drawAmbient(time);
+    drawPlayer(playerX, playerY, time);
+    const nearby = data.objects.find((object) => Math.abs(object.x - player.x) + Math.abs(object.y - player.y) === 1);
+    if (nearby) drawInteractionMarker(nearby, time);
   }
 
   function refreshLocale() {
     renderCounter();
     renderZones();
+    renderJournal();
     renderList();
+    if (expanded && expandButton) expandButton.textContent = text("garden.collapseButton");
+    if (interactionHint) interactionHint.textContent = text("garden.interactionHint");
     if (selectedId && objectsById.has(selectedId)) showObject(objectsById.get(selectedId), false);
     else {
       panelTitle.textContent = text("garden.panelInitialTitle");
       panelDescription.textContent = text("garden.panelInitialDescription");
+      if (panelMeta) panelMeta.textContent = "";
       panelProjects.replaceChildren();
     }
     draw();
@@ -646,10 +940,54 @@ export async function initializeGarden({
 
   function updateReducedMotion(event) {
     reducedMotion = event.matches;
-    if (!event.matches) return;
+    if (!event.matches) { startScenery(); return; }
+    stopScenery();
     if (frameId) windowRef.cancelAnimationFrame(frameId);
     frameId = 0;
     if (player.moving) completeMove();
+  }
+
+  function setExpanded(next) {
+    expanded = next;
+    game.classList.toggle("is-expanded", expanded);
+    documentRef.body.classList.toggle("garden-is-expanded", expanded);
+    if (expandButton) {
+      expandButton.setAttribute("aria-expanded", String(expanded));
+      expandButton.textContent = text(expanded ? "garden.collapseButton" : "garden.expandButton");
+    }
+    windowRef.requestAnimationFrame(resizeCanvas);
+    if (expanded) canvas.focus({ preventScroll: true });
+  }
+
+  function openJournal() {
+    renderJournal();
+    if (typeof journal?.showModal === "function") journal.showModal();
+    else journal?.setAttribute("open", "");
+  }
+
+  function closeJournal() {
+    if (typeof journal?.close === "function") journal.close();
+    else journal?.removeAttribute("open");
+    journalButton?.focus();
+  }
+
+  function resetProgress() {
+    if (!windowRef.confirm(text("garden.resetConfirm"))) return;
+    progressState.reset();
+    showNoNearby();
+    renderCounter();
+    renderZones();
+    renderJournal();
+    draw();
+  }
+
+  function handleDocumentKeydown(event) {
+    if (event.key === "Escape" && expanded) setExpanded(false);
+  }
+
+  function handleVisibilityChange() {
+    if (documentRef.hidden) stopScenery();
+    else startScenery();
   }
 
   // Set the interactive view only after the map and canvas are available.
@@ -657,7 +995,9 @@ export async function initializeGarden({
   list.classList.add("visually-hidden");
   renderCounter();
   renderZones();
+  renderJournal();
   renderList();
+  updateInteractionHint();
   canvas.addEventListener("click", handleCanvasClick);
   game.addEventListener("keydown", handleKeydown);
   documentRef.querySelectorAll("[data-move]").forEach((button) => {
@@ -667,6 +1007,13 @@ export async function initializeGarden({
     });
   });
   documentRef.querySelector("#garden-inspect")?.addEventListener("click", inspectNearby);
+  journalButton?.addEventListener("click", openJournal);
+  journalClose?.addEventListener("click", closeJournal);
+  expandButton?.addEventListener("click", () => setExpanded(!expanded));
+  collapseButton?.addEventListener("click", () => setExpanded(false));
+  resetButton?.addEventListener("click", resetProgress);
+  documentRef.addEventListener("keydown", handleDocumentKeydown);
+  documentRef.addEventListener("visibilitychange", handleVisibilityChange);
   const motionQuery = windowRef.matchMedia?.("(prefers-reduced-motion: reduce)");
   motionQuery?.addEventListener?.("change", updateReducedMotion);
   if (typeof windowRef.ResizeObserver === "function") {
@@ -676,16 +1023,33 @@ export async function initializeGarden({
     windowRef.addEventListener("resize", resizeCanvas);
   }
   resizeCanvas();
+  if (typeof windowRef.IntersectionObserver === "function") {
+    visibilityObserver = new windowRef.IntersectionObserver((entries) => {
+      sceneryVisible = entries.some((entry) => entry.isIntersecting);
+      if (sceneryVisible) startScenery();
+      else stopScenery();
+    }, { rootMargin: "100px" });
+    visibilityObserver.observe(canvas);
+  } else {
+    sceneryVisible = true;
+    startScenery();
+  }
 
   return {
     updateLocale: refreshLocale,
     getDiscoveredCount: () => discovered.size,
     destroy() {
       if (frameId) windowRef.cancelAnimationFrame(frameId);
+      stopScenery();
       if (pathTimer) windowRef.clearTimeout(pathTimer);
+      if (toastTimer) windowRef.clearTimeout(toastTimer);
       resizeObserver?.disconnect();
+      visibilityObserver?.disconnect();
       motionQuery?.removeEventListener?.("change", updateReducedMotion);
       windowRef.removeEventListener("resize", resizeCanvas);
+      documentRef.removeEventListener("keydown", handleDocumentKeydown);
+      documentRef.removeEventListener("visibilitychange", handleVisibilityChange);
+      documentRef.body.classList.remove("garden-is-expanded");
     }
   };
 }

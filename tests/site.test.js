@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { getPreferredLocale, initializeI18n, setLanguage, validateLocaleMessages } from "../js/i18n.js";
 import { PET_STATES, PetFetchMachine } from "../js/pet-animation.js";
+import { GardenProgress, findGardenPath, isWalkableCell } from "../js/garden-state.js";
 import { TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "../js/terminal.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -104,6 +105,40 @@ test("the garden provides walking, discovery, projects and an accessible text fa
   assert.match(styles, /\.garden-dpad button \{ min-width: 48px; min-height: 48px/);
   assert.match(styles, /\.garden-heading p:last-child[^}]*font-size: 17px/s);
   assert.match(styles, /\.garden-zone-list li[^}]*font: 14px/s);
+});
+
+test("garden collision and pathfinding keep every discovery reachable", () => {
+  const signs = new Set(stackMap.zones.map((zone) => `${zone.sign.x},${zone.sign.y}`));
+  const canWalk = (x, y) => isWalkableCell(stackMap.map, signs, x, y);
+  assert.equal(canWalk(stackMap.start.x, stackMap.start.y), true);
+  assert.equal(canWalk(0, 0), false);
+  assert.equal(canWalk(41, 20), false, "pond water is blocked");
+  for (const object of stackMap.objects) {
+    assert.equal(canWalk(object.x, object.y), false, `${object.id} is an obstacle`);
+    const route = findGardenPath(stackMap.start, (x, y) => Math.abs(object.x - x) + Math.abs(object.y - y) === 1, canWalk);
+    assert.ok(route, `${object.id} has a reachable adjacent tile`);
+    assert.ok(route.every(({ x, y }) => canWalk(x, y)));
+  }
+});
+
+test("garden discoveries, category rewards, journal progress and reset remain in page memory", () => {
+  const technologies = stackMap.objects.filter((object) => object.type === "technology");
+  const progress = new GardenProgress(technologies);
+  assert.deepEqual(progress.discover("not-a-technology"), { newDiscovery: false, unlocked: [] });
+  assert.deepEqual(progress.discover("python"), { newDiscovery: true, unlocked: ["first"] });
+  assert.deepEqual(progress.discover("python"), { newDiscovery: false, unlocked: [] });
+  assert.equal(progress.count(), 1);
+  const remaining = technologies.filter((item) => item.id !== "python");
+  for (const item of remaining) progress.discover(item.id);
+  assert.equal(progress.count(), 20);
+  assert.equal(progress.count("backend-bed"), progress.total("backend-bed"));
+  for (const id of ["backend", "frontend", "data", "greenhouse", "database", "seedling", "curious", "master"]) {
+    assert.ok(progress.unlocked.has(id), `${id} should be unlocked by exploration`);
+  }
+  progress.reset();
+  assert.equal(progress.count(), 0);
+  assert.equal(progress.unlocked.size, 0);
+  assert.deepEqual(progress.discover("python"), { newDiscovery: true, unlocked: ["first"] });
 });
 
 test("the portfolio has one page route and anchor-based navigation", async () => {

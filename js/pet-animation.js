@@ -175,7 +175,7 @@ function createSceneRenderer(svgDocument, figure) {
 
   function setIdle() {
     girl.setAttribute("transform", `translate(${Math.round(scene.girlX)} ${Math.round(scene.girlY)})`);
-    girlArm.setAttribute("transform", "rotate(0 116 91)");
+    girlArm.setAttribute("transform", "rotate(0 121 98)");
     heldBall.setAttribute("visibility", scene.ballVisible ? "visible" : "hidden");
     flyingBall.setAttribute("visibility", "hidden");
     setCat(scene.catStartX, scene.catY, false, false, 0);
@@ -192,12 +192,12 @@ function createSceneRenderer(svgDocument, figure) {
   }
 
   function release() {
-    const angle = -48;
+    const angle = -108;
     scene.armAngle = angle;
-    girlArm.setAttribute("transform", `rotate(${angle} 116 91)`);
+    girlArm.setAttribute("transform", `rotate(${angle} 121 98)`);
     heldBall.setAttribute("visibility", "hidden");
     flyingBall.setAttribute("visibility", "visible");
-    const held = rotatePoint(180, 78, 116, 91, angle);
+    const held = rotatePoint(156, 129, 121, 98, angle);
     scene.ballStartX = scene.girlX + held.x;
     scene.ballStartY = scene.girlY + held.y;
     scene.ballEndX = scene.catCatchX + 38;
@@ -211,13 +211,13 @@ function createSceneRenderer(svgDocument, figure) {
   }
 
   function update(state, progress, elapsed, reducedMotion) {
-    const flyX = mix(scene.ballStartX ?? scene.girlX + 180, scene.ballEndX ?? scene.catCatchX + 38, progress);
-    const flyY = mix(scene.ballStartY ?? scene.girlY + 78, scene.ballEndY ?? scene.catY + 61, progress) - Math.sin(Math.PI * progress) * worldHeight * 0.15;
+    const flyX = mix(scene.ballStartX ?? scene.girlX + 156, scene.ballEndX ?? scene.catCatchX + 38, progress);
+    const flyY = mix(scene.ballStartY ?? scene.girlY + 129, scene.ballEndY ?? scene.catY + 61, progress) - Math.sin(Math.PI * progress) * worldHeight * 0.15;
     const runAmount = elapsed / 210;
 
     if (state === PET_STATES.THROWING) {
-      const angle = -48 * progress;
-      girlArm.setAttribute("transform", `rotate(${angle.toFixed(2)} 116 91)`);
+      const angle = -108 * progress;
+      girlArm.setAttribute("transform", `rotate(${angle.toFixed(2)} 121 98)`);
       heldBall.setAttribute("visibility", scene.ballVisible ? "visible" : "hidden");
       flyingBall.setAttribute("visibility", "hidden");
       setCat(scene.catStartX, scene.catY, false, false, 0);
@@ -242,7 +242,7 @@ function createSceneRenderer(svgDocument, figure) {
       const catchPose = progress < 0.045 ? 0 : progress < 0.19 ? (progress - 0.045) / 0.145 : progress < 0.25 ? 1 : progress < 0.286 ? 1 - ((progress - 0.25) / 0.036) : 0;
       setCat(scene.catCatchX, scene.catY - pounce, false, false, 0, catchPose);
     } else if (state === PET_STATES.RETURNING) {
-      girlArm.setAttribute("transform", `rotate(${(-48 * (1 - progress)).toFixed(2)} 116 91)`);
+      girlArm.setAttribute("transform", `rotate(${(-108 * (1 - progress)).toFixed(2)} 121 98)`);
       heldBall.setAttribute("visibility", "hidden");
       flyingBall.setAttribute("visibility", "hidden");
       const x = mix(scene.catCatchX, scene.catStartX, progress);
@@ -254,7 +254,14 @@ function createSceneRenderer(svgDocument, figure) {
 
   layout();
   setIdle();
-  return { prepare, release, catchBall, update, reset: setIdle, resize: () => { layout(); setIdle(); }, scene };
+  return {
+    prepare, release, catchBall, update,
+    reset() {
+      scene.ballVisible = true;
+      setIdle();
+    },
+    resize: () => { layout(); setIdle(); }, scene
+  };
 }
 
 export function initializePetAnimation({ svgDocument, figure, button, caption, messagesProvider, reducedMotionQuery }) {

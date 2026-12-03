@@ -104,12 +104,21 @@
             </div>
             <div class="garden-progress">
               <p id="garden-counter" class="garden-counter" role="status" aria-live="polite" aria-atomic="true" data-i18n="garden.counter">Discovered {found} of {total}</p>
+              <div class="garden-progress-track" id="garden-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Garden discoveries" data-i18n-aria-label="garden.progressLabel"><span id="garden-progress-fill"></span></div>
+              <p class="garden-achievement-count" id="garden-achievement-count" data-i18n="garden.achievementCount">Achievements: {count}</p>
+              <div class="garden-top-actions">
+                <button type="button" id="garden-journal-button" data-i18n="garden.journalButton">Discovery journal</button>
+                <button type="button" id="garden-expand-button" aria-expanded="false" data-i18n="garden.expandButton">Expand garden</button>
+                <button type="button" id="garden-reset-button" data-i18n="garden.resetButton">Reset progress</button>
+              </div>
             </div>
           </div>
           <div class="garden-layout" id="garden-game" hidden>
+            <div class="garden-expanded-bar"><p id="garden-expanded-counter"></p><button type="button" id="garden-collapse-button" data-i18n="garden.collapseButton">Exit expanded garden</button></div>
             <div class="garden-world-column">
               <div class="garden-canvas-frame">
                 <canvas id="garden-canvas" width="768" height="448" tabindex="0" aria-label="Top-down pixel garden with flower beds and bookish study zones" aria-describedby="garden-controls-copy" data-i18n-aria-label="garden.mapLabel"></canvas>
+                <span class="garden-interaction-hint" id="garden-interaction-hint" hidden data-i18n="garden.interactionHint">E — Inspect</span>
               </div>
               <ul class="garden-zone-list" id="garden-zones" aria-label="Garden zones" data-i18n-aria-label="garden.zonesTitle"></ul>
               <div class="garden-controls-wrap">
@@ -134,11 +143,22 @@
             </div>
             <aside class="garden-panel" id="garden-panel" aria-live="polite" aria-atomic="true" aria-labelledby="garden-panel-title">
               <p class="garden-panel-kicker" data-i18n="garden.panelKicker">Garden notes</p>
+              <div class="garden-panel-stamp" id="garden-panel-stamp" aria-hidden="true">✿</div>
               <h4 id="garden-panel-title" data-i18n="garden.panelInitialTitle">Choose a plant to inspect</h4>
+              <p class="garden-panel-meta" id="garden-panel-meta"></p>
               <p id="garden-panel-description" data-i18n="garden.panelInitialDescription">Walk next to a plant and press E, tap a plant, or visit the tool shed.</p>
               <div id="garden-panel-projects"></div>
             </aside>
           </div>
+          <dialog class="garden-journal" id="garden-journal" aria-labelledby="garden-journal-title">
+            <div class="garden-journal-header">
+              <div><p class="garden-eyebrow" data-i18n="garden.journalEyebrow">Field notes</p><h3 id="garden-journal-title" data-i18n="garden.journalTitle">Discovery journal</h3></div>
+              <button type="button" id="garden-journal-close" data-i18n="garden.closeButton">Close</button>
+            </div>
+            <p id="garden-journal-summary"></p>
+            <div id="garden-journal-content"></div>
+          </dialog>
+          <div class="garden-achievement-toast" id="garden-achievement-toast" role="status" aria-live="polite" hidden></div>
           <section class="garden-list" id="garden-list" aria-labelledby="garden-list-title">
             <h3 id="garden-list-title" data-i18n="garden.listTitle">Garden technologies</h3>
             <p data-i18n="garden.listDescription">A text version of the garden technologies, descriptions and supplied project context.</p>
