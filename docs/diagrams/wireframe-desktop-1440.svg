@@ -15,9 +15,8 @@
   <text x="92" y="222" font-size="15">KBTU · INFORMATION SYSTEMS</text>
   <text x="90" y="330" font-size="78" font-weight="700">Salamat Nurila</text>
   <text x="92" y="384" fill="#A53860" font-size="25">Information Systems student · SWE</text>
-  <text x="92" y="448" font-size="18">Based in Almaty. Speaks Kazakh, Russian and English.</text>
-  <text x="92" y="486" font-size="16">A personal record of what I study, build and enjoy.</text>
-  <rect x="92" y="530" width="275" height="52" fill="#450920"/><text x="112" y="562" fill="#FFF1F2" font-size="15">Browse my tech stack ↘</text>
+  <text x="92" y="430" font-size="18">Building software and exploring technology.</text>
+  <rect x="92" y="474" width="275" height="52" fill="#450920"/><text x="112" y="506" fill="#FFF1F2" font-size="15">Browse my tech stack ↘</text>
   <rect x="755" y="164" width="590" height="588" rx="4" fill="#450920" stroke="#A53860" stroke-width="3"/>
   <rect x="755" y="164" width="590" height="48" fill="#380718"/><text x="780" y="194" fill="#FFF1F2" font-size="13">● ● ●     nurila@portfolio:~     LOCAL</text>
   <text x="784" y="248" fill="#FFA5AB" font-size="13">QUICK COMMANDS</text>
@@ -48,7 +47,7 @@
   <g aria-label="Larger pixel player"><rect x="480" y="1255" width="26" height="31" fill="#DA627D"/><rect x="485" y="1245" width="16" height="12" fill="#450920"/><rect x="486" y="1258" width="14" height="12" fill="#FFA5AB"/><rect x="489" y="1261" width="2" height="2" fill="#450920"/><rect x="496" y="1261" width="2" height="2" fill="#450920"/><rect x="486" y="1270" width="15" height="10" fill="#DA627D"/><rect x="488" y="1280" width="4" height="6" fill="#450920"/><rect x="496" y="1280" width="4" height="6" fill="#450920"/></g>
   <text x="122" y="1564" font-size="15">Arrow keys / WASD · D-pad · tap to walk · E or Inspect to open a plant</text>
   <g font-size="14"><rect x="108" y="1583" width="160" height="38" fill="#FFF1F2" stroke="#A53860"/><text x="119" y="1608">Backend bed  0/5</text><rect x="275" y="1583" width="165" height="38" fill="#FFF1F2" stroke="#A53860"/><text x="287" y="1608">Greenhouse  0/3</text><rect x="447" y="1583" width="175" height="38" fill="#FFF1F2" stroke="#A53860"/><text x="459" y="1608">Frontend  0/5</text><rect x="629" y="1583" width="165" height="38" fill="#FFF1F2" stroke="#A53860"/><text x="641" y="1608">Data / ML  0/4</text></g>
-  <rect x="900" y="1095" width="420" height="438" fill="#FFF1F2" stroke="#A53860" stroke-width="2"/><text x="928" y="1138" font-size="14">GARDEN NOTES</text><text x="928" y="1178" font-size="23">Choose a plant to inspect</text><text x="928" y="1218" font-size="16">Walk beside a plant and press E,</text><text x="928" y="1246" font-size="16">tap it, or visit the project shed.</text><path d="M928 1270h360" stroke="#A53860"/><text x="928" y="1310" font-size="15">PROJECTS USING THIS TECHNOLOGY</text>
+  <rect x="900" y="1095" width="420" height="438" fill="#FFF1F2" stroke="#A53860" stroke-width="2"/><text x="928" y="1138" font-size="14">GARDEN NOTES</text><text x="928" y="1178" font-size="23">Choose a plant to inspect</text><text x="928" y="1218" font-size="16">Walk beside a plant and press E,</text><text x="928" y="1246" font-size="16">tap it, or visit the project shed.</text>
   <rect x="928" y="1330" width="360" height="72" fill="#FFF1F2" stroke="#DA627D"/><text x="946" y="1360" font-size="13">Project name · short context</text><text x="946" y="1384" font-size="11">Tech labels</text>
   <g fill="#450920"><rect x="1090" y="1450" width="48" height="42"/><rect x="1142" y="1398" width="48" height="42"/><rect x="1194" y="1450" width="48" height="42"/><rect x="1246" y="1450" width="48" height="42"/></g><g fill="#FFF1F2" font-size="18"><text x="1106" y="1478">←</text><text x="1159" y="1426">↑</text><text x="1211" y="1478">↓</text><text x="1263" y="1478">→</text></g>
   <rect x="108" y="1642" width="1212" height="58" fill="#450920"/><text x="130" y="1679" fill="#FFF1F2" font-size="14">+ Full categorized stack</text>

@@ -16,7 +16,7 @@ The grouped-card reference informed only the independently authored technology l
 /index.html
   ├── #home          Identity, introduction, console
   ├── #featured-projects  Three localized project summaries
-  ├── #tech-stack    Interactive 20-item garden, discovery journal, accessible text alternative and eight stack categories
+  ├── #tech-stack    Interactive 20-item garden, discovery journal, accessible text alternative and seven stack categories
   └── footer         Privacy statement and full-width interactive pixel pets
 
 Local console commands (no separate route):
@@ -30,12 +30,12 @@ The earlier Projects, Learning, About and Education HTML pages have been removed
 | Component | Content and behavior |
 | --- | --- |
 | Header | Brand initials, anchor navigation to Home/Projects/Tech stack, language selector and native mobile disclosure |
-| Hero | Student name, Almaty location, KBTU/Information Systems, SWE focus and spoken languages beside the interactive console |
+| Hero | Student name, role, tagline and action links beside the interactive console; location, study focus and spoken languages are available through the console `about` command |
 | Local console | Scrollable transcript, clickable help command list, keyboard input with Up/Down history and Tab completion, `clear` command and profile links for `contact`; styling preserves its existing monospace typeface |
 | Featured projects | Three evidence-based summaries from supplied coursework/project context, translated in all three local JSON files and rendered with DOM APIs |
-| Tech garden | A 48×28 top-down tile map, rendered as 16×16 original pixel tiles on canvas; 20 plants, seven zones/signposts, collision, pathfinding, follow camera, keyboard/D-pad/click movement, discovery card, progress bar, journal, rewards and reset |
-| Garden text alternative | Semantic descriptions and project context for the same 20 technologies; screen-reader accessible and visible if canvas setup fails |
-| Full stack catalog | Eight data-driven cards with localized category headings/descriptions and tool labels from JSON |
+| Tech garden | A 48×28 top-down tile map, rendered as 16×16 original pixel tiles on canvas; 20 plants, seven zones/signposts, collision, pathfinding, follow camera, keyboard/D-pad/click movement, skill notes with name/zone/discovery status only, progress bar, journal, rewards and reset; the separate tool shed lists project names and tools |
+| Garden text alternative | Semantic technology names and related project names for the same 20 technologies; screen-reader accessible and visible if canvas setup fails; compact controls help stays screen-reader accessible |
+| Full stack catalog | Seven data-driven cards with localized category headings and skill/tool labels only; the CRM category is omitted at the student's request |
 | Footer | Privacy statement, page signature and viewport-wide 4:1 library scene with the entire licensed background image visible, original falling snow (no snow piles), an original girl, four-paw cat, finite-state fetch interaction and localized button/live status; no visible caption or contact panel |
 
 The HTML provides semantic header, nav, main, section and footer landmarks with one `h1`. Console input is resolved through a fixed command allowlist, normalized to lowercase and rendered using DOM APIs and `textContent`. It cannot execute shell commands or arbitrary code. A capped command history and transcript are held only in page memory and disappear on reload; neither is sent or persisted.
@@ -48,7 +48,7 @@ Console commands are the content access path: fixed commands add local descripti
 
 ## Multilingual content architecture
 
-The English HTML is a readable baseline. Stable `data-i18n`, `data-i18n-aria-label`, `data-i18n-content`, `data-i18n-alt` and `data-i18n-placeholder` attributes identify UI copy, metadata and accessible names (the embedded SVG object uses an `aria-label`). `locales/en.json`, `locales/ru.json` and `locales/kk.json` share one schema for interface strings, project cards, console responses, garden descriptions/projects, animation status and stack categories. `data/stack.json` stores the map geometry, zone/technology identifiers and project-to-technology relationships. Technical product names remain as their established names; category labels, descriptions, command labels, metadata and accessible names are localized.
+The English HTML is a readable baseline. Stable `data-i18n`, `data-i18n-aria-label`, `data-i18n-content`, `data-i18n-alt` and `data-i18n-placeholder` attributes identify UI copy, metadata and accessible names (the embedded SVG object uses an `aria-label`). `locales/en.json`, `locales/ru.json` and `locales/kk.json` share one schema for interface strings, project cards, console responses, garden technology names and semantic-fallback project labels, animation status and stack categories. Each garden skill note shows only the technology name, zone and discovery status; it has no project-use section. The visible project shed lists project names and tool tags; the semantic text alternative separately lists technology/project names for assistive technology. Stack category entries contain headings and tool names without explanatory paragraphs; the prior CRM category is excluded from all runtime locales. The DevOps card lists Docker, Docker Compose, Git, GitHub and Vercel. `data/stack.json` stores map geometry, zone/technology identifiers and project-to-technology relationships. Technical product names remain as their established names; category labels, command labels, metadata and accessible names are localized.
 
 At startup, `js/i18n.js` loads the English dictionary and checks required page keys. It compares the selected JSON structure with English before applying it. The stack catalog, garden panel and semantic text alternative are built from the active locale with DOM APIs and `textContent`; changing locale rebuilds the catalog, console response, open garden panel, zone labels, text alternative and pixel scene alternative text. The canvas signs use icon-like arrows rather than tiny embedded labels. The page's `lang` attribute and metadata are updated. If a locale is missing or incomplete, the previous complete language remains active. UTF-8 supports Russian and Kazakh characters.
 
@@ -56,7 +56,7 @@ At startup, `js/i18n.js` loads the English dictionary and checks required page k
 
 The site stores one value: `portfolio.locale` with `en`, `ru` or `kk`. Garden discoveries, player position, console input, visitor identity, project preferences and contact data remain in memory and are not persisted. Storage reads and writes are guarded. A valid `?lang=` value takes priority over stored preference; when storage is blocked, the current selection and URL still work for the session. English is the default when neither source has a supported locale. The URL updates with `history.replaceState` without a reload.
 
-The page includes no analytics or tracking script and does not capture UTM/yclid values or set tracking cookies. Analytics/CRM and cookie-capture names in the technology catalog describe student-provided work context only. The hosting provider and external profile sites may process requests under their own policies; the privacy wording should be checked against actual host behavior before launch.
+The page includes no analytics or tracking script and does not capture UTM/yclid values or set tracking cookies. The student-requested CRM category and its measurement tools are omitted from the public catalog and runtime data. The hosting provider and external profile sites may process requests under their own policies; the privacy wording should be checked against actual host behavior before launch.
 
 ## Vercel deployment architecture
 
@@ -82,7 +82,7 @@ The markup includes a skip link, labelled language select, live console output a
 | ADR-04 | Store only selected locale with URL and English fallback | Cookies/server preference or no persistence | Works on static hosting and minimizes stored visitor data | Browser storage may be blocked or cleared; locale query may appear in copied URLs |
 | ADR-05 | Data-driven outlined stack cards with text labels | Remote logo/icon service or copied technology badges | Recreates the supplied grouped-card direction using original assets and no dependencies | No official product logos; dense categories require responsive wrapping |
 | ADR-06 | Fixed local command map and safe text-node output | Static content links, remote terminal service or unrestricted shell | Projects and education are directly discoverable through the requested console without a backend | Command responses can become long; output is scrollable and command names are English |
-| ADR-07 | No analytics, tracking or UTM/yclid capture in this portfolio | Reuse CRM measurement integrations at runtime | Keeps the public portfolio from collecting or transmitting visitor data | The stack catalog documents tool experience without an interactive demo |
+| ADR-07 | No analytics, tracking or UTM/yclid capture in this portfolio; omit the prior CRM category from the public catalog | Show CRM measurement tools or reuse their integrations at runtime | Honors the student's content choice and keeps the public portfolio from collecting or transmitting visitor data | Other technical skills remain in the categorized catalog; the excluded category is not rendered |
 | ADR-08 | Brief one-shot section reveal and a small original SVG pixel animation | Continuous scroll-linked movement or page transitions | Adds motion without a dependency and respects reduced motion | Browsers without IntersectionObserver show sections immediately; the art stays static when motion is reduced |
 | ADR-09 | Use a locally available fixed-width system font with antialiasing disabled where supported and a subtle block shadow on headings | Download and bundle a bitmap or Minecraft font | Gives the page an original pixel-inspired treatment without a remote asset or redistributed font | Exact glyphs vary by operating system; this is not a bitmap or Minecraft font |
 | ADR-10 | Draw the garden from original colored canvas rectangles and a local JSON tile map | Copy a commercial game's sprites/textures or add an external game engine | Keeps the game static-host compatible, original and dependency-free while preserving collision and camera behavior | More custom drawing logic and no sound/asset library; exact visual polish depends on manual browser review |
@@ -100,7 +100,7 @@ The markup includes a skip link, labelled language select, live console output a
 | FR-02 education | Console `education` | KBTU, Information Systems and Aktobe school are present |
 | FR-03 completed subjects | Console `courses` | Six supplied subjects; no grades shown |
 | FR-04 skills/projects | Garden, text fallback, full stack catalog and console `projects` | Supplied tools and summaries; no proficiency levels, statistics or unreviewed project links |
-| FR-13 tech exploration | `js/garden.js`, `js/garden-state.js`, `data/stack.json`, translated list/panel | 20 plants, pathfinding, journal, rewards, progress, signs, bloom-on-discovery and project shed; memory-only state |
+| FR-13 tech exploration | `js/garden.js`, `js/garden-state.js`, `data/stack.json`, translated list/panel | 20 plants, pathfinding, name/zone/discovery-only skill notes, journal, rewards, progress, signs, bloom-on-discovery and separate project shed; memory-only state |
 | FR-14 accessible alternative | Semantic garden list, visually hidden while canvas works and visible on canvas failure | Same 20 items are readable without a visible list toggle |
 | FR-15 pet interaction | Footer “Throw the ball” button and original pixel scene | Replays the local girl-and-cat toss/catch sequence, translated live status, no saved state |
 | FR-05 hobbies/achievements/activities | Console `hobbies`; private planning TODO | Formula 1, art and music are present; score claims and unsupplied activities remain unpublished |

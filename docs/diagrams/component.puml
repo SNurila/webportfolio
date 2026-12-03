@@ -30,7 +30,7 @@ package "Visitor browser — local runtime" as Browser {
   component "Fixed local console\nallowlisted content commands" as Console
   component "Garden controller\npathfinding, collision, camera" as Garden
   component "Canvas renderer\n16×16 colored rectangles" as Renderer
-  component "Technology / project panel" as Panel
+  component "Garden notes panel state\nplant: name · zone · discovery status\nshed: project names + tool tags" as Panel
   component "Semantic text alternative\nscreen reader + canvas-failure fallback" as List
   component "Categorized stack renderer" as Stack
   component "Privacy footer and 4:1 library scene\nfull image visible · no caption" as Footer
@@ -61,7 +61,7 @@ MapData --> Garden : 48×28 map, seven zones, 20 plants
 Garden --> Renderer : position, camera and discovery state
 Renderer --> DOM : canvas pixels
 Garden --> GameState : memory only; reset on leave/reload
-Garden --> Panel : selected plant / project shed details
+Garden --> Panel : plant note = name/zone/status only; shed = project/tool cards
 Garden --> List : technology fallback content
 Locales --> LocaleController : local JSON dictionaries
 I18n --> LocaleController : validate/apply locale

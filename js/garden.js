@@ -144,7 +144,7 @@ export async function initializeGarden({
 
   function localized(object) {
     const value = getMessage(messages(), object.localeKey);
-    return value && typeof value === "object" ? value : { name: object.id, description: "", summary: "" };
+    return value && typeof value === "object" ? value : { name: object.id };
   }
 
   function projectsFor(technologyId) {
@@ -242,12 +242,10 @@ export async function initializeGarden({
       const copy = localized(technology);
       const item = makeElement(documentRef, "li", "", "");
       item.append(makeElement(documentRef, "h4", "", copy.name));
-      item.append(makeElement(documentRef, "p", "", copy.description));
       const projectNames = projectsFor(technology.id).map((project) => localized(project).name);
-      const projectText = projectNames.length
-        ? text("garden.projectsLabel") + ": " + projectNames.join(" · ")
-        : text("garden.noProjects");
-      item.append(makeElement(documentRef, "p", "fallback-projects", projectText));
+      if (projectNames.length) {
+        item.append(makeElement(documentRef, "p", "fallback-projects", text("garden.projectsLabel") + ": " + projectNames.join(" · ")));
+      }
       items.append(item);
     });
     listContent.replaceChildren(items);
@@ -257,7 +255,6 @@ export async function initializeGarden({
     const copy = localized(project);
     const item = makeElement(documentRef, "li", "", "");
     item.append(makeElement(documentRef, "strong", "", copy.name));
-    item.append(makeElement(documentRef, "p", "", copy.summary));
     appendToolTags(item, project.tools);
     return item;
   }
@@ -265,33 +262,16 @@ export async function initializeGarden({
   function showTechnology(technology) {
     const copy = localized(technology);
     panelTitle.textContent = copy.name;
-    panelDescription.textContent = copy.description;
+    panelDescription.textContent = "";
     if (panelMeta) panelMeta.textContent = `${text(data.zones.find((zone) => zone.id === technology.zoneId)?.labelKey ?? "garden.zones.backend")} · ${text("garden.discoveredStatus")}`;
     if (panelStamp) panelStamp.textContent = technology.zoneId === "data-orchard" ? "♣" : technology.zoneId === "database-pond" ? "◈" : "✿";
-    const content = documentRef.createDocumentFragment();
-    content.append(makeElement(documentRef, "h5", "garden-projects-heading", text("garden.projectsLabel")));
-    const relatedProjects = projectsFor(technology.id);
-    if (!relatedProjects.length) {
-      content.append(makeElement(documentRef, "p", "garden-project-none", text("garden.noProjects")));
-    } else {
-      const projectList = makeElement(documentRef, "ul", "garden-project-list", "");
-      relatedProjects.forEach((project) => {
-        const projectCopy = localized(project);
-        const item = makeElement(documentRef, "li", "", "");
-        item.append(makeElement(documentRef, "strong", "", projectCopy.name));
-        item.append(makeElement(documentRef, "span", "", projectCopy.summary));
-        appendToolTags(item, project.tools);
-        projectList.append(item);
-      });
-      content.append(projectList);
-    }
-    panelProjects.replaceChildren(content);
+    panelProjects.replaceChildren();
   }
 
   function showProjectShed(shed) {
     const copy = localized(shed);
     panelTitle.textContent = copy.name;
-    panelDescription.textContent = copy.description;
+    panelDescription.textContent = "";
     if (panelMeta) panelMeta.textContent = text("garden.zones.shed");
     if (panelStamp) panelStamp.textContent = "⌂";
     const heading = makeElement(documentRef, "h5", "garden-projects-heading", text("garden.toolsLabel"));

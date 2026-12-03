@@ -41,10 +41,10 @@ test("all three locale files provide matching translations for the single page",
   for (const locale of localeCodes) {
     assert.equal(sameShape(locales[locale], baseline), true, `${locale} locale schema differs from English`);
     assert.equal(validateLocaleMessages(locales[locale], requiredPathsFromHtml(html), baseline), true, `${locale} has missing page messages`);
-    assert.ok(locales[locale].stack.categories.length >= 8, `${locale} stack catalog is incomplete`);
+    assert.equal(locales[locale].stack.categories.length, 7, `${locale} stack catalog should omit the CRM category`);
     for (const category of locales[locale].stack.categories) {
       assert.ok(category.title.trim());
-      assert.ok(category.description.trim());
+      assert.equal(Object.hasOwn(category, "description"), false, `${locale} stack cards should contain skill names only`);
       assert.ok(category.tools.length > 0);
       assert.ok(category.tools.every((tool) => typeof tool === "string" && tool.trim()));
     }
@@ -76,12 +76,31 @@ test("the pixel garden map, technologies, projects and locale keys stay in sync"
   for (const locale of localeCodes) {
     for (const technology of technologies) {
       const value = technology.localeKey.split(".").reduce((current, key) => current?.[key], locales[locale]);
-      assert.ok(value?.name && value?.description, `${locale} is missing ${technology.id}`);
+      assert.ok(value?.name, `${locale} is missing ${technology.id}`);
+      assert.equal(Object.hasOwn(value, "description"), false, `${locale} garden finding ${technology.id} should contain a name only`);
     }
     for (const project of stackMap.projects) {
       const value = project.localeKey.split(".").reduce((current, key) => current?.[key], locales[locale]);
-      assert.ok(value?.name && value?.summary, `${locale} is missing ${project.id}`);
+      assert.ok(value?.name, `${locale} is missing ${project.id}`);
+      assert.equal(Object.hasOwn(value, "summary"), false, `${locale} garden project ${project.id} should not include a description`);
     }
+  }
+  assert.doesNotMatch(gardenSource, /copy\.description|projectCopy\.summary|copy\.summary/);
+  assert.doesNotMatch(gardenSource, /garden\.noProjects/);
+  const technologyPanelSource = gardenSource.match(/function showTechnology\(technology\) \{([\s\S]*?)\n  \}\n\n  function showProjectShed/)?.[1];
+  assert.ok(technologyPanelSource, "technology notes renderer should exist");
+  assert.doesNotMatch(technologyPanelSource, /projectsFor|projectsLabel|appendToolTags|garden-project-list/);
+  assert.match(technologyPanelSource, /panelProjects\.replaceChildren\(\)/);
+});
+
+test("console helper invites exploration and garden findings omit prose descriptions", () => {
+  assert.doesNotMatch(html, /Walk the pixel garden to discover technologies\. Discoveries track what you explore, not skill level\./);
+  assert.doesNotMatch(html, /data-i18n="stack\.description"/);
+  for (const locale of localeCodes) {
+    assert.match(locales[locale].terminal.description, /explore|исследуйте|таныс/i);
+    assert.equal(Object.hasOwn(locales[locale].stack, "description"), false);
+    assert.equal(Object.hasOwn(locales[locale].garden, "noProjects"), false);
+    assert.equal(Object.hasOwn(locales[locale].garden, "projectShedDescription"), false);
   }
 });
 
@@ -91,6 +110,9 @@ test("the garden provides walking, discovery, projects and an accessible text fa
   assert.match(html, /id="garden-list"[^>]*aria-labelledby="garden-list-title"/);
   assert.doesNotMatch(html, /garden-view-toggle|View as list/i);
   assert.doesNotMatch(html, /garden-expand-button|garden-collapse-button|garden-zones|Expand garden|garden-zone-list/);
+  assert.match(html, /id="garden-controls-copy" class="visually-hidden"/);
+  assert.doesNotMatch(html, /class="garden-instructions"/);
+  assert.doesNotMatch(styles, /\.garden-instructions/);
   assert.match(gardenSource, /list\.classList\.add\("visually-hidden"\)/);
   assert.match(gardenSource, /list\.classList\.remove\("visually-hidden"\)/);
   assert.equal((html.match(/data-move="(?:up|down|left|right)"/g) ?? []).length, 4);
@@ -104,6 +126,7 @@ test("the garden provides walking, discovery, projects and an accessible text fa
   assert.match(gardenSource, /updateLocale:/);
   assert.doesNotMatch(gardenSource, /localStorage|\.innerHTML\s*=|\beval\s*\(/);
   assert.match(styles, /\.garden-dpad button \{ min-width: 48px; min-height: 48px/);
+  assert.match(styles, /\.garden-controls\s*\{[^}]*align-items:\s*flex-end/s);
   assert.match(styles, /\.garden-heading p:last-child[^}]*font-size: 17px/s);
   assert.doesNotMatch(styles, /garden-zone-list|garden-layout\.is-expanded/);
   assert.match(html, /class="footer-snowfall" aria-hidden="true"/);
@@ -185,7 +208,7 @@ test("student-supplied public education, subjects, projects, stack and hobbies a
     }
     assert.equal(locales[locale].terminal.responses.courses.length, 6);
     assert.equal(locales[locale].terminal.responses.projects.length, 5);
-    assert.equal(locales[locale].stack.categories.length, 8);
+    assert.equal(locales[locale].stack.categories.length, 7);
     assert.ok(locales[locale].terminal.responses.education.length > 20);
     assert.ok(locales[locale].terminal.responses.hobbies.length > 20);
     assert.ok(!locales[locale].stack.categories[0].tools.includes("amo_webhook.php"));
@@ -193,23 +216,35 @@ test("student-supplied public education, subjects, projects, stack and hobbies a
     assert.match(locales[locale].terminal.responses.about, /Kazakh|казах|қазақ/i);
   }
   const englishContent = JSON.stringify(locales.en);
-  for (const token of ["Python", "JavaScript", "TypeScript", "PHP", "FastAPI", "SQLAlchemy", "Flask", "Django REST Framework", "Angular", "React", "Vite", "Tailwind CSS", "Vitest", "WordPress", "pandas", "NumPy", "scikit-learn", "Hugging Face Transformers", "PostgreSQL", "SQLite", "Docker Compose", "Plesk", "amoCRM", "Yandex Metrica", "Google Tag Manager", "Albato", "Radist.Online", "LeetCode", "Flutter"]) {
+  for (const token of ["Python", "JavaScript", "TypeScript", "PHP", "FastAPI", "SQLAlchemy", "Flask", "Django REST Framework", "Angular", "React", "Vite", "Tailwind CSS", "Vitest", "WordPress", "pandas", "NumPy", "scikit-learn", "Hugging Face Transformers", "PostgreSQL", "SQLite", "Docker Compose", "Vercel", "LeetCode", "Flutter"]) {
     assert.ok(englishContent.includes(token), `stack catalog is missing ${token}`);
+  }
+  for (const locale of localeCodes) {
+    const stack = JSON.stringify(locales[locale].stack.categories);
+    assert.doesNotMatch(stack, /Plesk|hoster\.kz|unittest/i);
+    assert.match(stack, /Vercel/);
   }
   assert.match(html, /id="stack-grid"/);
   assert.match(html, /id="interactive-console"/);
   assert.doesNotMatch(html, /data-command="stack"|data-i18n="terminal\.commandStack"/);
   assert.doesNotMatch(JSON.stringify(locales.en.stack.categories[0]), /amo_webhook\.php/);
+  for (const locale of localeCodes) {
+    assert.doesNotMatch(JSON.stringify(locales[locale].stack.categories), /CRM|amoCRM|Yandex Metrica|Google Tag Manager|yclid/i);
+  }
+  assert.doesNotMatch(JSON.stringify(stackMap.projects), /CRM|amoCRM/i);
 });
 
-test("about copy includes Almaty, SWE focus and all three spoken languages in every locale", () => {
+test("about details are available through the console without a separate homepage block", () => {
   const expected = {
     en: [/Almaty/i, /software engineering|SWE/i, /Kazakh/i, /Russian/i, /English/i],
     ru: [/Алматы/i, /software engineering|разработк[а-яё\s]+программного обеспечения|SWE/i, /казах/i, /русск/i, /английск/i],
     kk: [/Алматы/i, /бағдарламалық инженерия|SWE/i, /қазақ/i, /орыс/i, /ағылшын/i]
   };
+  assert.doesNotMatch(html, /class="page-lead"|class="hero-footnote"|A personal record of what I study/);
   for (const locale of localeCodes) {
-    const copy = `${locales[locale].home.role} ${locales[locale].home.intro} ${locales[locale].terminal.responses.about}`;
+    assert.equal(Object.hasOwn(locales[locale].home, "intro"), false);
+    assert.equal(Object.hasOwn(locales[locale].home, "note"), false);
+    const copy = `${locales[locale].home.role} ${locales[locale].terminal.responses.about}`;
     for (const pattern of expected[locale]) assert.match(copy, pattern, `${locale} is missing ${pattern}`);
   }
 });
@@ -254,7 +289,7 @@ test("the footer uses the licensed library background behind the original reduce
     assert.ok(!("animationCaption" in locales[locale].footer), `${locale} still has a visible pet caption`);
     assert.ok(locales[locale].footer.playButton, `${locale} is missing the pet play label`);
     for (const state of Object.values(PET_STATES)) assert.ok(locales[locale].footer.states[state], `${locale} is missing ${state} status copy`);
-    const textFallbackDescription = { en: /screen-reader-accessible text/, ru: /Текстовая версия/, kk: /мәтіндік нұсқа/ }[locale];
+    const textFallbackDescription = { en: /technology names and their related projects/, ru: /Текстовый список названий технологий/, kk: /Технология атаулары/ }[locale];
     assert.match(locales[locale].garden.listDescription, textFallbackDescription, `${locale} is missing the accessible garden text description`);
   }
   assert.match(locales.en.footer.animationAlt, /holds a ball.*cat waits/);
@@ -264,7 +299,9 @@ test("the footer uses the licensed library background behind the original reduce
   assert.match(styles, /-webkit-font-smoothing: none/);
   assert.match(styles, /--button-face:\s*#A53860/);
   assert.match(styles, /--button-hover:\s*#DA627D/);
-  assert.match(styles, /\.privacy-note > p:last-child\s*\{[^}]*color:\s*var\(--accent-deep\)[^}]*font-size:\s*16px[^}]*font-weight:\s*600/s);
+  assert.match(styles, /\.privacy-note\s*\{[^}]*max-width:\s*740px[^}]*padding:\s*17px 0/s);
+  assert.match(styles, /\.privacy-note > p:last-child\s*\{[^}]*color:\s*var\(--accent-deep\)[^}]*font-size:\s*14px[^}]*font-weight:\s*400/s);
+  assert.match(styles, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.privacy-note\s*\{[^}]*padding-block:\s*14px/s);
   for (const color of ["#FFA5AB", "#DA627D", "#A53860", "#450920"]) assert.ok(styles.includes(color), `missing palette color ${color}`);
 });
 

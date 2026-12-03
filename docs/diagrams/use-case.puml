@@ -12,13 +12,13 @@ actor "Keyboard / touch input" as Input
 actor "Screen reader" as ScreenReader
 
 rectangle "Single-page static portfolio" {
-  usecase "Read Almaty/SWE introduction\nand spoken languages\nFR-01" as UC_Home
+  usecase "Read name and student role;\nrequest About details in console\nFR-01" as UC_Home
   usecase "Navigate Home, Projects\nand Tech Stack anchors\nFR-11" as UC_Navigation
   usecase "Request projects, courses,\neducation or hobbies\nwith local console commands" as UC_Content
   usecase "Review grouped stack\ncatalog and project context\nFR-04" as UC_Stack
   usecase "Explore 20 technologies\nin the tile garden\nFR-13" as UC_Garden
   usecase "Walk, avoid obstacles\nand discover plants\nAC-26–AC-27" as UC_Walk
-  usecase "Inspect a technology\nor project shed\nAC-27" as UC_Inspect
+  usecase "Inspect a plant\n(name, zone, status) or shed\n(project names and tools)\nAC-27" as UC_Inspect
   usecase "Access localized semantic\ntechnology text alternative\nFR-14" as UC_List
   usecase "Change English, Russian\nor Kazakh\nFR-08–FR-10" as UC_Language
   usecase "Read privacy statement\nand pixel-art footer\nFR-07" as UC_Privacy

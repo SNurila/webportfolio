@@ -67,7 +67,7 @@ function renderStack() {
 
   const fragment = document.createDocumentFragment();
   categories.forEach((category) => {
-    if (!category || typeof category.title !== "string" || typeof category.description !== "string" || !Array.isArray(category.tools)) return;
+    if (!category || typeof category.title !== "string" || !Array.isArray(category.tools)) return;
 
     const card = document.createElement("article");
     card.className = "stack-category";
@@ -75,10 +75,6 @@ function renderStack() {
     const heading = document.createElement("h3");
     heading.textContent = category.title;
     card.append(heading);
-
-    const description = document.createElement("p");
-    description.textContent = category.description;
-    card.append(description);
 
     const tools = document.createElement("ul");
     tools.className = "stack-items";

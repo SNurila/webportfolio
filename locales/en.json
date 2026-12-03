@@ -29,10 +29,8 @@
     "name": "Salamat Nurila",
     "role": "Information Systems student · SWE",
     "tagline": "Building software and exploring technology.",
-    "intro": "I’m based in Almaty, Kazakhstan, and focus on software engineering while studying Information Systems at KBTU. I speak Kazakh, Russian, and English.",
     "projectsLink": "View projects",
-    "githubLink": "GitHub",
-    "note": "A personal record of what I study, build and enjoy."
+    "githubLink": "GitHub"
   },
   "projects": {
     "eyebrow": "Selected work",
@@ -42,17 +40,30 @@
       {
         "title": "Parkinson’s Voice Project",
         "description": "A coursework project using FastAPI and SQLAlchemy.",
-        "technologies": ["Python", "FastAPI", "SQLAlchemy"]
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "SQLAlchemy"
+        ]
       },
       {
         "title": "ML Batch Prediction Pipeline",
         "description": "A batch workflow using scikit-learn and pandas, with SQLite storage, scheduled runs and logging.",
-        "technologies": ["Python", "scikit-learn", "pandas", "SQLite"]
+        "technologies": [
+          "Python",
+          "scikit-learn",
+          "pandas",
+          "SQLite"
+        ]
       },
       {
         "title": "Stock Price Prediction API",
         "description": "An exploration of closing-price prediction with Random Forest regression, FastAPI and Docker.",
-        "technologies": ["Python", "FastAPI", "Docker"]
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "Docker"
+        ]
       }
     ],
     "projectNumber": "Project {number}"
@@ -60,7 +71,7 @@
   "terminal": {
     "eyebrow": "Interactive portfolio",
     "title": "Explore my work from the console.",
-    "description": "Type a command or choose one from help. This console runs locally in your browser.",
+    "description": "Explore by choosing a command or typing one below.",
     "windowLabel": "nurila@portfolio:~",
     "localBadge": "LOCAL",
     "commandsHeading": "Quick commands",
@@ -119,12 +130,10 @@
   "stack": {
     "eyebrow": "Tools & practice",
     "title": "Explore my tech stack",
-    "description": "Walk the pixel garden to discover technologies. Discoveries track what you explore, not skill level.",
     "catalogLabel": "Technology categories",
     "categories": [
       {
         "title": "Languages",
-        "description": "Python is my main language for machine learning, APIs and scripts. Java 17 appears in my OOP final project, which used Singleton, Factory Method, Observer and Strategy patterns. I also use JavaScript, TypeScript, HTML, CSS and PHP.",
         "tools": [
           "Python",
           "Java 17",
@@ -137,7 +146,6 @@
       },
       {
         "title": "Backend & APIs",
-        "description": "FastAPI and SQLAlchemy are used in a Parkinson’s project. Flask is used for the AI Text Summarizer. I also use Django and Django REST Framework.",
         "tools": [
           "FastAPI",
           "SQLAlchemy",
@@ -148,7 +156,6 @@
       },
       {
         "title": "Frontend & sites",
-        "description": "Angular; React, Vite, Tailwind and Vitest for Smart Campus Room Checker, built in Bolt; vanilla HTML, CSS and JavaScript for onlineurok.kz; and a WordPress theme built from scratch for effy.kz, alongside Elementor.",
         "tools": [
           "Angular",
           "React",
@@ -164,7 +171,6 @@
       },
       {
         "title": "Data & machine learning",
-        "description": "pandas, NumPy and scikit-learn with Logistic Regression, Random Forest, SVM and Gradient Boosting. I also use Hugging Face Transformers. The Telegram assistant uses Anthropic, Gemini and Groq (Llama 3.3 70B) as LLM backends.",
         "tools": [
           "pandas",
           "NumPy",
@@ -182,7 +188,6 @@
       },
       {
         "title": "Databases",
-        "description": "Relational database systems used in projects and coursework.",
         "tools": [
           "PostgreSQL",
           "SQLite"
@@ -190,36 +195,16 @@
       },
       {
         "title": "DevOps & tooling",
-        "description": "Docker and Docker Compose; Git and GitHub; Plesk on hoster.kz; Vercel is the planned static host for this portfolio (deployment is not complete); and Python unittest, including in the expense tracker.",
         "tools": [
           "Docker",
           "Docker Compose",
           "Git",
           "GitHub",
-          "Plesk",
-          "hoster.kz",
-          "Vercel (planned host)",
-          "unittest"
-        ]
-      },
-      {
-        "title": "CRM integrations & measurement",
-        "description": "CRM work includes amoCRM webhooks, Yandex Metrica offline conversions, Google Tag Manager, Google Sheets, Albato and Radist.Online, plus UTM and yclid cookie capture. This portfolio does not run those analytics or tracking integrations.",
-        "tools": [
-          "amoCRM",
-          "Webhooks",
-          "Yandex Metrica",
-          "Google Tag Manager",
-          "Google Sheets",
-          "Albato",
-          "Radist.Online",
-          "UTM",
-          "yclid"
+          "Vercel"
         ]
       },
       {
         "title": "Fundamentals & learning",
-        "description": "Networking fundamentals, LeetCode and algorithm patterns. Flutter is my current starting point for mobile development.",
         "tools": [
           "Networking fundamentals",
           "LeetCode",
@@ -284,19 +269,14 @@
     },
     "announcement": "Discovered {name}. {found} of {total} technologies found.",
     "instructionsTitle": "How to explore",
-    "movement": "Arrow keys or WASD move one tile at a time.",
-    "interact": "Stand beside a plant or shed and press E, or tap it.",
-    "clickWalk": "Click or tap an open tile to walk there.",
     "listTitle": "Garden technologies",
-    "listDescription": "A screen-reader-accessible text version of the garden technologies, descriptions and supplied project context.",
+    "listDescription": "A text list of technology names and their related projects.",
     "foundInZone": "{found} of {total} found",
     "panelInitialTitle": "Choose a plant to inspect",
     "panelInitialDescription": "Walk next to a plant and press E, tap a plant, or visit the tool shed.",
     "projectsLabel": "Projects using this technology",
-    "noProjects": "No specific project is listed for this stack item.",
     "toolsLabel": "Tools used",
     "projectShed": "Project tool shed",
-    "projectShedDescription": "Projects and the technologies supplied for each one.",
     "nextZone": "Signposts point to zones with undiscovered plants.",
     "zones": {
       "backend": "Backend bed",
@@ -325,126 +305,96 @@
     },
     "technologies": {
       "python": {
-        "name": "Python",
-        "description": "Your main language for machine learning, APIs and scripts."
+        "name": "Python"
       },
       "fastapi": {
-        "name": "FastAPI",
-        "description": "An API framework listed for the Parkinson’s voice project and Stock Price Prediction API."
+        "name": "FastAPI"
       },
       "flask": {
-        "name": "Flask",
-        "description": "A Python web framework used in the AI Text Summarizer."
+        "name": "Flask"
       },
       "django": {
-        "name": "Django",
-        "description": "A web framework in your supplied technical stack; no specific project is listed here."
+        "name": "Django"
       },
       "drf": {
-        "name": "Django REST Framework",
-        "description": "A Django API toolkit in your supplied technical stack; no specific project is listed here."
+        "name": "Django REST Framework"
       },
       "docker": {
-        "name": "Docker",
-        "description": "Used in the Stock Price Prediction API project."
+        "name": "Docker"
       },
       "git": {
-        "name": "Git",
-        "description": "Version-control tool in your supplied stack; no specific project is listed here."
+        "name": "Git"
       },
       "github": {
-        "name": "GitHub",
-        "description": "Code hosting and version control in your supplied stack; no specific project is listed here."
+        "name": "GitHub"
       },
       "angular": {
-        "name": "Angular",
-        "description": "A frontend framework in your supplied technical stack; no specific project is listed here."
+        "name": "Angular"
       },
       "react": {
-        "name": "React",
-        "description": "Used in the Smart Campus Room Checker."
+        "name": "React"
       },
       "javascript": {
-        "name": "JavaScript",
-        "description": "Used for the onlineurok.kz landing page."
+        "name": "JavaScript"
       },
       "htmlcss": {
-        "name": "HTML / CSS",
-        "description": "Used for the onlineurok.kz landing page."
+        "name": "HTML / CSS"
       },
       "java": {
-        "name": "Java 17",
-        "description": "Used in the OOP final project alongside GoF design patterns."
+        "name": "Java 17"
       },
       "pandas": {
-        "name": "pandas",
-        "description": "Used in the ML Batch Prediction Pipeline."
+        "name": "pandas"
       },
       "numpy": {
-        "name": "NumPy",
-        "description": "A numerical-computing library in your supplied data and ML stack; no specific project is listed here."
+        "name": "NumPy"
       },
       "scikitlearn": {
-        "name": "scikit-learn",
-        "description": "Used in the ML Batch Prediction Pipeline and Stock Price Prediction API."
+        "name": "scikit-learn"
       },
       "huggingface": {
-        "name": "Hugging Face Transformers",
-        "description": "Used in the AI Text Summarizer."
+        "name": "Hugging Face Transformers"
       },
       "flutter": {
-        "name": "Flutter",
-        "description": "A new mobile-development learning focus you are just starting."
+        "name": "Flutter"
       },
       "postgresql": {
-        "name": "PostgreSQL",
-        "description": "A relational database in your supplied technical stack; no specific project is listed here."
+        "name": "PostgreSQL"
       },
       "sqlite": {
-        "name": "SQLite",
-        "description": "Used for storage in the ML Batch Prediction Pipeline."
+        "name": "SQLite"
       }
     },
     "projects": {
       "parkinson": {
-        "name": "Parkinson’s voice project",
-        "summary": "FastAPI and SQLAlchemy are used in this project."
+        "name": "Parkinson’s voice project"
       },
       "mlBatch": {
-        "name": "ML Batch Prediction Pipeline",
-        "summary": "A scikit-learn and pandas workflow with SQLite storage, scheduled runs and logging."
+        "name": "ML Batch Prediction Pipeline"
       },
       "stockApi": {
-        "name": "Stock Price Prediction API",
-        "summary": "A closing-price prediction exploration using Random Forest regression, FastAPI and Docker."
+        "name": "Stock Price Prediction API"
       },
       "telegram": {
-        "name": "AI Telegram Assistant",
-        "summary": "A Python assistant using Anthropic, Gemini and Groq (Llama 3.3 70B) as language-model backends."
+        "name": "AI Telegram Assistant"
       },
       "summarizer": {
-        "name": "AI Text Summarizer",
-        "summary": "A Flask application using Hugging Face Transformers."
+        "name": "AI Text Summarizer"
       },
       "smartCampus": {
-        "name": "Smart Campus Room Checker",
-        "summary": "Built in Bolt with React, Vite, Tailwind CSS and Vitest."
+        "name": "Smart Campus Room Checker"
       },
       "onlineurok": {
-        "name": "onlineurok.kz landing page",
-        "summary": "A vanilla HTML, CSS and JavaScript landing page; PHP is used on its webhook side."
+        "name": "onlineurok.kz landing page"
       },
       "effy": {
-        "name": "effy.kz WordPress theme",
-        "summary": "A custom WordPress theme built from scratch, alongside Elementor."
+        "name": "effy.kz WordPress theme"
       },
       "expenseTracker": {
-        "name": "Expense tracker",
-        "summary": "Python testing with unittest."
+        "name": "Expense tracker"
       },
       "oopFinal": {
-        "name": "OOP final project",
-        "summary": "Java 17 with Singleton, Factory Method, Observer and Strategy patterns."
+        "name": "OOP final project"
       }
     },
     "controlsLabel": "Garden controls",
@@ -452,6 +402,7 @@
     "inspectButton": "Inspect nearby",
     "panelKicker": "Garden notes",
     "noNearbyTitle": "Nothing nearby yet",
-    "noNearby": "Move next to a plant or the project shed, then inspect it."
+    "noNearby": "Move next to a plant or the project shed, then inspect it.",
+    "controlsInstructions": "Use arrow keys or WASD, or the directional buttons, to move. Approach a plant and press E, or tap it. Tap an open tile to walk there."
   }
 }

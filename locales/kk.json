@@ -29,10 +29,8 @@
     "name": "Salamat Nurila",
     "role": "Ақпараттық жүйелер студенті · SWE",
     "tagline": "Бағдарламалық жасақтама жасап, технологияларды зерттеймін.",
-    "intro": "Мен Алматыда тұрамын және ҚБТУ-да Ақпараттық жүйелер мамандығында оқып, бағдарламалық инженерияға көңіл бөлемін. Қазақ, орыс және ағылшын тілдерінде сөйлеймін.",
     "projectsLink": "Жобаларды көру",
-    "githubLink": "GitHub",
-    "note": "Оқуым, жасаған жұмыстарым және қызығушылықтарым туралы жеке шолу."
+    "githubLink": "GitHub"
   },
   "projects": {
     "eyebrow": "Таңдалған жұмыстар",
@@ -42,17 +40,30 @@
       {
         "title": "Паркинсон ауруына қатысты дауыс жобасы",
         "description": "FastAPI және SQLAlchemy қолданылған оқу жобасы.",
-        "technologies": ["Python", "FastAPI", "SQLAlchemy"]
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "SQLAlchemy"
+        ]
       },
       {
         "title": "ML топтамалық болжау конвейері",
         "description": "scikit-learn және pandas негізіндегі топтамалық жұмыс үрдісі; SQLite сақтауын, жоспарланған іске қосуларды және журналдауды қамтиды.",
-        "technologies": ["Python", "scikit-learn", "pandas", "SQLite"]
+        "technologies": [
+          "Python",
+          "scikit-learn",
+          "pandas",
+          "SQLite"
+        ]
       },
       {
         "title": "Акция бағасын болжау API-і",
         "description": "Random Forest регрессиясы, FastAPI және Docker арқылы жабылу бағасын болжауды зерттеу.",
-        "technologies": ["Python", "FastAPI", "Docker"]
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "Docker"
+        ]
       }
     ],
     "projectNumber": "Жоба {number}"
@@ -60,7 +71,7 @@
   "terminal": {
     "eyebrow": "Интерактивті портфолио",
     "title": "Жұмыстарыммен консоль арқылы танысыңыз.",
-    "description": "Команданы енгізіңіз немесе анықтамадан таңдаңыз. Консоль браузеріңізде жергілікті түрде жұмыс істейді.",
+    "description": "Команданы таңдау немесе төменде енгізу арқылы портфолиомен танысыңыз.",
     "windowLabel": "nurila@portfolio:~",
     "localBadge": "ЖЕРГІЛІКТІ",
     "commandsHeading": "Жылдам командалар",
@@ -119,12 +130,10 @@
   "stack": {
     "eyebrow": "Құралдар мен тәжірибе",
     "title": "Технологияларыммен танысыңыз",
-    "description": "Пиксельді бақты аралап, технологияларды табыңыз. Прогресс дағды деңгейін емес, ашқан элементтеріңізді көрсетеді.",
     "catalogLabel": "Технология санаттары",
     "categories": [
       {
         "title": "Бағдарламалау тілдері",
-        "description": "Python — машиналық оқыту, API және скрипттерге арналған негізгі тілім. Java 17 Singleton, Factory Method, Observer және Strategy үлгілері қолданылған ООП қорытынды жобасында пайдаланылды. JavaScript, TypeScript, HTML, CSS және PHP тілдерін де қолданамын.",
         "tools": [
           "Python",
           "Java 17",
@@ -137,7 +146,6 @@
       },
       {
         "title": "Бэкенд және API",
-        "description": "Паркинсон жобасында FastAPI мен SQLAlchemy қолданылды. AI Text Summarizer жобасында Flask пайдаланылды. Django және Django REST Framework те қолданамын.",
         "tools": [
           "FastAPI",
           "SQLAlchemy",
@@ -148,7 +156,6 @@
       },
       {
         "title": "Фронтенд және сайттар",
-        "description": "Angular; Bolt платформасында жасалған Smart Campus Room Checker жобасына React, Vite, Tailwind және Vitest; onlineurok.kz сайтына таза HTML, CSS және JavaScript; effy.kz сайтына нөлден әзірленген WordPress тақырыбы және Elementor.",
         "tools": [
           "Angular",
           "React",
@@ -164,7 +171,6 @@
       },
       {
         "title": "Деректер және машиналық оқыту",
-        "description": "pandas, NumPy және scikit-learn: Logistic Regression, Random Forest, SVM және Gradient Boosting. Hugging Face Transformers те қолданамын. Telegram көмекшісінде LLM жүйелері ретінде Anthropic, Gemini және Groq (Llama 3.3 70B) бар.",
         "tools": [
           "pandas",
           "NumPy",
@@ -182,7 +188,6 @@
       },
       {
         "title": "Дерекқорлар",
-        "description": "Жобалар мен оқу жұмысында пайдаланылған реляциялық дерекқор жүйелері.",
         "tools": [
           "PostgreSQL",
           "SQLite"
@@ -190,36 +195,16 @@
       },
       {
         "title": "DevOps және құралдар",
-        "description": "Docker және Docker Compose; Git және GitHub; hoster.kz жүйесіндегі Plesk; осы портфолионың жоспарланған статикалық хостингі — Vercel (орналастыру әлі аяқталған жоқ); шығындарды есептеу жобасындағы Python unittest.",
         "tools": [
           "Docker",
           "Docker Compose",
           "Git",
           "GitHub",
-          "Plesk",
-          "hoster.kz",
-          "Vercel (жоспарланған хостинг)",
-          "unittest"
-        ]
-      },
-      {
-        "title": "CRM интеграциясы және өлшеу",
-        "description": "CRM жұмысына amoCRM вебхуктары, Yandex Metrica офлайн-конверсиялары, Google Tag Manager, Google Sheets, Albato және Radist.Online, сондай-ақ UTM пен yclid cookie деректерін жинау кіреді. Бұл портфолио аналитика немесе бақылау құралдарын іске қоспайды.",
-        "tools": [
-          "amoCRM",
-          "Вебхуктар",
-          "Yandex Metrica",
-          "Google Tag Manager",
-          "Google Sheets",
-          "Albato",
-          "Radist.Online",
-          "UTM",
-          "yclid"
+          "Vercel"
         ]
       },
       {
         "title": "Негіздер және оқу",
-        "description": "Желілік технологиялар негіздері, LeetCode және алгоритм үлгілері. Flutter — мобильді әзірлеуді енді бастап жатқан бағытым.",
         "tools": [
           "Желілік технологиялар негіздері",
           "LeetCode",
@@ -284,19 +269,14 @@
     },
     "announcement": "«{name}» табылды. {total} технологияның {found} табылды.",
     "instructionsTitle": "Бақты зерттеу",
-    "movement": "Бағыт пернелері немесе WASD бір ұяшыққа жылжытады.",
-    "interact": "Өсімдік не сарайдың жанына барып E пернесін басыңыз немесе нысанды түртіңіз.",
-    "clickWalk": "Бос ұяшықты басып, оған қарай жүріңіз.",
     "listTitle": "Бақтағы технологиялар",
-    "listDescription": "Бақтағы 20 технологияның атаулары, сипаттамалары және жобалар туралы мәліметтері бар экраннан оқу құралына қолжетімді мәтіндік нұсқа.",
+    "listDescription": "Технология атаулары мен оларға қатысты жобалардың мәтіндік тізімі.",
     "foundInZone": "{total} ішінен {found} табылды",
     "panelInitialTitle": "Өсімдікті таңдаңыз",
     "panelInitialDescription": "Өсімдікке жақындап E пернесін басыңыз, өсімдікті түртіңіз немесе құрал-сайман сарайына барыңыз.",
     "projectsLabel": "Осы технология қолданылған жобалар",
-    "noProjects": "Бұл стек элементі үшін нақты жоба көрсетілмеген.",
     "toolsLabel": "Қолданылған құралдар",
     "projectShed": "Жобалар сарайы",
-    "projectShedDescription": "Жобалар және әр жобаға көрсетілген технологиялар.",
     "nextZone": "Белгілер әлі табылмаған өсімдіктері бар аймақтарды көрсетеді.",
     "zones": {
       "backend": "Backend төсекшесі",
@@ -325,126 +305,96 @@
     },
     "technologies": {
       "python": {
-        "name": "Python",
-        "description": "Машиналық оқыту, API және скрипттерге арналған негізгі тіліңіз."
+        "name": "Python"
       },
       "fastapi": {
-        "name": "FastAPI",
-        "description": "Паркинсонға қатысты дауыс жобасы мен Stock Price Prediction API үшін көрсетілген API фреймворкі."
+        "name": "FastAPI"
       },
       "flask": {
-        "name": "Flask",
-        "description": "AI Text Summarizer жобасында қолданылған Python веб-фреймворкі."
+        "name": "Flask"
       },
       "django": {
-        "name": "Django",
-        "description": "Сіз берген техникалық стекке кіретін веб-фреймворк; мұнда нақты жоба көрсетілмеген."
+        "name": "Django"
       },
       "drf": {
-        "name": "Django REST Framework",
-        "description": "Сіз берген стекке кіретін Django API құралдары; мұнда нақты жоба көрсетілмеген."
+        "name": "Django REST Framework"
       },
       "docker": {
-        "name": "Docker",
-        "description": "Stock Price Prediction API жобасында қолданылған."
+        "name": "Docker"
       },
       "git": {
-        "name": "Git",
-        "description": "Стегіңіздегі нұсқаларды басқару құралы; мұнда нақты жоба көрсетілмеген."
+        "name": "Git"
       },
       "github": {
-        "name": "GitHub",
-        "description": "Стегіңіздегі код хостингі және нұсқаларды басқару құралы; мұнда нақты жоба көрсетілмеген."
+        "name": "GitHub"
       },
       "angular": {
-        "name": "Angular",
-        "description": "Стегіңіздегі интерфейс фреймворкі; мұнда нақты жоба көрсетілмеген."
+        "name": "Angular"
       },
       "react": {
-        "name": "React",
-        "description": "Smart Campus Room Checker жобасында қолданылған."
+        "name": "React"
       },
       "javascript": {
-        "name": "JavaScript",
-        "description": "onlineurok.kz бастапқы бетінде қолданылған."
+        "name": "JavaScript"
       },
       "htmlcss": {
-        "name": "HTML / CSS",
-        "description": "onlineurok.kz бастапқы бетінде қолданылған."
+        "name": "HTML / CSS"
       },
       "java": {
-        "name": "Java 17",
-        "description": "OOP қорытынды жобасында GoF үлгілерімен бірге қолданылған."
+        "name": "Java 17"
       },
       "pandas": {
-        "name": "pandas",
-        "description": "ML Batch Prediction Pipeline жобасында қолданылған."
+        "name": "pandas"
       },
       "numpy": {
-        "name": "NumPy",
-        "description": "Деректер және машиналық оқыту стегіндегі сандық есептеу кітапханасы; нақты жоба көрсетілмеген."
+        "name": "NumPy"
       },
       "scikitlearn": {
-        "name": "scikit-learn",
-        "description": "ML Batch Prediction Pipeline және Stock Price Prediction API жобаларында қолданылған."
+        "name": "scikit-learn"
       },
       "huggingface": {
-        "name": "Hugging Face Transformers",
-        "description": "AI Text Summarizer жобасында қолданылған."
+        "name": "Hugging Face Transformers"
       },
       "flutter": {
-        "name": "Flutter",
-        "description": "Енді бастап жатқан мобильді әзірлеу бағытыңыз."
+        "name": "Flutter"
       },
       "postgresql": {
-        "name": "PostgreSQL",
-        "description": "Техникалық стегіңіздегі реляциялық дерекқор; мұнда нақты жоба көрсетілмеген."
+        "name": "PostgreSQL"
       },
       "sqlite": {
-        "name": "SQLite",
-        "description": "ML Batch Prediction Pipeline жобасында деректерді сақтау үшін қолданылған."
+        "name": "SQLite"
       }
     },
     "projects": {
       "parkinson": {
-        "name": "Паркинсонға қатысты дауыс жобасы",
-        "summary": "Бұл жобада FastAPI және SQLAlchemy қолданылады."
+        "name": "Паркинсонға қатысты дауыс жобасы"
       },
       "mlBatch": {
-        "name": "ML Batch Prediction Pipeline",
-        "summary": "scikit-learn және pandas жұмыс ағыны, SQLite сақтау орны, жоспарлы іске қосу және журнал жүргізу."
+        "name": "ML Batch Prediction Pipeline"
       },
       "stockApi": {
-        "name": "Stock Price Prediction API",
-        "summary": "Random Forest регрессиясы, FastAPI және Docker көмегімен жабылу бағасын болжауды зерттеу."
+        "name": "Stock Price Prediction API"
       },
       "telegram": {
-        "name": "AI Telegram Assistant",
-        "summary": "Тілдік модельдер ретінде Anthropic, Gemini және Groq (Llama 3.3 70B) қолданатын Python көмекшісі."
+        "name": "AI Telegram Assistant"
       },
       "summarizer": {
-        "name": "AI Text Summarizer",
-        "summary": "Hugging Face Transformers қолданатын Flask қолданбасы."
+        "name": "AI Text Summarizer"
       },
       "smartCampus": {
-        "name": "Smart Campus Room Checker",
-        "summary": "Bolt ішінде React, Vite, Tailwind CSS және Vitest арқылы жасалған."
+        "name": "Smart Campus Room Checker"
       },
       "onlineurok": {
-        "name": "onlineurok.kz бастапқы беті",
-        "summary": "Таза HTML, CSS және JavaScript арқылы жасалған бет; вебхуктар жағында PHP бар."
+        "name": "onlineurok.kz бастапқы беті"
       },
       "effy": {
-        "name": "effy.kz WordPress тақырыбы",
-        "summary": "Нөлден жасалған WordPress тақырыбы және Elementor."
+        "name": "effy.kz WordPress тақырыбы"
       },
       "expenseTracker": {
-        "name": "Шығындар трекері",
-        "summary": "Python unittest құралымен тестілеу."
+        "name": "Шығындар трекері"
       },
       "oopFinal": {
-        "name": "ООП қорытынды жобасы",
-        "summary": "Java 17 және Singleton, Factory Method, Observer, Strategy үлгілері."
+        "name": "ООП қорытынды жобасы"
       }
     },
     "controlsLabel": "Бақшаны басқару",
@@ -452,6 +402,7 @@
     "inspectButton": "Жақындағыны қарау",
     "panelKicker": "Бақша жазбалары",
     "noNearbyTitle": "Әзірге жақын жерде ештеңе жоқ",
-    "noNearby": "Өсімдікке немесе жобалар сарайына жақындап, нысанды қараңыз."
+    "noNearby": "Өсімдікке немесе жобалар сарайына жақындап, нысанды қараңыз.",
+    "controlsInstructions": "Бағыттауыш пернелермен, WASD пернелерімен немесе экрандағы батырмалармен қозғалыңыз. Өсімдікке жақындап, E пернесін басыңыз немесе оны түртіңіз. Ашық торкөзді түртіп, сол жерге жүріңіз."
   }
 }
