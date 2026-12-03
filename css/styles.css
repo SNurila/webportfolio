@@ -1259,6 +1259,23 @@ select,
   .pet-play-button { top: 8px; right: 8px; }
 }
 
+@media (max-width: 760px) {
+  .pet-play-button {
+    top: 8px;
+    right: 8px;
+    min-height: 32px;
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 9px;
+  }
+  .pet-play-button::before {
+    position: absolute;
+    inset: -6px;
+    content: "";
+  }
+  .pet-toy-mark { width: 6px; height: 6px; }
+}
+
 /* Editorial home refresh: retain the existing rose palette and monospace system font. */
 .page-main {
   padding: clamp(14px, 2.2vw, 30px);
