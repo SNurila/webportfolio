@@ -190,7 +190,7 @@
       },
       {
         "title": "DevOps & tooling",
-        "description": "Docker and Docker Compose; Git and GitHub; Plesk on hoster.kz; InfinityFree for this portfolio; and Python unittest, including in the expense tracker.",
+        "description": "Docker and Docker Compose; Git and GitHub; Plesk on hoster.kz; Vercel is the planned static host for this portfolio (deployment is not complete); and Python unittest, including in the expense tracker.",
         "tools": [
           "Docker",
           "Docker Compose",
@@ -198,7 +198,7 @@
           "GitHub",
           "Plesk",
           "hoster.kz",
-          "InfinityFree",
+          "Vercel (planned host)",
           "unittest"
         ]
       },
@@ -250,7 +250,7 @@
   "privacy": {
     "label": "Privacy",
     "heading": "A small, local preference",
-    "body": "This portfolio stores only the selected language when browser storage is available. Garden discoveries stay in page memory and reset when you leave or reload. It does not load analytics or tracking scripts, set tracking cookies, or collect contact submissions. LinkedIn and GitHub have their own privacy practices."
+    "body": "This portfolio stores only the selected language when browser storage is available. Garden discoveries stay in page memory and reset when you leave or reload. It does not load analytics or tracking scripts, set tracking cookies, or collect contact submissions. If published on Vercel, the hosting provider may process technical request data under its privacy notice. LinkedIn and GitHub have their own privacy practices."
   },
   "garden": {
     "eyebrow": "A walkable pixel garden",

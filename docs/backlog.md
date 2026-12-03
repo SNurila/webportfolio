@@ -7,7 +7,7 @@
 
 ## 1. Product goal
 
-Deliver an original, truthful, privacy-conscious portfolio for a KBTU Information Systems student. Visitors can explore approved education, learning, skills/projects and interests in English, Russian or Kazakh on desktop and mobile. The release is intended for free static InfinityFree hosting and must have verifiable engineering evidence. The implementation is not yet recorded as deployed or teacher-approved.
+Deliver an original, truthful, privacy-conscious portfolio for a KBTU Information Systems student. Visitors can explore approved education, learning, skills/projects and interests in English, Russian or Kazakh on desktop and mobile. The student-requested release target is static Vercel hosting under the free Hobby plan for personal, non-commercial use, with no paid features. The supplied TSIS brief specifies InfinityFree, so instructor acceptance of Vercel remains a release dependency. The implementation is not yet recorded as deployed or teacher-approved.
 
 ## 2. MoSCoW priorities and status
 
@@ -21,7 +21,7 @@ Deliver an original, truthful, privacy-conscious portfolio for a KBTU Informatio
 | **Must** | **PBI-06 — GitHub and AI-workflow evidence.** Meaningful commits, repository guidance and required prompt/tool/review evidence. | NFR-05, NFR-07, NFR-12 | I1–I2 | **Partially present.** README and AGENTS.md exist; project-local design skills and lock file are present. A meaningful commit history and complete AI evidence log are not recorded here. |
 | **Must** | **PBI-07 — Quality, security and usability.** Execute required tests, link each AC to actual results, and complete manual/browser/accessibility checks. | All NFR; AC-01–AC-31 | I2 | **Latest recorded automated suite run: 4 Dec 2026, `npm test` 19/19.** JavaScript syntax, locale/map JSON parsing and consistency, SVG XML parsing and `git diff --check` are recorded as passing. Chrome was used to open the local desktop site; a final footer review after snow-pile removal, mobile, screen-reader, other-browser, console-error, performance and deployed behavior checks remain open. Locale switching/fallback is automated. |
 | **Must** | **PBI-08 — Independent code review.** Review scope, security, accessibility and maintainability; document dispositions with evidence. | NFR-03–NFR-07, NFR-10, NFR-12 | I2 | **Not recorded as started.** Require real review findings and evidence; do not fabricate suggestions or reviewers. |
-| **Must** | **PBI-09 — Free deployment and launch checks.** Publish to a free InfinityFree subdomain over HTTPS and verify the public site. | NFR-05, NFR-08, NFR-10, NFR-11; AC-17, AC-20, AC-22, AC-23 | I2 | **Not deployed.** Need public URL, commit/release reference, launch date, hosted checks and any host limitations. |
+| **Must** | **PBI-09 — Vercel deployment and launch checks.** Confirm the host change is accepted for TSIS, publish the static site to a Vercel-provided HTTPS URL on the free Hobby plan, and verify the public site. Review the `.vercelignore` file manifest before release. | NFR-05, NFR-08, NFR-10, NFR-11; AC-17, AC-20, AC-22, AC-23 | I2 | **Not deployed.** Instructor acceptance of the InfinityFree-to-Vercel change is pending. Need public URL, commit/release reference, launch date, hosted checks and any host limitations. |
 | **Must** | **PBI-10 — Submission package and reflection.** Prepare report, source/diagram links, evidence, demo and reflection. | Requirements DoD | I2 | **Outstanding.** Prepare after verification and deployment evidence exist. |
 | **Should** | **PBI-11 — Performance and refinement.** Measure payload/LCP and correct observed usability issues. | NFR-02, NFR-06, NFR-10 | I2 | **Visual refinements implemented; measurements outstanding.** Record device, network/tool and result before claiming performance targets. |
 | **Must** | **PBI-12 — Accessible motion and interaction polish.** Use purposeful CSS feedback/entrance motion and honor reduced-motion. | NFR-02, NFR-03, NFR-14 | I1/I2 | **Implemented locally.** Console output, responsive D-pad, smooth one-tile garden movement, discovery changes and original footer art use local CSS/vanilla JS; reduced motion disables interpolation and footer animation. The removed cube remains out of scope. |
@@ -54,17 +54,17 @@ The iterations are outcome-based. Calendar dates, teacher feedback and approvals
 1. Complete PBI-02 content, translation and rights reviews; resolve content dependencies or record a real scope decision.
 2. Extend the test/traceability record to the required at least 12 executed tests; complete keyboard/accessibility, mobile, cross-browser and independent usability reviews.
 3. Record security and performance observations; conduct an independent code review and document actual finding dispositions.
-4. Deploy only approved static files to the free InfinityFree subdomain and verify the HTTPS site, locale behavior, links and mobile layout.
+4. Confirm instructor acceptance of Vercel for this TSIS submission. Deploy only approved static files to Vercel Hobby, verify `.vercelignore` exclusions and the HTTPS site, locale behavior, links and mobile layout. If Vercel is not accepted, use the assignment-required InfinityFree host.
 5. Assemble report, AI evidence, demo, screenshots and 400–600 word reflection after evidence is available.
 
-**I2 exit criteria:** each applicable acceptance criterion has a method, result and evidence reference; required manual/testing work is recorded; defects have dispositions; the public HTTPS deployment works in required languages; submission files include the required evidence and no credentials/private planning data.
+**I2 exit criteria:** each applicable acceptance criterion has a method, result and evidence reference; required manual/testing work is recorded; defects have dispositions; instructor acceptance of the Vercel host change is recorded (or InfinityFree is used instead); the public HTTPS deployment works in required languages; submission files include the required evidence and no credentials/private planning data.
 
 ## 4. Dependencies and release gates
 
 - A content gap remains omitted until the student supplies an accurate fact or explicitly agrees to scope it out; generated copy cannot fill it.
 - Locale code parity does not mean translation accuracy. A competent human must review all three language versions.
 - A project link requires destination, contribution, license and privacy review. A publicly visible repository does not itself permit asset/code reuse.
-- Deployment depends on a ready InfinityFree account/subdomain and an approved public content set. Record hosting limitations instead of implying a successful launch.
+- Deployment depends on a ready Vercel account/project, instructor acceptance of the host change and an approved public content set. Use Hobby only for personal, non-commercial use. Review deployed files and hosting limitations instead of implying a successful launch. If the instructor requires the host named in the brief, retain InfinityFree as the release target.
 - Teacher checkpoint notes depend on actual teacher feedback. Leave approval and reviewer fields unfilled until received.
 - The public repository, submission attachments and hosted file set each need a separate privacy check; `docs/content-inventory.md` and `docs/private-todos.md` are local-only.
 
@@ -72,5 +72,5 @@ The iterations are outcome-based. Calendar dates, teacher feedback and approvals
 
 - Keep FR, NFR, US, AC and PBI IDs stable. A scope change must update the requirement, acceptance criteria, story, mapping and implementation notes together.
 - Mark items complete only when their exit evidence exists. Implementation alone does not prove translation, accessibility, hosting or teacher approval.
-- Review the MoSCoW order after real supervisor feedback or new risk evidence; protect privacy, core content, language support, required verification and free deployment ahead of optional polish.
+- Review the MoSCoW order after real instructor feedback or new risk evidence; protect privacy, core content, language support, required verification and a no-cost deployment ahead of optional polish.
 - Preserve a clear distinction between source-backed facts, student-reported facts, editorial draft wording and unverified claims.

@@ -1,8 +1,8 @@
 # Salamat Nurila — personal portfolio
 
-A static, single-page portfolio for a KBTU Information Systems student. The site uses semantic HTML, CSS, vanilla JavaScript modules and three local JSON locale files. Its rose palette, unchanged fixed-width system typography, responsive hero/console composition, selected project cards, explorable 20-technology garden and screen-wide library scene frame the portfolio. The girl and cat animation starts only when visitors activate its button. There is no build step, runtime dependency, backend, authentication, database, analytics or tracking code.
+A static, single-page portfolio for a KBTU Information Systems student. The site uses semantic HTML, CSS, vanilla JavaScript modules and three local JSON locale files. Its rose palette, unchanged fixed-width system typography, responsive hero/console composition, selected project cards, explorable 20-technology garden and screen-wide library scene frame the portfolio. The girl and cat animation starts only when visitors activate its button. There is no build step, runtime dependency, backend, authentication, database, analytics or tracking code. The current student-requested deployment target is Vercel static hosting.
 
-**Project state:** the local implementation is available at the repository root. Public deployment, translation review and final content-owner review have not been recorded.
+**Project state:** the local implementation is available at the repository root. Vercel deployment, translation review and final content-owner review have not been recorded. The supplied TSIS assignment brief specifies InfinityFree; using Vercel is a host change requested by the student and should be confirmed with the instructor before submission.
 
 ## Run locally
 
@@ -28,6 +28,7 @@ Select English, Русский or Қазақша from the header. If browser sto
 - `data/stack.json` defines the 16×16 tile size, 48×28 garden map, zones, 20 interactive technologies, project shed and tool-to-project relationships.
 - `assets/` contains the original initials favicon and girl/cat foreground sprites, plus the locally licensed VS Code Pets library background. JavaScript animates the original SVG characters only on user activation; CSS adds falling snow with no snow piles, and holds flakes still for reduced-motion preferences. The scene keeps the complete background at its native 4:1 ratio; its MIT notice and attribution are in `assets/licenses/` and `docs/asset-licenses.md`.
 - `.agents/skills/` contains two MIT-licensed development guidance packages. They are not website libraries and must not be uploaded.
+- `.vercelignore` excludes documentation, tests, agent instructions and non-runtime license files from the Vercel deployment. It keeps the MIT notice required by the library background with the deployed asset. Review the deployment file list before release; private files must never be included in the public output.
 - `docs/` contains planning, design, privacy, licensing and diagram records. `docs/content-inventory.md` and `docs/private-todos.md` are local-only planning files ignored by Git; do not publish or deploy them.
 - `tests/site.test.js` uses Node's built-in test runner; no npm package installation is required.
 
@@ -50,9 +51,17 @@ node --check js/pet-animation.js
 
 On 4 December 2026, `npm test` passed 19 tests, including garden reachability, collision, duplicate-discovery, achievement/reset and pet-state checks. Chrome loaded the local page during desktop review; a current post-snowfall-removal footer review, mobile viewport review and screen-reader session are not recorded. Run the syntax and repository checks above after changes; the current recorded results are in §13 of `docs/requirements.md`. Other browsers, public hosting and human EN/RU/KK terminology review remain unverified.
 
-## Deploy to InfinityFree
+## Deploy to Vercel
 
-Deployment is a target, not a completed step. Upload `index.html` and only the `css/`, `js/`, `locales/`, `data/` and approved `assets/` directories to the account's `htdocs` folder; `data/stack.json` is required by the garden. Keep relative paths together. Do not upload `.git/`, `.agents/`, tests, private inventories or `docs/private-todos.md`. No build command is required. After deployment, verify the three locales, console commands, profile links, keyboard access, reduced-motion behavior and mobile layout over HTTPS.
+Deployment is a target, not a completed step. This static HTML/CSS/JavaScript site needs no build step and has no application dependencies. The root `package.json` exists only to run local tests and declares no dependencies; Vercel may still detect an install command from it, which is not needed by the site. Use the Vercel Hobby plan only while the site is personal and non-commercial; review current plan terms and avoid enabling paid features. The Vercel Hobby plan is described for personal, non-commercial use in [Vercel's plan documentation](https://vercel.com/docs/plans/hobby).
+
+1. Review the public repository contents and confirm no private inventory, TODO, resume, credentials or unsupported claims are tracked.
+2. In the Vercel dashboard, create a project and import the GitHub repository `SNurila/webportfolio`.
+3. Set the Framework Preset to **Other** and Root Directory to `.`. This repository has no `public/` directory, so Vercel's Other preset serves the project root; set Output Directory to `.` if the dashboard asks for it. Turn on the Build Command override and leave the command blank to skip building. Leave Install Command at its default; if Vercel detects the test-only `package.json`, it has no dependencies to install. See [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build) and [Git repository deployments](https://vercel.com/docs/git).
+4. Create a preview deployment and check its URL. Verify it contains the runtime site files (`index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`), including `assets/licenses/vscode-pets-MIT-LICENSE.txt`, and excludes `docs/`, tests, agent guidance and non-runtime license records as configured in [`.vercelignore`](.vercelignore). The ignore file filters deployment files; `.gitignore` alone is not a deployment privacy boundary. See [Vercel's `.vercelignore` documentation](https://vercel.com/docs/deployments/vercel-ignore).
+5. Confirm the production branch in Vercel, then push the reviewed change to that branch. Git-connected deployments create new deployments when commits are pushed; verify the resulting `vercel.app` HTTPS URL, all three locales, console commands, profile links, keyboard access, reduced-motion behavior and mobile layout. No custom domain or paid service is required.
+
+Vercel's [Privacy Notice](https://vercel.com/legal/privacy-notice) describes processing of website traffic and service-generated information. The portfolio itself does not install analytics, but its privacy statement must not imply that the hosting provider processes no technical request data. Review provider behavior and the notice before launch. Deployment and instructor acceptance of the host change remain outstanding.
 
 ## Content and release limits
 

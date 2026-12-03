@@ -1,0 +1,15 @@
+# Publish only the static runtime payload. Keep planning, tests and agent files out.
+docs/
+tests/
+.agents/
+.codex/
+.git/
+node_modules/
+coverage/
+test-results/
+playwright-report/
+AGENTS.md
+README.md
+package.json
+skills-lock.json
+assets/README.md

@@ -8,8 +8,9 @@ skinparam defaultFontName Arial
 skinparam backgroundColor #FFFFFF
 
 actor "Visitor" as Visitor
+cloud "GitHub repository\nSNurila/webportfolio" as Source
 
-cloud "Static file origin\n(local server / intended InfinityFree)" as Origin {
+cloud "Static file origin\n(local server / planned Vercel Hobby)" as Origin {
   artifact "index.html\nhero, console, garden, footer" as Page
   artifact "css/styles.css" as Styles
   artifact "js/main.js" as Main
@@ -20,6 +21,7 @@ cloud "Static file origin\n(local server / intended InfinityFree)" as Origin {
   artifact "locales/en.json\nlocales/ru.json\nlocales/kk.json" as Locales
   artifact "assets/pixel-play.svg" as Art
   artifact "assets/library-background.png\nlocally stored · MIT" as LibraryArt
+  artifact ".vercelignore\nexclude docs, tests, agent files" as DeployFilter
 }
 
 package "Visitor browser — local runtime" as Browser {
@@ -46,6 +48,7 @@ cloud "External profile sites" as Profiles {
 }
 
 Visitor --> Origin : requests relative static files
+Source --> Origin : Git-connected static deployment
 Origin --> Browser : HTML, CSS, JS and JSON
 Page --> Shell : semantic structure
 Styles --> DOM : rose palette, responsive layout, focus, reduced motion
@@ -90,6 +93,8 @@ end note
 legend bottom
   No application server, database, authentication, external game engine or runtime dependency.
   No game code, foreground sprites, textures, sounds or logo are reused. The library image has a separate MIT record.
-  InfinityFree is the intended static host; no deployment is recorded yet.
+  Vercel Hobby is the current planned static host for personal, non-commercial use; no deployment is recorded yet.
+  The supplied TSIS brief specifies InfinityFree, so instructor acceptance of the Vercel change is pending.
+  .vercelignore excludes docs, tests, agent guidance and non-runtime license files from deployment.
 endlegend
 @enduml

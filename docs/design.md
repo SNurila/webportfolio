@@ -2,7 +2,7 @@
 
 **Project:** KBTU Information Systems personal portfolio
 **Updated:** 4 December 2026
-**Status:** Single-page local implementation; public deployment and final content/translation review are outstanding.
+**Status:** Single-page local implementation; Vercel deployment and final content/translation review are outstanding. The TSIS brief specifies InfinityFree, so instructor acceptance of the student-requested Vercel target is pending.
 
 ## Design direction
 
@@ -58,6 +58,14 @@ The site stores one value: `portfolio.locale` with `en`, `ru` or `kk`. Garden di
 
 The page includes no analytics or tracking script and does not capture UTM/yclid values or set tracking cookies. Analytics/CRM and cookie-capture names in the technology catalog describe student-provided work context only. The hosting provider and external profile sites may process requests under their own policies; the privacy wording should be checked against actual host behavior before launch.
 
+## Vercel deployment architecture
+
+The GitHub repository is the source of truth; a Vercel project imports it and serves the static site from the repository root. Connect `SNurila/webportfolio` in the Vercel dashboard, select the **Other** framework preset and set Root Directory to `.`. There is no `public/` directory, so the preset serves the project root; set Output Directory to `.` if the dashboard asks. Enable the Build Command override and leave the command empty to skip compilation. The root `package.json` is only for local tests and declares no dependencies; Vercel may detect an install command, but the site has no application install requirement. No environment variables, backend or custom domain are needed. [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build) and [Git deployments](https://vercel.com/docs/git).
+
+The repository's [`.vercelignore`](../.vercelignore) keeps `docs/`, `tests/`, `.agents/`, repository instructions and non-runtime license records out of the Vercel deployment upload. The required MIT notice for the library background remains alongside that deployed asset at `assets/licenses/vscode-pets-MIT-LICENSE.txt`. Review the included-file list during preview before promoting a production deployment; `.gitignore` alone does not exclude static files from hosting. Vercel Hobby is the no-cost target only while the site is personal and non-commercial; do not enable paid features. Vercel's [Privacy Notice](https://vercel.com/legal/privacy-notice) describes website traffic and service-generated data, so deployment does not change the privacy note into a claim that no provider processes technical requests.
+
+Deployment has not been performed. The supplied assignment brief explicitly names InfinityFree. The Vercel target is a student-requested change, and instructor acceptance must be recorded before TSIS submission; if the instructor requires the originally specified host, deploy the same static files to InfinityFree.
+
 ## Responsive and accessibility behavior
 
 The layout uses fluid gutters and breakpoints at 1040, 760, 520 and 360 px. On narrow screens, the hero stacks the introduction above the console; the garden becomes one column, the D-pad and inspect control remain touch-sized, zone labels wrap at the available width, and the compact library pet animation spans the viewport. Tool chips wrap, command controls maintain practical 44 px targets and the console output can scroll without widening the page. The intended range is 360–1920 CSS px; source rules alone do not prove the absence of overflow at every width.
@@ -82,6 +90,7 @@ The markup includes a skip link, labelled language select, live console output a
 | ADR-12 | Trigger the original SVG girl/cat fetch sequence only from the button and use one finite-state controller | Copy extension pet sprites or run a continuous animation | Coordinates the arm, ball and cat without overlapping throws or autoplay | The simple five-state interaction is less varied than a full pet simulator; reduced motion skips travel |
 | ADR-13 | Use the locally stored, MIT-attributed VS Code Pets library background behind original foreground sprites | Draw a new generic room | Keeps the user-selected library scene visible at its full 4:1 ratio | Adds one licensed third-party image, notice and attribution record; source AI provenance is incomplete |
 | ADR-14 | Keep pathfinding, collision and exploration rewards in `js/garden-state.js`, separate from canvas drawing | Keep all rules embedded in the renderer | Deterministic movement and progress rules can be tested without a browser or network | Adds a small ES module and explicit state-to-view synchronization |
+| ADR-15 | Use Vercel Git integration with the Hobby plan as the current static deployment target; serve the root without a build, and exclude non-runtime files with `.vercelignore` | InfinityFree upload via FTP, or a generated `public/`/`dist/` folder | Git-linked preview/production flow, HTTPS URL and no build/dependency requirement; ignore rules keep planning and test files out | The supplied TSIS brief specifies InfinityFree, so instructor acceptance is needed; Hobby is limited to personal non-commercial use; Vercel still processes technical request data |
 
 ## Requirements-to-component mapping
 
@@ -106,7 +115,7 @@ The markup includes a skip link, labelled language select, live console output a
 | NFR-06 performance | No external runtime assets | Payload/LCP not measured |
 | NFR-07/NFR-09 locale maintainability | `locales/*.json`, `js/i18n.js` | Parallel locale schema, content separated from presentation |
 | NFR-08/NFR-10 browser/static behavior | One static route and relative assets | Local testing is required; no deployment claim |
-| NFR-11 free hosting | Static file structure | InfinityFree deployment is not recorded |
+| NFR-11 free static hosting | Root-served HTML/CSS/JS/JSON and `.vercelignore` | Vercel Hobby static deployment is not recorded; instructor acceptance of the host change remains pending |
 | NFR-12 source/rights | Content inventory and asset register | Claims are student-supplied; project contribution and translations still require review |
 
 ## Repository structure
@@ -122,10 +131,10 @@ docs/requirements.md, docs/backlog.md, docs/content-inventory.md
 docs/privacy-ethics.md, docs/asset-licenses.md, docs/design.md
 docs/diagrams/*.puml and low-fidelity SVG wireframes
 tests/site.test.js
-README.md, AGENTS.md, package.json, .gitignore
+README.md, AGENTS.md, package.json, .gitignore, .vercelignore
 ```
 
-The content inventory and private TODO are local-only files ignored by Git. Deploy `index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`; `data/stack.json` is required for the garden. Do not upload `.agents/`, `.git/`, `tests/` or private planning documents.
+The content inventory and private TODO are local-only files ignored by Git and excluded from Vercel output. Deploy the root static site with `index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`; `data/stack.json` is required for the garden. The Vercel upload excludes `.agents/`, `.git/`, `tests/`, `docs/` and non-runtime licenses via `.vercelignore`, but retains the MIT notice shipped with the licensed library background; inspect the final deployment manifest.
 
 ## Diagrams, wireframes and reuse
 

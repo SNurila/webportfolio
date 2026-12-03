@@ -2,9 +2,9 @@
 
 ## Scope and current state
 
-This is a single-page static portfolio for a KBTU Information Systems student. Keep it deployable to InfinityFree with semantic HTML5, CSS3, vanilla JavaScript and local JSON translations. The page contains a home introduction, local fixed-command console, interactive pixel garden for 20 technologies, semantic garden text alternative, full categorized stack, local contact command, privacy statement and a viewport-wide pixel-art footer with falling snow. The visual system uses #FFA5AB, #DA627D, #A53860 and #450920 with sharp system monospace typography and outlined panels. The garden is drawn from original canvas rectangles and local JSON; it uses no borrowed game art or sounds. The footer foreground is original art; its library background has a separate license record. Snow falls over the footer scene; snow piles/drifts are not used.
+This is a single-page static portfolio for a KBTU Information Systems student. Keep it deployable to Vercel as a static site with semantic HTML5, CSS3, vanilla JavaScript and local JSON translations. Use the Vercel Hobby plan only for personal, non-commercial use and do not enable paid features. The page contains a home introduction, local fixed-command console, interactive pixel garden for 20 technologies, semantic garden text alternative, full categorized stack, local contact command, privacy statement and a viewport-wide pixel-art footer with falling snow. The visual system uses #FFA5AB, #DA627D, #A53860 and #450920 with sharp system monospace typography and outlined panels. The garden is drawn from original canvas rectangles and local JSON; it uses no borrowed game art or sounds. The footer foreground is original art; its library background has a separate license record. Snow falls over the footer scene; snow piles/drifts are not used.
 
-The owner explicitly changed the site structure to one page. Do not restore the Projects, Learning, About or Education HTML routes; expose those details through the console instead. Do not add a cube, 3D/WebGL interaction, backend, login, database, visitor analytics/tracking, paid API, framework, package dependency or build requirement. Technology references to analytics, CRM integrations or cookie capture describe student-provided work context only; never implement those integrations on this portfolio. Deployment is not recorded as complete.
+The owner explicitly changed the site structure to one page. Do not restore the Projects, Learning, About or Education HTML routes; expose those details through the console instead. Do not add a cube, 3D/WebGL interaction, backend, login, database, visitor analytics/tracking, paid API, framework, package dependency or build requirement. Technology references to analytics, CRM integrations or cookie capture describe student-provided work context only; never implement those integrations on this portfolio. Vercel deployment is not recorded as complete. The original TSIS brief specifies InfinityFree, so document that Vercel is a student-requested host change and instructor acceptance must be confirmed before submission.
 
 ## Content and privacy rules
 
@@ -14,6 +14,7 @@ The owner explicitly changed the site structure to one page. Do not restore the 
 - Keep unresolved personal details in ignored local `docs/private-todos.md`. Keep `docs/content-inventory.md` local and out of Git/deployment. A hidden UI element is not private.
 - Use original assets or assets whose source and license/permission are recorded in `docs/asset-licenses.md`. Ordinary external links are not permission to copy content.
 - External profile links must use `rel="noopener noreferrer"`; do not add visitor-submitted data collection.
+- Use `.vercelignore` to exclude `docs/`, tests, repository guidance, private files and non-runtime license records from Vercel deployments. Review the deployment file list before release; `.gitignore` alone does not protect files from static hosting.
 - The website may describe previously used analytics/CRM tools as supplied portfolio content; it must not load analytics scripts, capture UTM/yclid values, set tracking cookies or send visitor data.
 
 ## Coding and design conventions
@@ -39,7 +40,7 @@ node --check js/i18n.js
 node --check js/garden.js
 ```
 
-Open <http://localhost:8000/> for local use. Node.js 20+ is needed only for `npm test`; the website needs no install or build.
+Open <http://localhost:8000/> for local use. Node.js 20+ is needed only for `npm test`; the website has no runtime dependencies and needs no build. For deployment, connect the GitHub repository to Vercel using the Other framework preset, project root (`.`) as the output directory, and an overridden, blank Build Command. Leave Install Command at its default; the root `package.json` is test-only and declares no dependencies. Keep the Vercel deployment file exclusions in `.vercelignore`.
 
 ## Acceptance criteria for changes
 
