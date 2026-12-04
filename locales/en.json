@@ -23,15 +23,50 @@
   "nav": {
     "home": "Home",
     "projects": "Projects",
+    "journey": "Education",
     "stack": "Tech stack"
   },
   "home": {
     "eyebrow": "KBTU · Information Systems",
     "name": "Salamat Nurila",
     "role": "Information Systems student · SWE",
-    "tagline": "Building software and exploring technology.",
     "projectsLink": "View projects",
     "githubLink": "GitHub"
+  },
+  "neofetch": {
+    "label": "Profile summary",
+    "command": "neofetch",
+    "userHost": "nurila@kbtu",
+    "fields": {
+      "os": {
+        "key": "OS",
+        "value": "KBTU · Information Systems"
+      },
+      "host": {
+        "key": "Host",
+        "value": "Almaty, Kazakhstan"
+      },
+      "uptime": {
+        "key": "Uptime",
+        "value": "3rd year"
+      },
+      "shell": {
+        "key": "Shell",
+        "value": "Python"
+      },
+      "track": {
+        "key": "Track",
+        "value": "Software engineering (SWE)"
+      },
+      "locale": {
+        "key": "Locale",
+        "value": "kk / ru / en"
+      },
+      "packages": {
+        "key": "Packages",
+        "value": "{count} in the tech stack"
+      }
+    }
   },
   "projects": {
     "eyebrow": "Selected work",
@@ -39,6 +74,7 @@
     "description": "A few projects from my coursework and independent practice.",
     "items": [
       {
+        "id": "parkinson",
         "title": "Parkinson’s Voice Project",
         "description": "A coursework project using FastAPI and SQLAlchemy.",
         "technologies": [
@@ -48,6 +84,7 @@
         ]
       },
       {
+        "id": "mlBatch",
         "title": "ML Batch Prediction Pipeline",
         "description": "A batch workflow using scikit-learn and pandas, with SQLite storage, scheduled runs and logging.",
         "technologies": [
@@ -58,6 +95,7 @@
         ]
       },
       {
+        "id": "stockApi",
         "title": "Stock Price Prediction API",
         "description": "An exploration of closing-price prediction with Random Forest regression, FastAPI and Docker.",
         "technologies": [
@@ -68,6 +106,172 @@
       }
     ],
     "projectNumber": "Project {number}"
+  },
+  "journey": {
+    "eyebrow": "git log --graph",
+    "title": "Education",
+    "description": "My story so far, written as commits: every achievement is a release tag on the way to where I am now.",
+    "historyTitle": "~/education",
+    "boardTitle": "Roadmap board",
+    "logCommand": "git log --oneline --graph",
+    "commits": [
+      {
+        "hash": "c3a9f1e",
+        "refs": [
+          "HEAD -> main"
+        ],
+        "message": "Year 3 at KBTU — Information Systems, software engineering track"
+      },
+      {
+        "hash": "8d27e4b",
+        "refs": [],
+        "message": "merge: enrolled at Kazakh-British Technical University (KBTU)"
+      },
+      {
+        "hash": "61b0d93",
+        "refs": [
+          "tag: v1.2"
+        ],
+        "message": "IELTS 6.5 — English, certified"
+      },
+      {
+        "hash": "4ac72f1",
+        "refs": [
+          "tag: v1.1"
+        ],
+        "message": "UNT 135 — Unified National Test passed"
+      },
+      {
+        "hash": "0e5b8c6",
+        "refs": [
+          "tag: v1.0"
+        ],
+        "message": "Prize-winning places in maths, physics and chemistry olympiads"
+      },
+      {
+        "hash": "2c91d07",
+        "refs": [],
+        "message": "init: Aktobe Secondary School No. 61"
+      }
+    ],
+    "columns": [
+      {
+        "id": "achievement",
+        "title": "Done",
+        "label": "achievement",
+        "cards": [
+          {
+            "title": "Olympiad prizes",
+            "note": "Prize-winning places in maths, physics and chemistry olympiads.",
+            "ref": "tag v1.0"
+          },
+          {
+            "title": "UNT · 135",
+            "note": "Unified National Test: 135 points.",
+            "ref": "tag v1.1"
+          },
+          {
+            "title": "IELTS · 6.5",
+            "note": "English certified at IELTS band 6.5.",
+            "ref": "tag v1.2"
+          }
+        ]
+      },
+      {
+        "id": "extracurricular",
+        "title": "In progress",
+        "label": "extracurricular",
+        "cards": [
+          {
+            "title": "French",
+            "note": "Learning French, my fourth language after Kazakh, Russian and English.",
+            "ref": ""
+          },
+          {
+            "title": "Hackathons",
+            "note": "Turning ideas into working prototypes while the deadline ticks.",
+            "ref": ""
+          },
+          {
+            "title": "Academic competitions",
+            "note": "Taking on academic contests to keep problem-solving sharp.",
+            "ref": ""
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "Backlog",
+        "label": "plan",
+        "cards": [
+          {
+            "title": "Internships → career",
+            "note": "Land internships and grow a professional career in tech.",
+            "ref": "branch feature/internships"
+          },
+          {
+            "title": "Master's abroad",
+            "note": "Continue my studies with a master's degree abroad.",
+            "ref": "branch feature/masters-abroad"
+          },
+          {
+            "title": "Professional network",
+            "note": "Build a network of people to learn from and create with.",
+            "ref": "branch feature/networking"
+          }
+        ]
+      }
+    ],
+    "subjects": {
+      "title": "completed subjects",
+      "command": "npm test -- completed-subjects",
+      "pass": "PASS",
+      "summary": "Subjects: {count} completed",
+      "terms": [
+        {
+          "term": "2024–2025 · Fall",
+          "subjects": [
+            "Foreign Language: English (Advanced, C1)",
+            "Information and Communication Technologies",
+            "History of Kazakhstan",
+            "Calculus 1",
+            "Linear Algebra for Engineers",
+            "Principles of Programming I"
+          ]
+        },
+        {
+          "term": "2024–2025 · Spring",
+          "subjects": [
+            "Discrete Structures",
+            "Foreign Language: English (Advanced, C1)",
+            "Calculus 2",
+            "Socio-Political Studies (political science, sociology, cultural studies, psychology)",
+            "Principles of Programming II"
+          ]
+        },
+        {
+          "term": "2025–2026 · Fall",
+          "subjects": [
+            "Algorithms and Data Structures",
+            "Computer Systems Architecture",
+            "Databases",
+            "Russian Language",
+            "Statistics"
+          ]
+        },
+        {
+          "term": "2025–2026 · Spring",
+          "subjects": [
+            "Web Development",
+            "IT Infrastructure and Computer Networks",
+            "Machine Learning",
+            "Object-Oriented Programming and Design",
+            "Professional Kazakh (C2)",
+            "Physical Education"
+          ]
+        }
+      ]
+    }
   },
   "terminal": {
     "eyebrow": "Interactive portfolio",
@@ -141,100 +345,162 @@
   "stack": {
     "eyebrow": "Tools & practice",
     "title": "Explore my tech stack",
-    "catalogLabel": "Technology categories",
-    "categories": [
-      {
-        "title": "Languages",
-        "tools": [
-          "Python",
-          "Java 17",
-          "JavaScript",
-          "TypeScript",
-          "HTML",
-          "CSS",
-          "PHP"
-        ]
-      },
-      {
-        "title": "Backend & APIs",
-        "tools": [
-          "FastAPI",
-          "SQLAlchemy",
-          "Flask",
-          "Django",
-          "Django REST Framework"
-        ]
-      },
-      {
-        "title": "Frontend & sites",
-        "tools": [
-          "Angular",
-          "React",
-          "Vite",
-          "Tailwind CSS",
-          "Vitest",
-          "WordPress",
-          "Custom WordPress themes",
-          "Elementor",
-          "Vanilla HTML/CSS/JS"
-        ]
-      },
-      {
-        "title": "Data & machine learning",
-        "tools": [
-          "pandas",
-          "NumPy",
-          "scikit-learn",
-          "Logistic Regression",
-          "Random Forest",
-          "SVM",
-          "Gradient Boosting",
-          "Hugging Face Transformers"
-        ]
-      },
-      {
-        "title": "LLM APIs",
-        "tools": [
-          "Anthropic",
-          "Gemini",
-          "Groq",
-          "Llama 3.3 70B"
-        ]
-      },
-      {
-        "title": "Databases",
-        "tools": [
-          "PostgreSQL",
-          "SQLite"
-        ]
-      },
-      {
-        "title": "DevOps & tooling",
-        "tools": [
-          "Docker",
-          "Docker Compose",
-          "Git",
-          "GitHub"
-        ]
-      },
-      {
-        "title": "AI and deployment tools",
-        "tools": [
-          "Bolt",
-          "Vercel"
-        ]
-      },
-      {
-        "title": "Fundamentals & learning",
-        "tools": [
-          "Networking fundamentals",
-          "LeetCode",
-          "Algorithm patterns",
-          "Flutter"
-        ]
-      }
-    ],
-    "fullCatalog": "Full categorized stack"
+    "architecture": {
+      "heading": "Tech stack",
+      "hint": "Four layers, one system. Select a service to trace the tools it uses through the layers.",
+      "servicesLabel": "services",
+      "clear": "Clear selection",
+      "idle": "No service selected: every layer is shown.",
+      "trace": "{service} → {layers}",
+      "siteName": "This website",
+      "layers": [
+        {
+          "id": "frontend",
+          "title": "Frontend",
+          "tools": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "TypeScript",
+            "Angular",
+            "React",
+            "Tailwind CSS",
+            "Vanilla HTML/CSS/JS",
+            "WordPress",
+            "Custom WordPress themes",
+            "Elementor",
+            "Vite",
+            "Vitest"
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Backend",
+          "tools": [
+            "Python",
+            "Java 17",
+            "PHP",
+            "FastAPI",
+            "SQLAlchemy",
+            "Flask",
+            "Django",
+            "Django REST Framework"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Data & ML",
+          "tools": [
+            "pandas",
+            "NumPy",
+            "scikit-learn",
+            "Logistic Regression",
+            "Random Forest",
+            "SVM",
+            "Gradient Boosting",
+            "Hugging Face Transformers",
+            "Anthropic",
+            "Gemini",
+            "Groq",
+            "Llama 3.3 70B",
+            "PostgreSQL",
+            "SQLite"
+          ]
+        },
+        {
+          "id": "devops",
+          "title": "DevOps",
+          "tools": [
+            "Docker",
+            "Docker Compose",
+            "Git",
+            "GitHub",
+            "Vercel",
+            "Bolt"
+          ]
+        }
+      ],
+      "learningTitle": "Learning next",
+      "learning": [
+        "Networking fundamentals",
+        "LeetCode",
+        "Algorithm patterns",
+        "Flutter"
+      ],
+      "services": [
+        {
+          "project": "parkinson",
+          "tools": [
+            "Python",
+            "FastAPI",
+            "SQLAlchemy"
+          ]
+        },
+        {
+          "project": "mlBatch",
+          "tools": [
+            "Python",
+            "pandas",
+            "scikit-learn",
+            "SQLite"
+          ]
+        },
+        {
+          "project": "stockApi",
+          "tools": [
+            "Python",
+            "FastAPI",
+            "Random Forest",
+            "Docker"
+          ]
+        },
+        {
+          "project": "telegram",
+          "tools": [
+            "Python",
+            "Anthropic",
+            "Gemini",
+            "Groq",
+            "Llama 3.3 70B"
+          ]
+        },
+        {
+          "project": "summarizer",
+          "tools": [
+            "Flask",
+            "Hugging Face Transformers"
+          ]
+        },
+        {
+          "project": "smartCampus",
+          "tools": [
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Vitest",
+            "Bolt"
+          ]
+        },
+        {
+          "project": "expenseTracker",
+          "tools": [
+            "Python"
+          ]
+        },
+        {
+          "project": "oopFinal",
+          "tools": [
+            "Java 17"
+          ]
+        },
+        {
+          "project": "site",
+          "tools": [
+            "Vanilla HTML/CSS/JS"
+          ]
+        }
+      ]
+    }
   },
   "footer": {
     "home": "Back to top",
@@ -253,7 +519,9 @@
   },
   "contact": {
     "linkedinLabel": "Open LinkedIn profile in a new tab",
-    "githubLabel": "Open GitHub profile in a new tab"
+    "githubLabel": "Open GitHub profile in a new tab",
+    "title": "Contacts",
+    "command": "open --profiles"
   },
   "privacy": {
     "label": "Privacy",
@@ -411,12 +679,6 @@
       },
       "smartCampus": {
         "name": "Smart Campus Room Checker"
-      },
-      "onlineurok": {
-        "name": "onlineurok.kz landing page"
-      },
-      "effy": {
-        "name": "effy.kz WordPress theme"
       },
       "expenseTracker": {
         "name": "Expense tracker"

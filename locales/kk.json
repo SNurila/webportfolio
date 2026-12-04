@@ -23,15 +23,50 @@
   "nav": {
     "home": "Басты бет",
     "projects": "Жобалар",
+    "journey": "Білім",
     "stack": "Технологиялар жиыны"
   },
   "home": {
     "eyebrow": "ҚБТУ · Ақпараттық жүйелер",
     "name": "Salamat Nurila",
     "role": "Ақпараттық жүйелер студенті · SWE",
-    "tagline": "Бағдарламалық жасақтама жасап, технологияларды зерттеймін.",
     "projectsLink": "Жобаларды көру",
     "githubLink": "GitHub"
+  },
+  "neofetch": {
+    "label": "Профиль туралы қысқаша",
+    "command": "neofetch",
+    "userHost": "nurila@kbtu",
+    "fields": {
+      "os": {
+        "key": "OS",
+        "value": "ҚБТУ · Ақпараттық жүйелер"
+      },
+      "host": {
+        "key": "Host",
+        "value": "Алматы, Қазақстан"
+      },
+      "uptime": {
+        "key": "Uptime",
+        "value": "3-курс"
+      },
+      "shell": {
+        "key": "Shell",
+        "value": "Python"
+      },
+      "track": {
+        "key": "Track",
+        "value": "Бағдарламалық инженерия (SWE)"
+      },
+      "locale": {
+        "key": "Locale",
+        "value": "kk / ru / en"
+      },
+      "packages": {
+        "key": "Packages",
+        "value": "технологиялар жиынында {count}"
+      }
+    }
   },
   "projects": {
     "eyebrow": "Таңдалған жұмыстар",
@@ -39,6 +74,7 @@
     "description": "Оқу және жеке тәжірибе барысында жасаған бірнеше жоба.",
     "items": [
       {
+        "id": "parkinson",
         "title": "Паркинсон ауруына қатысты дауыс жобасы",
         "description": "FastAPI және SQLAlchemy қолданылған оқу жобасы.",
         "technologies": [
@@ -48,6 +84,7 @@
         ]
       },
       {
+        "id": "mlBatch",
         "title": "ML топтамалық болжау конвейері",
         "description": "scikit-learn және pandas негізіндегі топтамалық жұмыс үрдісі; SQLite сақтауын, жоспарланған іске қосуларды және журналдауды қамтиды.",
         "technologies": [
@@ -58,6 +95,7 @@
         ]
       },
       {
+        "id": "stockApi",
         "title": "Акция бағасын болжау API-і",
         "description": "Random Forest регрессиясы, FastAPI және Docker арқылы жабылу бағасын болжауды зерттеу.",
         "technologies": [
@@ -68,6 +106,172 @@
       }
     ],
     "projectNumber": "Жоба {number}"
+  },
+  "journey": {
+    "eyebrow": "git log --graph",
+    "title": "Білім",
+    "description": "Менің тарихым коммиттер түрінде: әр жетістік — бүгінгі орныма жеткен жолдағы релиз тегі.",
+    "historyTitle": "~/білім",
+    "boardTitle": "Жоспарлар тақтасы",
+    "logCommand": "git log --oneline --graph",
+    "commits": [
+      {
+        "hash": "c3a9f1e",
+        "refs": [
+          "HEAD -> main"
+        ],
+        "message": "ҚБТУ-дағы 3-курс — «Ақпараттық жүйелер», бағдарламалық инженерия бағыты"
+      },
+      {
+        "hash": "8d27e4b",
+        "refs": [],
+        "message": "merge: Қазақ-Британ техникалық университетіне (ҚБТУ) түстім"
+      },
+      {
+        "hash": "61b0d93",
+        "refs": [
+          "tag: v1.2"
+        ],
+        "message": "IELTS 6.5 — ағылшын тілі сертификатпен расталды"
+      },
+      {
+        "hash": "4ac72f1",
+        "refs": [
+          "tag: v1.1"
+        ],
+        "message": "ҰБТ 135 — Ұлттық бірыңғай тестілеу тапсырылды"
+      },
+      {
+        "hash": "0e5b8c6",
+        "refs": [
+          "tag: v1.0"
+        ],
+        "message": "Математика, физика және химия олимпиадаларындағы жүлделі орындар"
+      },
+      {
+        "hash": "2c91d07",
+        "refs": [],
+        "message": "init: Ақтөбе қаласындағы №61 орта жалпы білім беретін мектеп"
+      }
+    ],
+    "columns": [
+      {
+        "id": "achievement",
+        "title": "Дайын",
+        "label": "жетістік",
+        "cards": [
+          {
+            "title": "Олимпиада жүлделері",
+            "note": "Математика, физика және химия олимпиадаларындағы жүлделі орындар.",
+            "ref": "tag v1.0"
+          },
+          {
+            "title": "ҰБТ · 135",
+            "note": "Ұлттық бірыңғай тестілеу: 135 балл.",
+            "ref": "tag v1.1"
+          },
+          {
+            "title": "IELTS · 6.5",
+            "note": "Ағылшын тілі: IELTS сертификаты, 6.5 балл.",
+            "ref": "tag v1.2"
+          }
+        ]
+      },
+      {
+        "id": "extracurricular",
+        "title": "Орындалуда",
+        "label": "сабақтан тыс",
+        "cards": [
+          {
+            "title": "Француз тілі",
+            "note": "Француз тілін үйренемін — қазақ, орыс және ағылшын тілдерінен кейінгі төртінші тілім.",
+            "ref": ""
+          },
+          {
+            "title": "Хакатондар",
+            "note": "Дедлайн жақындағанда идеяларды жұмыс істейтін прототипке айналдырамын.",
+            "ref": ""
+          },
+          {
+            "title": "Академиялық жарыстар",
+            "note": "Ойлау қабілетін шыңдау үшін академиялық байқауларға қатысамын.",
+            "ref": ""
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "Кезекте",
+        "label": "жоспар",
+        "cards": [
+          {
+            "title": "Тағылымдама → мансап",
+            "note": "Тағылымдамадан өтіп, IT саласында кәсіби мансап құру.",
+            "ref": "branch feature/internships"
+          },
+          {
+            "title": "Шетелде магистратура",
+            "note": "Білімімді шетелдегі магистратурада жалғастыру.",
+            "ref": "branch feature/masters-abroad"
+          },
+          {
+            "title": "Кәсіби байланыстар",
+            "note": "Бірге оқып, бірге жасайтын адамдар желісін құру.",
+            "ref": "branch feature/networking"
+          }
+        ]
+      }
+    ],
+    "subjects": {
+      "title": "аяқталған пәндер",
+      "command": "npm test -- completed-subjects",
+      "pass": "PASS",
+      "summary": "Аяқталған пәндер: {count}",
+      "terms": [
+        {
+          "term": "2024–2025 · күз",
+          "subjects": [
+            "Шет тілі: ағылшын тілі (жоғары деңгей, C1)",
+            "Ақпараттық-коммуникациялық технологиялар",
+            "Қазақстан тарихы",
+            "Математикалық талдау 1",
+            "Инженерлерге арналған сызықтық алгебра",
+            "Бағдарламалау негіздері I"
+          ]
+        },
+        {
+          "term": "2024–2025 · көктем",
+          "subjects": [
+            "Дискретті құрылымдар",
+            "Шет тілі: ағылшын тілі (жоғары деңгей, C1)",
+            "Математикалық талдау 2",
+            "Әлеуметтік-саяси білім модулі (саясаттану, әлеуметтану, мәдениеттану, психология)",
+            "Бағдарламалау негіздері II"
+          ]
+        },
+        {
+          "term": "2025–2026 · күз",
+          "subjects": [
+            "Алгоритмдер және деректер құрылымдары",
+            "Компьютерлік жүйелер архитектурасы",
+            "Деректер қоры",
+            "Орыс тілі",
+            "Статистика"
+          ]
+        },
+        {
+          "term": "2025–2026 · көктем",
+          "subjects": [
+            "Веб-әзірлеу",
+            "IT инфрақұрылымы және компьютерлік желілер",
+            "Машиналық оқыту",
+            "Объектіге бағытталған бағдарламалау және дизайн",
+            "Кәсіби қазақ тілі (C2)",
+            "Дене шынықтыру"
+          ]
+        }
+      ]
+    }
   },
   "terminal": {
     "eyebrow": "Интерактивті портфолио",
@@ -141,100 +345,162 @@
   "stack": {
     "eyebrow": "Құралдар мен тәжірибе",
     "title": "Технологияларыммен танысыңыз",
-    "catalogLabel": "Технология санаттары",
-    "categories": [
-      {
-        "title": "Бағдарламалау тілдері",
-        "tools": [
-          "Python",
-          "Java 17",
-          "JavaScript",
-          "TypeScript",
-          "HTML",
-          "CSS",
-          "PHP"
-        ]
-      },
-      {
-        "title": "Бэкенд және API",
-        "tools": [
-          "FastAPI",
-          "SQLAlchemy",
-          "Flask",
-          "Django",
-          "Django REST Framework"
-        ]
-      },
-      {
-        "title": "Фронтенд және сайттар",
-        "tools": [
-          "Angular",
-          "React",
-          "Vite",
-          "Tailwind CSS",
-          "Vitest",
-          "WordPress",
-          "Өзім жасаған WordPress тақырыптары",
-          "Elementor",
-          "Таза HTML/CSS/JS"
-        ]
-      },
-      {
-        "title": "Деректер және машиналық оқыту",
-        "tools": [
-          "pandas",
-          "NumPy",
-          "scikit-learn",
-          "Logistic Regression",
-          "Random Forest",
-          "SVM",
-          "Gradient Boosting",
-          "Hugging Face Transformers"
-        ]
-      },
-      {
-        "title": "Тілдік модельдер API",
-        "tools": [
-          "Anthropic",
-          "Gemini",
-          "Groq",
-          "Llama 3.3 70B"
-        ]
-      },
-      {
-        "title": "Дерекқорлар",
-        "tools": [
-          "PostgreSQL",
-          "SQLite"
-        ]
-      },
-      {
-        "title": "DevOps және құралдар",
-        "tools": [
-          "Docker",
-          "Docker Compose",
-          "Git",
-          "GitHub"
-        ]
-      },
-      {
-        "title": "ЖИ және жариялау құралдары",
-        "tools": [
-          "Bolt",
-          "Vercel"
-        ]
-      },
-      {
-        "title": "Негіздер және оқу",
-        "tools": [
-          "Желілік технологиялар негіздері",
-          "LeetCode",
-          "Алгоритм үлгілері",
-          "Flutter"
-        ]
-      }
-    ],
-    "fullCatalog": "Санаттар бойынша толық стек"
+    "architecture": {
+      "heading": "Технологиялар жиыны",
+      "hint": "Төрт қабат — бір жүйе. Сервис қай қабатта қандай құралдарды қолданатынын көру үшін оны таңдаңыз.",
+      "servicesLabel": "сервистер",
+      "clear": "Таңдауды тазалау",
+      "idle": "Сервис таңдалмаған: барлық қабат көрсетілген.",
+      "trace": "{service} → {layers}",
+      "siteName": "Осы сайт",
+      "layers": [
+        {
+          "id": "frontend",
+          "title": "Фронтенд",
+          "tools": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "TypeScript",
+            "Angular",
+            "React",
+            "Tailwind CSS",
+            "Таза HTML/CSS/JS",
+            "WordPress",
+            "Өзім жасаған WordPress тақырыптары",
+            "Elementor",
+            "Vite",
+            "Vitest"
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Бэкенд",
+          "tools": [
+            "Python",
+            "Java 17",
+            "PHP",
+            "FastAPI",
+            "SQLAlchemy",
+            "Flask",
+            "Django",
+            "Django REST Framework"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Деректер және ML",
+          "tools": [
+            "pandas",
+            "NumPy",
+            "scikit-learn",
+            "Logistic Regression",
+            "Random Forest",
+            "SVM",
+            "Gradient Boosting",
+            "Hugging Face Transformers",
+            "Anthropic",
+            "Gemini",
+            "Groq",
+            "Llama 3.3 70B",
+            "PostgreSQL",
+            "SQLite"
+          ]
+        },
+        {
+          "id": "devops",
+          "title": "DevOps",
+          "tools": [
+            "Docker",
+            "Docker Compose",
+            "Git",
+            "GitHub",
+            "Vercel",
+            "Bolt"
+          ]
+        }
+      ],
+      "learningTitle": "Келесі үйренетінім",
+      "learning": [
+        "Желілік технологиялар негіздері",
+        "LeetCode",
+        "Алгоритм үлгілері",
+        "Flutter"
+      ],
+      "services": [
+        {
+          "project": "parkinson",
+          "tools": [
+            "Python",
+            "FastAPI",
+            "SQLAlchemy"
+          ]
+        },
+        {
+          "project": "mlBatch",
+          "tools": [
+            "Python",
+            "pandas",
+            "scikit-learn",
+            "SQLite"
+          ]
+        },
+        {
+          "project": "stockApi",
+          "tools": [
+            "Python",
+            "FastAPI",
+            "Random Forest",
+            "Docker"
+          ]
+        },
+        {
+          "project": "telegram",
+          "tools": [
+            "Python",
+            "Anthropic",
+            "Gemini",
+            "Groq",
+            "Llama 3.3 70B"
+          ]
+        },
+        {
+          "project": "summarizer",
+          "tools": [
+            "Flask",
+            "Hugging Face Transformers"
+          ]
+        },
+        {
+          "project": "smartCampus",
+          "tools": [
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Vitest",
+            "Bolt"
+          ]
+        },
+        {
+          "project": "expenseTracker",
+          "tools": [
+            "Python"
+          ]
+        },
+        {
+          "project": "oopFinal",
+          "tools": [
+            "Java 17"
+          ]
+        },
+        {
+          "project": "site",
+          "tools": [
+            "Таза HTML/CSS/JS"
+          ]
+        }
+      ]
+    }
   },
   "footer": {
     "home": "Жоғарыға өту",
@@ -253,7 +519,9 @@
   },
   "contact": {
     "linkedinLabel": "LinkedIn профилін жаңа қойындыда ашу",
-    "githubLabel": "GitHub профилін жаңа қойындыда ашу"
+    "githubLabel": "GitHub профилін жаңа қойындыда ашу",
+    "title": "Байланыс",
+    "command": "open --profiles"
   },
   "privacy": {
     "label": "Құпиялылық",
@@ -411,12 +679,6 @@
       },
       "smartCampus": {
         "name": "Smart Campus Room Checker"
-      },
-      "onlineurok": {
-        "name": "onlineurok.kz бастапқы беті"
-      },
-      "effy": {
-        "name": "effy.kz WordPress тақырыбы"
       },
       "expenseTracker": {
         "name": "Шығындар трекері"

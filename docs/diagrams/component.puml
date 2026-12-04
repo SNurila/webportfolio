@@ -11,17 +11,18 @@ actor "Visitor" as Visitor
 cloud "GitHub repository\nSNurila/webportfolio" as Source
 
 cloud "Static file origin\n(local server / planned Vercel Hobby)" as Origin {
-  artifact "index.html\nhero, console, garden, footer" as Page
+  artifact "index.html\nhero + neofetch, console, Education,\ngarden, architecture layers, Contacts, footer" as Page
   artifact "css/styles.css" as Styles
   artifact "js/main.js" as Main
   artifact "js/i18n.js" as I18n
+  artifact "js/portfolio-sections.js\ngit log · subjects · roadmap · architecture" as SectionsModule
   artifact "js/garden.js" as GardenModule
   artifact "js/pet-animation.js" as PetModule
   artifact "js/theme.js\nDay / Night toggle" as ThemeModule
   artifact "js/sakura.js\nair · grid · sky canvases" as BackgroundModule
   artifact "js/pixel-title.js + js/pixel-font.js\nEN / RU / KK pixel lettering" as PixelModule
   artifact "data/stack.json\ntile map, zones, plants, projects" as MapData
-  artifact "locales/en.json\nlocales/ru.json\nlocales/kk.json" as Locales
+  artifact "locales/en.json\nlocales/ru.json\nlocales/kk.json\n(journey · stack.architecture · contact)" as Locales
   artifact "assets/pixel-play.svg" as Art
   artifact "assets/library-background.png\nlocally stored · MIT" as LibraryArt
   artifact "assets/favicon.svg\npixel sakura blossom" as Favicon
@@ -39,7 +40,12 @@ package "Visitor browser — local runtime" as Browser {
   component "Cat hint\nsprite walks to the nearest undiscovered plant;\nmessage bubble on the map" as HintCat
   component "Garden notes panel state\nplant: name · zone · discovery status\nshed: project names + tool tags" as Panel
   component "Semantic text alternative\nscreen reader + canvas-failure fallback" as List
-  component "Categorized stack renderer" as Stack
+  component "Neofetch profile card\nstatic markup, dark in both themes;\nPackages count from the stack" as Neofetch
+  component "Education renderers\ngit log with release tags ·\ncompleted-subjects test run (names only) ·\nDone / In progress / Backlog board" as Education
+  component "Architecture layers\nFrontend · Backend · Data & ML · DevOps\n45 tools + learning line" as Stack
+  component "Project services\nbuttons (aria-pressed); highlight used tools,\ntouched layers and connectors; live trace" as Services
+  artifact "In-memory service selection" as ServiceState
+  component "Contacts window\nGitHub + LinkedIn cards" as Contacts
   component "Privacy footer and 4:1 library scene\nfull image visible · no caption" as Footer
   component "Pet fetch state machine\nIDLE → THROWING → CHASING → CATCHING\n→ RETURNING → IDLE" as PetFSM
   component "Decorative CSS snowfall + Christmas tree\nsnow slowly accumulates on floor and tree\nwhile on screen; reduced-motion: settled, static" as Snow
@@ -65,7 +71,15 @@ Page --> Shell : semantic structure
 Styles --> DOM : rose palette, responsive layout, focus, reduced motion
 Main --> Navigation : mobile disclosure and anchors
 Main --> Console : fixed local commands
-Main --> Stack : active-locale category cards
+Main --> SectionsModule : render on load and language change
+SectionsModule --> Education : journey.commits / subjects / columns
+SectionsModule --> Stack : stack.architecture layers
+SectionsModule --> Services : stack.architecture services
+Services --> Stack : highlight tools and links
+Services --> ServiceState : page memory only
+Stack --> Neofetch : package count
+Education --> DOM : DOM nodes / textContent
+Contacts --> DOM : static links, data-i18n labels
 Main --> GardenModule : initialize after locale load
 GardenModule --> Garden : map + translated-content provider
 MapData --> Garden : 48×28 map, seven zones, 20 plants
@@ -102,8 +116,9 @@ PetFSM --> Footer : button state and localized live status
 Console --> DOM : textContent output and profile links
 Stack --> DOM : DOM nodes / textContent
 Visitor --> Garden : arrows, WASD, D-pad, tap/click, E or Inspect
-Visitor --> LinkedIn : explicit console contact command
-Visitor --> GitHub : explicit console contact command
+Visitor --> Services : select a project service
+Visitor --> LinkedIn : Contacts window or console contact command
+Visitor --> GitHub : Contacts window, hero link or console contact command
 
 note bottom of Browser
   Language query parameter wins over saved locale, then English.

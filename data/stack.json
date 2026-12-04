@@ -1780,29 +1780,6 @@
       ]
     },
     {
-      "id": "onlineurok",
-      "localeKey": "garden.projects.onlineurok",
-      "tools": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "PHP webhook"
-      ],
-      "technologyIds": [
-        "htmlcss",
-        "javascript"
-      ]
-    },
-    {
-      "id": "effy",
-      "localeKey": "garden.projects.effy",
-      "tools": [
-        "WordPress · custom theme",
-        "Elementor"
-      ],
-      "technologyIds": []
-    },
-    {
       "id": "expense-tracker",
       "localeKey": "garden.projects.expenseTracker",
       "tools": [

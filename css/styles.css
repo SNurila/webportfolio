@@ -608,69 +608,6 @@ li { text-wrap: pretty; }
   font-size: 15px;
   line-height: 1.75;
 }
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.stack-category {
-  min-width: 0;
-  padding: clamp(16px, 2vw, 23px);
-  border: 1px solid rgb(165 56 96 / 47%);
-  border-radius: 3px;
-  background:
-    linear-gradient(90deg, rgb(69 9 32 / 3%) 1px, transparent 1px),
-    linear-gradient(rgb(69 9 32 / 3%) 1px, transparent 1px),
-    rgb(255 193 198 / 96%);
-  background-size: 22px 22px, 22px 22px, auto;
-  box-shadow: 4px 4px 0 rgb(69 9 32 / 10%);
-  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, translate 180ms ease-out;
-}
-.stack-category:hover {
-  border-color: var(--accent-bright);
-  box-shadow: 5px 5px 0 rgb(69 9 32 / 16%);
-  translate: 0 -2px;
-}
-.stack-category h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0 0 15px;
-  color: var(--accent-bright);
-  font: 650 clamp(17px, 2vw, 21px)/1.3 var(--font-mono);
-  letter-spacing: 0.01em;
-}
-.stack-category h3::before { content: ">"; color: var(--accent); }
-.stack-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
-  gap: 7px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.stack-item {
-  display: flex;
-  min-width: 0;
-  min-height: 42px;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 9px;
-  color: var(--cream);
-  border: 1px solid #450920;
-  background: #450920;
-  box-shadow: 2px 2px 0 rgb(69 9 32 / 18%);
-  font: 12px/1.35 var(--font-mono);
-  overflow-wrap: anywhere;
-  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, translate 150ms ease-out;
-}
-.stack-item:hover {
-  border-color: var(--accent-bright);
-  background: #A53860;
-  color: var(--cream);
-  translate: 0 -1px;
-}
-.stack-glyph { flex: 0 0 auto; color: var(--accent); font-size: 15px; }
 
 .garden-shell {
   padding: clamp(16px, 2.5vw, 30px);
@@ -837,24 +774,7 @@ li { text-wrap: pretty; }
 .garden-fallback-list h4 { margin: 0 0 4px; color: var(--ink); font: 700 16px var(--font-mono); }
 .garden-fallback-list p { margin: 0 0 5px; color: var(--ink); font-size: 14px; line-height: 1.6; }
 .garden-fallback-list .fallback-projects { color: var(--accent-deep); font-size: 13px; }
-.full-stack-details { margin-top: 18px; }
-.full-stack-details > summary {
-  display: flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 15px;
-  border: 2px solid #450920;
-  background: #450920;
-  color: var(--cream);
-  font: 700 12px var(--font-mono);
-  cursor: pointer;
-  list-style: none;
-}
-.full-stack-details > summary::-webkit-details-marker { display: none; }
-.full-stack-details > summary::after { content: "+"; color: #FFA5AB; font-size: 18px; }
-.full-stack-details[open] > summary::after { content: "−"; }
-.full-stack-details .stack-grid { padding-top: 14px; }
+
 .garden-layout[hidden],
 .garden-list[hidden] { display: none; }
 
@@ -1049,7 +969,7 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   .hero-copy h1 { max-width: 11ch; }
   .terminal-intro h2 { max-width: 24ch; }
   .stack-section { padding-top: 6px; }
-  .stack-grid { grid-template-columns: 1fr; }
+
   .garden-shell { padding: 16px; }
   .garden-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
   .garden-heading > div:first-child { max-width: 100%; }
@@ -1077,8 +997,7 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   .terminal-form { grid-template-columns: auto minmax(0, 1fr) auto; }
   .terminal-log { min-height: 330px; max-height: 370px; }
   .terminal-help-list > div { grid-template-columns: minmax(8ch, 9ch) minmax(0, 1fr); gap: 6px; }
-  .stack-category { padding: 16px; }
-  .stack-items { grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); }
+
   .garden-shell { padding: 13px; }
   .garden-heading p:last-child { font-size: 16px; }
   .garden-progress { grid-template-columns: 1fr; }
@@ -1104,7 +1023,7 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   .language-picker > summary { min-width: 82px; gap: 7px; padding-inline: 7px; }
   .page-main { padding-inline: 16px; }
   .terminal-help-list > div { grid-template-columns: minmax(8ch, 8ch) minmax(0, 1fr); }
-  .stack-items { grid-template-columns: 1fr; }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1154,16 +1073,14 @@ body { background-color: var(--page); }
 }
 .terminal-submit,
 .garden-controls button,
-.garden-inspect,
-.full-stack-details > summary {
+.garden-inspect {
   border-color: var(--button-face);
   background: var(--button-face);
   color: var(--button-text);
 }
 .terminal-submit:hover,
 .garden-controls button:hover,
-.garden-inspect:hover,
-.full-stack-details > summary:hover {
+.garden-inspect:hover {
   border-color: var(--button-hover);
   background: var(--button-hover);
   color: var(--accent-deep);
@@ -1539,7 +1456,6 @@ h3 { text-shadow: none; }
 .featured-project-card h3,
 .garden-panel h4,
 .privacy-note h3 { font-size: var(--fs-lg); }
-.stack-category h3,
 .garden-journal h4,
 .garden-fallback-list h4 { font-size: var(--fs-md); }
 .terminal-intro > p:last-child,
@@ -1549,8 +1465,7 @@ h3 { text-shadow: none; }
 .terminal-log,
 .garden-panel > p:not(.garden-panel-kicker),
 .garden-shed-projects strong,
-.journal-items li,
-.stack-item { font-size: var(--fs-sm); }
+.journal-items li { font-size: var(--fs-sm); }
 .nav-list a,
 .language-picker > summary,
 .language-option,
@@ -1560,8 +1475,7 @@ h3 { text-shadow: none; }
 .garden-top-actions button,
 .garden-journal button,
 .garden-inspect,
-.pet-play-button,
-.full-stack-details > summary { font-size: var(--fs-sm); }
+.pet-play-button { font-size: var(--fs-sm); }
 .eyebrow,
 .section-kicker,
 .privacy-label,
@@ -1591,7 +1505,6 @@ h3 { text-shadow: none; }
 .section-heading { margin-bottom: var(--space-5); }
 .section-heading h2 { margin-bottom: 0; }
 .garden-heading { margin-bottom: var(--space-5); }
-.full-stack-details { margin-top: var(--space-5); }
 
 /* One button behaviour: colour swap plus a 1 px lift on hover, a small press on click. */
 .nav-list a,
@@ -1604,8 +1517,7 @@ h3 { text-shadow: none; }
 .garden-journal button,
 .garden-controls button,
 .garden-inspect,
-.pet-play-button,
-.full-stack-details > summary {
+.pet-play-button {
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, translate 150ms ease-out, scale 120ms ease-out;
 }
 .editorial-link:hover,
@@ -1615,11 +1527,9 @@ h3 { text-shadow: none; }
 .garden-journal button:hover,
 .garden-controls button:hover,
 .garden-inspect:hover,
-.pet-play-button:hover,
-.full-stack-details > summary:hover { translate: 0 -1px; }
+.pet-play-button:hover { translate: 0 -1px; }
 .garden-top-actions button:active,
 .garden-journal button:active,
-.full-stack-details > summary:active,
 .pet-play-button:active { scale: 0.97; }
 .quiet-link:hover { border-color: var(--button-face); background: rgb(165 56 96 / 14%); }
 .footer-home { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.24em; transition: text-decoration-color 150ms ease-out, color 150ms ease-out; }
@@ -1668,8 +1578,7 @@ h3 { text-shadow: none; }
   .garden-journal button:hover,
   .garden-controls button:hover,
   .garden-inspect:hover,
-  .pet-play-button:hover,
-  .full-stack-details > summary:hover { translate: none; }
+  .pet-play-button:hover { translate: none; }
 }
 .hero-subtitle { max-width: 36ch; }
 @media (max-width: 760px) {
@@ -1859,24 +1768,27 @@ h3 { text-shadow: none; }
   background-repeat: no-repeat;
   image-rendering: pixelated;
 }
-/* Hint and status bubble at the top of the map. */
+/* Hint strip docked to the top or bottom map edge (js/garden.js picks the edge away from the cat).
+   Inset on both sides instead of left: 50% + translate, so it uses the full map width and stays one or two lines. */
 .garden-map-message {
   position: absolute;
   z-index: 2;
-  top: 10px;
-  left: 50%;
-  max-width: calc(100% - 24px);
-  margin: 0;
-  padding: 8px 12px;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  width: fit-content;
+  max-width: calc(100% - 12px);
+  margin: 0 auto;
+  padding: 4px 10px;
   border: 2px solid #450920;
-  background: #fff1eb;
+  background: rgb(255 241 235 / 92%);
   color: #450920;
-  font: 700 var(--fs-sm)/1.35 var(--font-mono);
-  box-shadow: 3px 3px 0 #A53860;
+  font: 700 12px/1.35 var(--font-mono);
+  box-shadow: 2px 2px 0 #A53860;
   text-align: center;
-  translate: -50% 0;
   pointer-events: none;
 }
+.garden-map-message.is-bottom { top: auto; bottom: 6px; }
 .garden-map-message[hidden] { display: none; }
 @media (max-width: 1040px) {
   .garden-layout { grid-template-columns: minmax(0, 1fr); }
@@ -1970,10 +1882,8 @@ html[data-theme="night"] .featured-project-card:nth-child(2) .project-number { b
 html[data-theme="night"] .featured-project-card:nth-child(3) .project-number { background: #3a301f; }
 html[data-theme="night"] .featured-project-card h3,
 html[data-theme="night"] .project-description { color: var(--ink); }
-html[data-theme="night"] .project-technology-list li,
-html[data-theme="night"] .stack-item { border-color: rgb(255 165 171 / 30%); background: #2d1420; color: var(--ink); }
-html[data-theme="night"] .stack-category { border-color: rgb(255 165 171 / 28%); background: #26111c; }
-html[data-theme="night"] .stack-category h3 { color: var(--ink); }
+html[data-theme="night"] .project-technology-list li { border-color: rgb(255 165 171 / 30%); background: #2d1420; color: var(--ink); }
+
 html[data-theme="night"] .garden-shell { border-color: rgb(255 165 171 / 45%); background: var(--surface); box-shadow: 6px 6px 0 rgb(0 0 0 / 35%); }
 html[data-theme="night"] .garden-counter,
 html[data-theme="night"] .garden-achievement-count { color: var(--ink); }
@@ -1992,10 +1902,16 @@ html[data-theme="night"] .garden-hint-button { border-color: #FFC1C9; box-shadow
 html[data-theme="night"] .garden-journal { background: #221019; color: var(--ink); border-color: #FFC1C9; box-shadow: 6px 6px 0 #000; }
 html[data-theme="night"] .garden-journal h4,
 html[data-theme="night"] .journal-items li { color: var(--ink); }
-html[data-theme="night"] .full-stack-details > summary { color: #FFF1F2; }
+
 html[data-theme="night"] .privacy-note { border-color: var(--line-strong); }
 html[data-theme="night"] .language-options { background: #2b1420; border-color: #FFA5AB; }
 html[data-theme="night"] .language-option { color: var(--ink); }
+/* At night --cream becomes a dark surface, so text that sat on fixed dark/cream fills needs explicit colours. */
+html[data-theme="night"] .garden-tool-tags li { border: 1px solid rgb(255 165 171 / 35%); background: #3a1a2a; color: var(--ink); }
+html[data-theme="night"] .garden-eyebrow { color: #FFA5AB; }
+html[data-theme="night"] .garden-interaction-hint,
+html[data-theme="night"] .garden-achievement-toast { border-color: #FFC1C9; background: #2b1420; color: var(--ink); }
+html[data-theme="night"] .footer-art :focus-visible { outline-color: #FFF1EB; }
 /* Night garden: deep blue dusk over the map (fireflies are drawn by js/garden.js). */
 html[data-theme="night"] .garden-canvas-frame::after {
   background:
@@ -2184,3 +2100,692 @@ html[data-theme="night"] .footer-top .privacy-note { background: rgb(43 20 32 / 
 }
 /* "about --site" tip under the about response. */
 .terminal-tip { margin-top: 6px; color: #FFA5AB; font-style: italic; }
+
+/* Footer "Throw the ball": a compact control that sits just above the library scene at every width,
+   so it never covers the girl, the cat or the tree. An invisible ::before keeps a 44 px touch target. */
+.footer-art { overflow: visible; margin-top: 44px; margin-bottom: 0; }
+.footer-art .library-backdrop,
+.footer-art .pixel-scene { overflow: hidden; }
+.pet-play-button {
+  position: absolute;
+  top: auto;
+  bottom: calc(100% + 6px);
+  right: clamp(12px, 4vw, 56px);
+  left: auto;
+  min-height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  border-width: 1px;
+  font-size: 12px;
+  transform: none;
+}
+.pet-play-button::before { position: absolute; inset: -7px -2px; content: ""; }
+.pet-play-button .pet-toy-mark { width: 7px; height: 7px; box-shadow: 2px -2px 0 #DA627D; }
+@media (max-width: 760px) {
+  .footer-art { margin-bottom: 0; }
+  .pet-play-button { top: auto; left: auto; right: 12px; transform: none; font-size: 12px; min-height: 30px; padding-inline: 10px; }
+  .pet-play-button::before { content: ""; }
+}
+
+/* ==========================================================================
+   IT views (5 Dec 2026): neofetch card, git log path, roadmap board and the
+   package.json stack. They share one window frame with the console so the
+   page reads as one system: plum code windows for shell output, cream cards
+   for things you can pick up and read.
+   ========================================================================== */
+.code-window {
+  --ink: #FFF1F2;
+  --muted: #FFD3D8;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 165 171 / 54%);
+  border-radius: 8px;
+  background: #380718;
+  box-shadow: 6px 6px 0 rgb(165 56 96 / 15%);
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+.code-window-bar {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 13px;
+  border-bottom: 1px solid rgb(255 165 171 / 22%);
+  background: rgb(255 165 171 / 5%);
+  color: var(--muted);
+}
+.code-window-title {
+  margin: 0;
+  color: var(--muted);
+  font: 700 var(--fs-xs)/1.4 var(--font-mono);
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+.code-window-body {
+  padding: 14px 16px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.code-window :focus-visible { outline-color: #FFA5AB; }
+.code-prompt {
+  margin: 0 0 8px;
+  color: #FFA5AB;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.code-prompt + * { margin-bottom: 14px; }
+
+/* Light variant: the neofetch card in the hero. */
+.code-window--light {
+  --ink: #450920;
+  --muted: #7a2947;
+  border: 2px solid rgb(165 56 96 / 40%);
+  background: rgb(255 241 235 / 62%);
+  box-shadow: 4px 4px 0 rgb(165 56 96 / 14%);
+}
+.code-window--light .code-window-bar { border-bottom-color: rgb(165 56 96 / 22%); background: rgb(255 165 171 / 22%); }
+
+/* neofetch */
+.neofetch { max-width: 560px; margin-top: var(--space-5); }
+.neofetch-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 16px;
+}
+.neofetch-logo {
+  /* A 9×9 pixel sakura blossom drawn with one gradient per row band. */
+  --p: 8px;
+  width: calc(var(--p) * 9);
+  height: calc(var(--p) * 9);
+  background:
+    linear-gradient(#FFF1EB 0 0) calc(var(--p) * 4) calc(var(--p) * 4) / var(--p) var(--p),
+    linear-gradient(#A53860 0 0) calc(var(--p) * 3) calc(var(--p) * 3) / calc(var(--p) * 3) calc(var(--p) * 3),
+    linear-gradient(#FFA5AB 0 0) calc(var(--p) * 3) 0 / calc(var(--p) * 3) calc(var(--p) * 3),
+    linear-gradient(#FFA5AB 0 0) calc(var(--p) * 3) calc(var(--p) * 6) / calc(var(--p) * 3) calc(var(--p) * 3),
+    linear-gradient(#DA627D 0 0) 0 calc(var(--p) * 3) / calc(var(--p) * 3) calc(var(--p) * 3),
+    linear-gradient(#DA627D 0 0) calc(var(--p) * 6) calc(var(--p) * 3) / calc(var(--p) * 3) calc(var(--p) * 3),
+    linear-gradient(#FFC1C6 0 0) var(--p) var(--p) / calc(var(--p) * 2) calc(var(--p) * 2),
+    linear-gradient(#FFC1C6 0 0) calc(var(--p) * 6) var(--p) / calc(var(--p) * 2) calc(var(--p) * 2),
+    linear-gradient(#FFC1C6 0 0) var(--p) calc(var(--p) * 6) / calc(var(--p) * 2) calc(var(--p) * 2),
+    linear-gradient(#FFC1C6 0 0) calc(var(--p) * 6) calc(var(--p) * 6) / calc(var(--p) * 2) calc(var(--p) * 2);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.neofetch-info { min-width: 0; }
+.neofetch-user {
+  margin: 0 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgb(165 56 96 / 45%);
+  color: var(--accent-bright, #A53860);
+  font-weight: 700;
+}
+.neofetch-fields { display: grid; gap: 3px; margin: 0; font-size: 13px; line-height: 1.5; }
+.neofetch-fields div { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 10px; }
+.neofetch-fields dt { color: #A53860; font-weight: 700; }
+.neofetch-fields dt::after { content: ":"; }
+.neofetch-fields dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.neofetch-fields a { color: inherit; text-decoration: underline; text-decoration-color: #DA627D; text-underline-offset: 3px; }
+.neofetch-fields a:hover { color: #A53860; }
+.neofetch-swatches { display: flex; gap: 0; margin-top: 12px; }
+.neofetch-swatches i { width: 22px; height: 12px; }
+.neofetch-swatches i:nth-child(1) { background: #FFA5AB; }
+.neofetch-swatches i:nth-child(2) { background: #DA627D; }
+.neofetch-swatches i:nth-child(3) { background: #A53860; }
+.neofetch-swatches i:nth-child(4) { background: #450920; }
+
+/* Path: git log + roadmap board. */
+.journey-section { padding: var(--section-gap) 0 0; }
+.journey-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.roadmap { min-width: 0; }
+.git-log { padding: 0; margin: 0; list-style: none; }
+.git-commit {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7ch minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0 5px 26px;
+}
+/* The graph: one vertical rail with a square node per commit. */
+.git-commit::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: #DA627D;
+  content: "";
+}
+.git-commit:first-child::before { top: 14px; }
+.git-commit:last-child::before { bottom: calc(100% - 14px); }
+.git-commit::after {
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: #FFA5AB;
+  box-shadow: 0 0 0 2px #380718;
+  content: "";
+}
+.git-commit:has(.git-ref--tag)::after { background: #FFD86B; }
+.git-commit:first-child::after { background: #83B996; }
+.git-hash { color: #E8BE75; font: inherit; }
+.git-commit-body { display: flex; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.git-message { min-width: 0; overflow-wrap: anywhere; }
+.git-ref {
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.git-ref--head { color: #83B996; }
+.git-ref--tag { color: #FFD86B; }
+
+.roadmap-title {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  font-size: var(--fs-lg);
+}
+.roadmap-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.roadmap-column {
+  min-width: 0;
+  padding: 10px;
+  border: 2px dashed rgb(165 56 96 / 40%);
+  border-radius: 7px;
+  background: rgb(255 165 171 / 22%);
+}
+.roadmap-column-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 4px 10px;
+  color: var(--ink);
+  font: 700 var(--fs-sm)/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.roadmap-count {
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #A53860;
+  color: #FFF1F2;
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+.roadmap-cards { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.roadmap-card {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 12px;
+  border: 2px solid rgb(165 56 96 / 40%);
+  border-radius: 7px;
+  background: rgb(255 241 235 / 62%);
+  transition: border-color 180ms ease-out, translate 180ms ease-out, box-shadow 180ms ease-out;
+}
+.roadmap-card:hover {
+  translate: 0 -2px;
+  border-color: var(--accent-bright);
+  box-shadow: 4px 4px 0 rgb(165 56 96 / 14%);
+}
+.roadmap-card-title { color: var(--ink); font-size: var(--fs-md); line-height: 1.35; }
+.roadmap-card-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.roadmap-card-ref { color: #A53860; font: var(--fs-xs)/1.4 var(--font-mono); overflow-wrap: anywhere; }
+.label-chip {
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 700 var(--fs-xs)/1.4 var(--font-mono);
+}
+.label-chip--achievement { border-color: #c9a227; background: #FFE9A8; color: #5a4300; }
+.label-chip--extracurricular { border-color: #9d6fb0; background: #EBD5F3; color: #4b1f5e; }
+.label-chip--plan { border-color: #4f8fb8; background: #D3EAF7; color: #133c57; }
+
+@media (max-width: 760px) {
+  .neofetch { max-width: none; }
+}
+@media (max-width: 420px) {
+  .neofetch-body { grid-template-columns: minmax(0, 1fr); }
+  .neofetch-logo { --p: 6px; }
+  .git-commit { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .code-window-body { padding-inline: 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-card { transition: none; }
+  .roadmap-card:hover { translate: none; }
+}
+
+/* Night: plum windows stay as they are. The neofetch card uses its deep plum look in both themes (owner request, 5 Dec 2026). */
+html[data-theme="night"] .code-window { --ink: #FFF1F2; --muted: #FFD3D8; }
+.code-window--light,
+html[data-theme="night"] .code-window--light {
+  --ink: #FFE3E7;
+  --muted: #F5C6CE;
+  border-color: rgb(255 165 171 / 30%);
+  background: #2b1420;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 35%);
+}
+.code-window--light .code-window-bar,
+html[data-theme="night"] .code-window--light .code-window-bar { border-bottom-color: rgb(255 165 171 / 22%); background: rgb(255 165 171 / 6%); }
+.neofetch-user,
+html[data-theme="night"] .neofetch-user { color: #FFA5AB; border-bottom-color: rgb(255 165 171 / 35%); }
+.neofetch-fields dt,
+html[data-theme="night"] .neofetch-fields dt { color: #FFA5AB; }
+.neofetch-fields a:hover,
+html[data-theme="night"] .neofetch-fields a:hover { color: #FFC1C9; }
+.neofetch-swatches,
+html[data-theme="night"] .neofetch-swatches { outline: 1px solid rgb(255 165 171 / 35%); width: fit-content; }
+html[data-theme="night"] .roadmap-column { border-color: rgb(255 165 171 / 28%); background: #26111c; }
+html[data-theme="night"] .roadmap-card { border-color: rgb(255 165 171 / 30%); background: #2b1420; }
+html[data-theme="night"] .roadmap-card:hover { border-color: #FFA5AB; box-shadow: 4px 4px 0 rgb(0 0 0 / 35%); }
+html[data-theme="night"] .roadmap-card-title,
+html[data-theme="night"] .roadmap-column-title,
+html[data-theme="night"] .roadmap-title { color: var(--ink); }
+html[data-theme="night"] .roadmap-card-note { color: var(--muted); }
+html[data-theme="night"] .roadmap-card-ref { color: #FFA5AB; }
+html[data-theme="night"] .label-chip--achievement { border-color: #c9a227; background: #3a301f; color: #FFE27A; }
+html[data-theme="night"] .label-chip--extracurricular { border-color: #9d6fb0; background: #33213f; color: #E5C7F2; }
+html[data-theme="night"] .label-chip--plan { border-color: #4f8fb8; background: #1d2f3d; color: #BFE3F8; }
+
+/* Hero layout (5 Dec 2026): the name on one line, then the neofetch card (with the two links under it) and
+   the console side by side at the same width and height. The sakura branch sits behind everything and may
+   reach up under the sticky header. */
+.home-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(24px, 3vw, 36px) clamp(20px, 2.6vw, 36px);
+  min-height: 0;
+}
+.home-hero > .hero-copy {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 0;
+}
+.hero-copy h1.pixel-heading,
+.hero-copy h1 { max-width: none; margin: 0; white-space: nowrap; }
+.home-hero > .hero-copy { grid-row: 1; }
+.home-hero > .neofetch { grid-column: 1; grid-row: 2; }
+.home-hero > .terminal-section { grid-column: 2; grid-row: 2 / span 2; }
+.home-hero > .hero-links { position: relative; z-index: 1; grid-column: 1; grid-row: 3; margin: 0; }
+.home-hero > .neofetch,
+.home-hero > .terminal-section { position: relative; z-index: 1; min-width: 0; }
+.home-hero > .neofetch {
+  display: flex;
+  max-width: none;
+  margin: 0;
+  flex-direction: column;
+  animation: rise-in 520ms var(--ease-interface) 80ms both;
+}
+.home-hero > .neofetch .neofetch-body { flex: 1; align-content: center; gap: 24px; padding: 20px 24px; }
+.home-hero > .neofetch .neofetch-logo { --p: 10px; }
+.home-hero > .neofetch .neofetch-fields { gap: 5px; font-size: 14px; }
+.home-hero > .terminal-section { display: flex; flex-direction: column; }
+.home-hero .terminal-window { display: flex; flex: 1; flex-direction: column; }
+.home-hero .terminal-console { display: flex; flex: 1; flex-direction: column; }
+.home-hero .terminal-log { flex: 1 1 0; height: auto; min-height: 300px; }
+.home-hero { padding-block: clamp(36px, 4.4vw, 64px); }
+.hero-branch { top: clamp(-110px, -7vw, -60px); }
+@media (max-width: 760px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy h1.pixel-heading,
+  .hero-copy h1 { white-space: normal; }
+  .home-hero .terminal-log { flex: none; height: 240px; }
+  .home-hero > .neofetch .neofetch-body { padding: 16px; }
+  .home-hero > .neofetch .neofetch-logo { --p: 8px; }
+}
+@media (max-width: 420px) {
+  .home-hero > .neofetch .neofetch-logo { --p: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero > .neofetch { animation: none; }
+}
+
+/* ==========================================================================
+   Mobile pass (5 Dec 2026): one-row header, side-by-side hero buttons, compact
+   neofetch and git log, a swipeable roadmap board and tidier garden actions.
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* Header: brand · theme + language · menu button in one row; the menu opens as a panel below it. */
+  .header-inner { position: relative; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+  .brand { grid-column: 1; grid-row: 1; min-width: 0; }
+  .language-control { grid-column: 2; grid-row: 1; }
+  .primary-menu { grid-column: 3; grid-row: 1; justify-self: end; }
+  .primary-menu > summary {
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+    border: 2px solid var(--accent-deep);
+    border-top-width: 2px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+  .primary-menu > summary > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .primary-menu[open] > summary { border-color: var(--accent-bright); }
+  .primary-nav {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    padding: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: 4px 4px 0 rgb(69 9 32 / 18%);
+  }
+  .nav-list a { font-size: 13px; }
+  .theme-toggle { margin-right: 0; }
+
+  /* Hero: name, then the two links side by side. */
+  .home-hero > .hero-copy { gap: 18px; }
+  .home-hero > .hero-copy,
+  .home-hero > .neofetch,
+  .home-hero > .terminal-section,
+  .home-hero > .hero-links { grid-column: 1; grid-row: auto; }
+  .home-hero > .hero-links { display: flex; width: 100%; flex-direction: row; gap: 10px; }
+  .home-hero > .hero-links .editorial-link,
+  .home-hero > .hero-links .quiet-link { flex: 1 1 0; width: auto; justify-content: center; padding-inline: 10px; gap: 8px; text-align: center; }
+
+  /* Roadmap board: columns side by side and swipeable, like a kanban app, instead of ten stacked cards. */
+  .roadmap-board {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(250px, 84%);
+    grid-auto-flow: column;
+    gap: 12px;
+    padding-bottom: 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #DA627D transparent;
+    scrollbar-width: thin;
+  }
+  .roadmap-column { scroll-snap-align: start; }
+  .roadmap-board:focus-visible { outline-offset: 4px; }
+
+  /* Garden: the journal and reset buttons share one row. */
+  .garden-top-actions { display: flex; width: 100%; flex-wrap: wrap; gap: 8px; }
+  .garden-top-actions button { flex: 1 1 140px; justify-content: center; }
+}
+@media (max-width: 420px) {
+  .brand-name { display: none; }
+  /* neofetch: small logo beside the user line, fields underneath. */
+  .home-hero > .neofetch .neofetch-body { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 12px; }
+  .home-hero > .neofetch .neofetch-info { display: contents; }
+  .home-hero > .neofetch .neofetch-logo { --p: 5px; }
+  .home-hero > .neofetch .neofetch-user { margin: 0; }
+  .home-hero > .neofetch .neofetch-fields,
+  .home-hero > .neofetch .neofetch-swatches { grid-column: 1 / -1; }
+  .home-hero > .neofetch .neofetch-swatches { margin-top: 2px; }
+  .neofetch-fields div { grid-template-columns: 8.5ch minmax(0, 1fr); gap: 8px; }
+  .home-hero > .neofetch .neofetch-fields { font-size: 13px; }
+  /* git log: hash and tag on one line, the message flowing after them. */
+  .git-commit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .git-commit-body { display: contents; }
+  .git-message { flex-basis: 100%; }
+}
+html[data-theme="night"] .primary-menu > summary { border-color: #FFA5AB; }
+html[data-theme="night"] .primary-nav { box-shadow: 4px 4px 0 rgb(0 0 0 / 40%); }
+@media (max-width: 760px) {
+  .roadmap-board { align-items: start; }
+}
+
+/* ==========================================================================
+   Completed subjects, architecture layers and contacts (5 Dec 2026).
+   ========================================================================== */
+/* Completed subjects: a passing test run, one block per semester. Names only. */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.subjects-term { min-width: 0; }
+.subjects-term-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 6px;
+  color: var(--ink);
+  font: 700 var(--fs-xs)/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+.subjects-pass {
+  padding: 0 6px;
+  border-radius: 3px;
+  background: #83B996;
+  color: #14301f;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.subjects-list { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; }
+.subjects-item {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.subjects-item::before {
+  position: absolute;
+  left: 2px;
+  color: #83B996;
+  font-weight: 700;
+  content: "✓";
+}
+.subjects-summary {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgb(255 165 171 / 30%);
+  color: #83B996;
+  font-weight: 700;
+}
+
+/* Architecture layers: the stack as a system diagram. Projects are services that cut through the layers. */
+.architecture {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  margin-top: var(--section-gap, 72px);
+}
+.architecture-title { margin: 0 0 var(--space-3); color: var(--ink); }
+.architecture h3.pixel-heading { font-size: 40px; font-size: round(down, clamp(30px, 3.6vw, 50px), 10px); line-height: 1; }
+.architecture-hint { max-width: 64ch; margin: 0 0 var(--space-4); color: var(--muted); font-size: var(--fs-sm); line-height: 1.6; }
+.architecture-services {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: var(--space-3);
+}
+.architecture-services-label {
+  color: var(--quiet);
+  font: 700 var(--fs-xs)/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.architecture-services-label::after { content: ":"; }
+.architecture-service-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.architecture-service {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--accent-bright);
+  border-radius: 999px;
+  background: rgb(255 241 235 / 55%);
+  color: var(--ink);
+  font: 700 var(--fs-sm)/1.2 var(--font-mono);
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out, translate 160ms ease-out;
+}
+.architecture-service::before { margin-right: 6px; color: var(--accent); content: "◆"; }
+.architecture-service:hover { background: var(--cream); translate: 0 -1px; }
+.architecture-service[aria-pressed="true"] { background: var(--accent-deep); color: #FFF1F2; }
+.architecture-service[aria-pressed="true"]::before { color: #83B996; }
+.architecture-trace {
+  min-height: 1.6em;
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+  font: 700 var(--fs-sm)/1.6 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.architecture-trace::before { color: var(--accent); content: "→ "; }
+.architecture-layers { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; }
+.architecture-layer {
+  --layer: #DA627D;
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 18px;
+  padding: 14px 16px;
+  border: 2px solid rgb(165 56 96 / 40%);
+  border-left: 8px solid var(--layer);
+  border-radius: 7px;
+  background: rgb(255 241 235 / 62%);
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.architecture-layer--frontend { --layer: #FFA5AB; }
+.architecture-layer--backend { --layer: #DA627D; }
+.architecture-layer--data { --layer: #E8BE75; }
+.architecture-layer--devops { --layer: #83B996; }
+.architecture-layer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink);
+  font: 700 var(--fs-md)/1.3 var(--font-mono);
+  text-shadow: none;
+}
+.architecture-layer-index {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-deep);
+  color: #FFF1F2;
+  font-size: var(--fs-xs);
+}
+.architecture-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.architecture-tool {
+  padding: 3px 9px;
+  border: 1px solid rgb(165 56 96 / 45%);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 45%);
+  color: var(--ink);
+  font: var(--fs-xs)/1.5 var(--font-mono);
+  transition: opacity 180ms ease-out, background-color 180ms ease-out;
+}
+/* Connectors between layers: three pipes, lit when the selected service passes through. */
+.architecture-link {
+  height: 26px;
+  margin-left: 60px;
+  background:
+    linear-gradient(rgb(165 56 96 / 45%) 0 0) 20% 0 / 2px 100%,
+    linear-gradient(rgb(165 56 96 / 45%) 0 0) 50% 0 / 2px 100%,
+    linear-gradient(rgb(165 56 96 / 45%) 0 0) 80% 0 / 2px 100%;
+  background-repeat: no-repeat;
+  margin-right: 60px;
+}
+.architecture-link.is-active {
+  background:
+    linear-gradient(#2f7a4b 0 0) 20% 0 / 4px 100%,
+    linear-gradient(#2f7a4b 0 0) 50% 0 / 4px 100%,
+    linear-gradient(#2f7a4b 0 0) 80% 0 / 4px 100%;
+  background-repeat: no-repeat;
+}
+.has-trace .architecture-layer:not(.is-touched) { opacity: 0.55; }
+.has-trace .architecture-tool:not(.is-used) { opacity: 0.4; }
+.architecture-layer.is-touched { border-color: var(--accent-bright); box-shadow: 4px 4px 0 rgb(165 56 96 / 16%); }
+.architecture-tool.is-used { border-color: var(--accent-deep); background: var(--accent-deep); color: #FFF1F2; font-weight: 700; }
+.architecture-learning { margin: var(--space-4) 0 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.6; }
+.architecture-learning-title { color: var(--ink); }
+
+/* Contacts: GitHub and LinkedIn under the stack. */
+.contacts-window { position: relative; z-index: 1; max-width: 760px; margin-top: var(--space-6, 32px); }
+.contacts-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 165 171 / 40%);
+  border-radius: 6px;
+  background: rgb(255 165 171 / 6%);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, translate 160ms ease-out;
+}
+.contact-card:hover { border-color: #FFA5AB; background: rgb(255 165 171 / 14%); translate: 0 -2px; }
+.contact-name { grid-column: 1; color: #FFA5AB; font-weight: 700; font-size: var(--fs-md); }
+.contact-handle { grid-column: 1; color: var(--muted); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.contact-card .icon-arrow { grid-column: 2; grid-row: 1 / span 2; color: #FFA5AB; font-size: 20px; }
+
+@media (max-width: 1040px) {
+  .subjects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .architecture-layer { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .architecture-link { margin-inline: 24px; height: 20px; }
+  .architecture-service { padding-inline: 12px; font-size: 13px; }
+  .contacts-list { grid-template-columns: minmax(0, 1fr); }
+  .contacts-window { max-width: none; }
+}
+@media (max-width: 520px) {
+  .subjects-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .architecture-service,
+  .architecture-layer,
+  .architecture-tool,
+  .contact-card { transition: none; }
+  .architecture-service:hover,
+  .contact-card:hover { translate: none; }
+}
+
+html[data-theme="night"] .architecture-service { border-color: #FFA5AB; background: #2b1420; }
+html[data-theme="night"] .architecture-service:hover { background: #3a1a2a; }
+html[data-theme="night"] .architecture-service[aria-pressed="true"] { background: #FFA5AB; color: #2b1420; }
+html[data-theme="night"] .architecture-service[aria-pressed="true"]::before { color: #2f7a4b; }
+html[data-theme="night"] .architecture-layer { border-color: rgb(255 165 171 / 30%); border-left-color: var(--layer); background: #2b1420; }
+html[data-theme="night"] .architecture-layer.is-touched { border-color: #FFA5AB; border-left-color: var(--layer); box-shadow: 4px 4px 0 rgb(0 0 0 / 35%); }
+html[data-theme="night"] .architecture-layer-index { background: #FFA5AB; color: #2b1420; }
+html[data-theme="night"] .architecture-tool { border-color: rgb(255 165 171 / 35%); background: rgb(255 165 171 / 8%); }
+html[data-theme="night"] .architecture-tool.is-used { border-color: #FFA5AB; background: #FFA5AB; color: #2b1420; }
+html[data-theme="night"] .architecture-link {
+  background:
+    linear-gradient(rgb(255 165 171 / 35%) 0 0) 20% 0 / 2px 100%,
+    linear-gradient(rgb(255 165 171 / 35%) 0 0) 50% 0 / 2px 100%,
+    linear-gradient(rgb(255 165 171 / 35%) 0 0) 80% 0 / 2px 100%;
+  background-repeat: no-repeat;
+}
+html[data-theme="night"] .architecture-link.is-active {
+  background:
+    linear-gradient(#83B996 0 0) 20% 0 / 4px 100%,
+    linear-gradient(#83B996 0 0) 50% 0 / 4px 100%,
+    linear-gradient(#83B996 0 0) 80% 0 / 4px 100%;
+  background-repeat: no-repeat;
+}

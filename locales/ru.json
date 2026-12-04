@@ -23,15 +23,50 @@
   "nav": {
     "home": "Главная",
     "projects": "Проекты",
+    "journey": "Образование",
     "stack": "Стек технологий"
   },
   "home": {
     "eyebrow": "КБТУ · Информационные системы",
     "name": "Salamat Nurila",
     "role": "Студентка информационных систем · SWE",
-    "tagline": "Создаю программное обеспечение и изучаю технологии.",
     "projectsLink": "Посмотреть проекты",
     "githubLink": "GitHub"
+  },
+  "neofetch": {
+    "label": "Краткая сводка профиля",
+    "command": "neofetch",
+    "userHost": "nurila@kbtu",
+    "fields": {
+      "os": {
+        "key": "OS",
+        "value": "КБТУ · Информационные системы"
+      },
+      "host": {
+        "key": "Host",
+        "value": "Алматы, Казахстан"
+      },
+      "uptime": {
+        "key": "Uptime",
+        "value": "3-й курс"
+      },
+      "shell": {
+        "key": "Shell",
+        "value": "Python"
+      },
+      "track": {
+        "key": "Track",
+        "value": "Программная инженерия (SWE)"
+      },
+      "locale": {
+        "key": "Locale",
+        "value": "kk / ru / en"
+      },
+      "packages": {
+        "key": "Packages",
+        "value": "{count} в стеке технологий"
+      }
+    }
   },
   "projects": {
     "eyebrow": "Избранные работы",
@@ -39,6 +74,7 @@
     "description": "Несколько проектов из учебной работы и самостоятельной практики.",
     "items": [
       {
+        "id": "parkinson",
         "title": "Проект анализа голоса при болезни Паркинсона",
         "description": "Учебный проект с использованием FastAPI и SQLAlchemy.",
         "technologies": [
@@ -48,6 +84,7 @@
         ]
       },
       {
+        "id": "mlBatch",
         "title": "Пакетный конвейер прогнозирования ML",
         "description": "Пакетный процесс на scikit-learn и pandas с хранением в SQLite, запланированными запусками и журналированием.",
         "technologies": [
@@ -58,6 +95,7 @@
         ]
       },
       {
+        "id": "stockApi",
         "title": "API прогнозирования цен акций",
         "description": "Изучение прогноза цен закрытия с регрессией Random Forest, FastAPI и Docker.",
         "technologies": [
@@ -68,6 +106,172 @@
       }
     ],
     "projectNumber": "Проект {number}"
+  },
+  "journey": {
+    "eyebrow": "git log --graph",
+    "title": "Образование",
+    "description": "Моя история в виде коммитов: каждое достижение — релизный тег на пути к тому, где я сейчас.",
+    "historyTitle": "~/образование",
+    "boardTitle": "Доска планов",
+    "logCommand": "git log --oneline --graph",
+    "commits": [
+      {
+        "hash": "c3a9f1e",
+        "refs": [
+          "HEAD -> main"
+        ],
+        "message": "3-й курс КБТУ — «Информационные системы», направление программной инженерии"
+      },
+      {
+        "hash": "8d27e4b",
+        "refs": [],
+        "message": "merge: поступила в Казахско-Британский технический университет (КБТУ)"
+      },
+      {
+        "hash": "61b0d93",
+        "refs": [
+          "tag: v1.2"
+        ],
+        "message": "IELTS 6.5 — английский подтверждён сертификатом"
+      },
+      {
+        "hash": "4ac72f1",
+        "refs": [
+          "tag: v1.1"
+        ],
+        "message": "ЕНТ 135 — Единое национальное тестирование сдано"
+      },
+      {
+        "hash": "0e5b8c6",
+        "refs": [
+          "tag: v1.0"
+        ],
+        "message": "Призовые места на олимпиадах по математике, физике и химии"
+      },
+      {
+        "hash": "2c91d07",
+        "refs": [],
+        "message": "init: Актюбинская средняя общеобразовательная школа № 61"
+      }
+    ],
+    "columns": [
+      {
+        "id": "achievement",
+        "title": "Готово",
+        "label": "достижение",
+        "cards": [
+          {
+            "title": "Призы олимпиад",
+            "note": "Призовые места на олимпиадах по математике, физике и химии.",
+            "ref": "tag v1.0"
+          },
+          {
+            "title": "ЕНТ · 135",
+            "note": "Единое национальное тестирование: 135 баллов.",
+            "ref": "tag v1.1"
+          },
+          {
+            "title": "IELTS · 6.5",
+            "note": "Английский язык: сертификат IELTS, балл 6.5.",
+            "ref": "tag v1.2"
+          }
+        ]
+      },
+      {
+        "id": "extracurricular",
+        "title": "В работе",
+        "label": "внеучебное",
+        "cards": [
+          {
+            "title": "Французский",
+            "note": "Учу французский — четвёртый язык после казахского, русского и английского.",
+            "ref": ""
+          },
+          {
+            "title": "Хакатоны",
+            "note": "Превращаю идеи в работающие прототипы, пока тикает дедлайн.",
+            "ref": ""
+          },
+          {
+            "title": "Академические соревнования",
+            "note": "Участвую в академических конкурсах, чтобы держать мышление в тонусе.",
+            "ref": ""
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "Бэклог",
+        "label": "план",
+        "cards": [
+          {
+            "title": "Стажировки → карьера",
+            "note": "Получить стажировки и выстроить профессиональную карьеру в IT.",
+            "ref": "branch feature/internships"
+          },
+          {
+            "title": "Магистратура за рубежом",
+            "note": "Продолжить обучение в магистратуре за границей.",
+            "ref": "branch feature/masters-abroad"
+          },
+          {
+            "title": "Профессиональные связи",
+            "note": "Собрать круг людей, у которых можно учиться и с которыми интересно создавать.",
+            "ref": "branch feature/networking"
+          }
+        ]
+      }
+    ],
+    "subjects": {
+      "title": "пройденные предметы",
+      "command": "npm test -- completed-subjects",
+      "pass": "PASS",
+      "summary": "Пройдено предметов: {count}",
+      "terms": [
+        {
+          "term": "2024–2025 · осень",
+          "subjects": [
+            "Иностранный язык: английский (высокий уровень, C1)",
+            "Информационно-коммуникационные технологии",
+            "История Казахстана",
+            "Исчисление 1",
+            "Линейная алгебра для инженеров",
+            "Принципы программирования I"
+          ]
+        },
+        {
+          "term": "2024–2025 · весна",
+          "subjects": [
+            "Дискретные структуры",
+            "Иностранный язык: английский (высокий уровень, C1)",
+            "Исчисление 2",
+            "Модуль социально-политических знаний (политология, социология, культурология, психология)",
+            "Принципы программирования II"
+          ]
+        },
+        {
+          "term": "2025–2026 · осень",
+          "subjects": [
+            "Алгоритмы и структуры данных",
+            "Архитектура компьютерных систем",
+            "Базы данных",
+            "Русский язык",
+            "Статистика"
+          ]
+        },
+        {
+          "term": "2025–2026 · весна",
+          "subjects": [
+            "Web-разработка",
+            "ИТ-инфраструктура и компьютерные сети",
+            "Машинное обучение",
+            "Объектно-ориентированное программирование и дизайн",
+            "Профессиональный казахский язык (C2)",
+            "Физическая культура"
+          ]
+        }
+      ]
+    }
   },
   "terminal": {
     "eyebrow": "Интерактивное портфолио",
@@ -141,100 +345,162 @@
   "stack": {
     "eyebrow": "Инструменты и практика",
     "title": "Изучите мой стек технологий",
-    "catalogLabel": "Категории технологий",
-    "categories": [
-      {
-        "title": "Языки программирования",
-        "tools": [
-          "Python",
-          "Java 17",
-          "JavaScript",
-          "TypeScript",
-          "HTML",
-          "CSS",
-          "PHP"
-        ]
-      },
-      {
-        "title": "Бэкенд и API",
-        "tools": [
-          "FastAPI",
-          "SQLAlchemy",
-          "Flask",
-          "Django",
-          "Django REST Framework"
-        ]
-      },
-      {
-        "title": "Фронтенд и сайты",
-        "tools": [
-          "Angular",
-          "React",
-          "Vite",
-          "Tailwind CSS",
-          "Vitest",
-          "WordPress",
-          "Собственные темы WordPress",
-          "Elementor",
-          "Чистые HTML/CSS/JS"
-        ]
-      },
-      {
-        "title": "Данные и машинное обучение",
-        "tools": [
-          "pandas",
-          "NumPy",
-          "scikit-learn",
-          "Logistic Regression",
-          "Random Forest",
-          "SVM",
-          "Gradient Boosting",
-          "Hugging Face Transformers"
-        ]
-      },
-      {
-        "title": "API языковых моделей",
-        "tools": [
-          "Anthropic",
-          "Gemini",
-          "Groq",
-          "Llama 3.3 70B"
-        ]
-      },
-      {
-        "title": "Базы данных",
-        "tools": [
-          "PostgreSQL",
-          "SQLite"
-        ]
-      },
-      {
-        "title": "DevOps и инструменты",
-        "tools": [
-          "Docker",
-          "Docker Compose",
-          "Git",
-          "GitHub"
-        ]
-      },
-      {
-        "title": "ИИ и инструменты развёртывания",
-        "tools": [
-          "Bolt",
-          "Vercel"
-        ]
-      },
-      {
-        "title": "Основы и обучение",
-        "tools": [
-          "Основы сетевых технологий",
-          "LeetCode",
-          "Алгоритмические паттерны",
-          "Flutter"
-        ]
-      }
-    ],
-    "fullCatalog": "Весь стек по категориям"
+    "architecture": {
+      "heading": "Стек технологий",
+      "hint": "Четыре слоя — одна система. Выберите сервис, чтобы проследить, какие инструменты он использует в каждом слое.",
+      "servicesLabel": "сервисы",
+      "clear": "Сбросить выбор",
+      "idle": "Сервис не выбран: показаны все слои.",
+      "trace": "{service} → {layers}",
+      "siteName": "Этот сайт",
+      "layers": [
+        {
+          "id": "frontend",
+          "title": "Фронтенд",
+          "tools": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "TypeScript",
+            "Angular",
+            "React",
+            "Tailwind CSS",
+            "Чистые HTML/CSS/JS",
+            "WordPress",
+            "Собственные темы WordPress",
+            "Elementor",
+            "Vite",
+            "Vitest"
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Бэкенд",
+          "tools": [
+            "Python",
+            "Java 17",
+            "PHP",
+            "FastAPI",
+            "SQLAlchemy",
+            "Flask",
+            "Django",
+            "Django REST Framework"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Данные и ML",
+          "tools": [
+            "pandas",
+            "NumPy",
+            "scikit-learn",
+            "Logistic Regression",
+            "Random Forest",
+            "SVM",
+            "Gradient Boosting",
+            "Hugging Face Transformers",
+            "Anthropic",
+            "Gemini",
+            "Groq",
+            "Llama 3.3 70B",
+            "PostgreSQL",
+            "SQLite"
+          ]
+        },
+        {
+          "id": "devops",
+          "title": "DevOps",
+          "tools": [
+            "Docker",
+            "Docker Compose",
+            "Git",
+            "GitHub",
+            "Vercel",
+            "Bolt"
+          ]
+        }
+      ],
+      "learningTitle": "Изучаю дальше",
+      "learning": [
+        "Основы сетевых технологий",
+        "LeetCode",
+        "Алгоритмические паттерны",
+        "Flutter"
+      ],
+      "services": [
+        {
+          "project": "parkinson",
+          "tools": [
+            "Python",
+            "FastAPI",
+            "SQLAlchemy"
+          ]
+        },
+        {
+          "project": "mlBatch",
+          "tools": [
+            "Python",
+            "pandas",
+            "scikit-learn",
+            "SQLite"
+          ]
+        },
+        {
+          "project": "stockApi",
+          "tools": [
+            "Python",
+            "FastAPI",
+            "Random Forest",
+            "Docker"
+          ]
+        },
+        {
+          "project": "telegram",
+          "tools": [
+            "Python",
+            "Anthropic",
+            "Gemini",
+            "Groq",
+            "Llama 3.3 70B"
+          ]
+        },
+        {
+          "project": "summarizer",
+          "tools": [
+            "Flask",
+            "Hugging Face Transformers"
+          ]
+        },
+        {
+          "project": "smartCampus",
+          "tools": [
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Vitest",
+            "Bolt"
+          ]
+        },
+        {
+          "project": "expenseTracker",
+          "tools": [
+            "Python"
+          ]
+        },
+        {
+          "project": "oopFinal",
+          "tools": [
+            "Java 17"
+          ]
+        },
+        {
+          "project": "site",
+          "tools": [
+            "Чистые HTML/CSS/JS"
+          ]
+        }
+      ]
+    }
   },
   "footer": {
     "home": "Наверх",
@@ -253,7 +519,9 @@
   },
   "contact": {
     "linkedinLabel": "Открыть профиль LinkedIn в новой вкладке",
-    "githubLabel": "Открыть профиль GitHub в новой вкладке"
+    "githubLabel": "Открыть профиль GitHub в новой вкладке",
+    "title": "Контакты",
+    "command": "open --profiles"
   },
   "privacy": {
     "label": "Конфиденциальность",
@@ -411,12 +679,6 @@
       },
       "smartCampus": {
         "name": "Smart Campus Room Checker"
-      },
-      "onlineurok": {
-        "name": "Посадочная страница onlineurok.kz"
-      },
-      "effy": {
-        "name": "Тема WordPress для effy.kz"
       },
       "expenseTracker": {
         "name": "Трекер расходов"

@@ -2,7 +2,7 @@
 
 **Project:** KBTU Information Systems personal portfolio, TSIS #01
 **Prepared:** 1 December 2026, Asia/Almaty
-**Implementation status reviewed:** 4 December 2026
+**Implementation status reviewed:** 5 December 2026
 **Owner:** Student portfolio owner, Salamat Nurila in the supplied resume
 **Status:** Privacy-conscious single-page local implementation exists; content-owner, provider and public-host verification remain open.
 
@@ -13,6 +13,8 @@ This assessment uses the student's request, the supplied resume, [requirements.m
 The current product is a single-page static HTML/CSS/JavaScript portfolio with local JSON localization and a canvas garden. It has no visitor account, backend, database, contact form, analytics script, tracking widget or private gallery. Garden position, discoveries, journal entries and exploration achievements exist only in page memory and reset on reload/navigation; the game sends no data and saves no progress. The reset button asks before clearing progress. These achievements describe what the visitor explored, not the student's qualifications. Public contact uses the two supplied profile links, revealed only when a visitor enters the local `contact` command; there is no static footer contact panel. LinkedIn is the preferred contact route and GitHub is for viewing work. The implementation optionally stores only the selected locale in browser `localStorage` and updates the current URL's `?lang=` value. It never stores garden discoveries or player coordinates. The footer has original falling snow over its locally licensed library background; snow piles were removed. The interaction is user-triggered and does not collect or persist play data. The site does not capture UTM/yclid values or set tracking cookies.
 
 The existing baseline excludes grades and private documents. GPA is therefore Private. This plan conservatively also classifies the supplied IELTS and UNT numeric results as Private; it does not deny the student's reported achievements. The inventory records the latest student GPA while noting that the resume differs, without selecting either GPA for publication. No transcript or certificate is requested or published. A different publication policy would need an explicit revision recorded before release.
+
+**Revision, 5 December 2026:** the student explicitly approved publishing the IELTS 6.5 and UNT 135 results as achievements. They are shown only in the Education section (git tags and the roadmap board). GPA, transcripts and certificates remain Private and unpublished. The same day the student supplied transcript screenshots for a completed-subjects list: only subject names and semesters are published; grades, GPA, course codes, credits and the student ID on the transcript stay Private, and the screenshots are not stored in the repository.
 
 Personal email from the resume is not reproduced in these documents or selected for public display. The original resume PDF is not a public download. The Telegram project's business-specific name and confidential source material are omitted. The console includes a neutral Parkinson's-project description based on the student's supplied FastAPI/SQLAlchemy context; it does not link to a repository or publish health/voice data. Contribution and collaboration confirmation remains necessary before adding a public project link or stronger ownership claim.
 
@@ -52,7 +54,7 @@ GitHub supports two-factor authentication and recommends an authenticator-app ap
 
 ## 4. Safe professional contact recommendation
 
-Use the supplied [LinkedIn profile](https://www.linkedin.com/in/nurila-salamat-277689340/) via the console `contact` command as the primary professional contact destination with the translated label in CNT-26. It avoids adding a public email address, phone number or contact-data collection to the portfolio. The student should review profile visibility and invitation/message settings and confirm that the intended free connection flow is usable. Messaging access depends on connection status and settings; unrestricted free messages are not guaranteed, and no paid upgrade is proposed. [LinkedIn: Send messages](https://www.linkedin.com/help/linkedin/answer/a554575), [LinkedIn: Manage who can contact you](https://www.linkedin.com/help/linkedin/answer/a540782/manage-who-can-contact-you-on-linkedin?lang=en).
+Use the supplied [LinkedIn profile](https://www.linkedin.com/in/nurila-salamat-277689340/) via the Contacts window under the stack and the console `contact` command as the primary professional contact destination with the translated label in CNT-26. It avoids adding a public email address, phone number or contact-data collection to the portfolio. The student should review profile visibility and invitation/message settings and confirm that the intended free connection flow is usable. Messaging access depends on connection status and settings; unrestricted free messages are not guaranteed, and no paid upgrade is proposed. [LinkedIn: Send messages](https://www.linkedin.com/help/linkedin/answer/a554575), [LinkedIn: Manage who can contact you](https://www.linkedin.com/help/linkedin/answer/a540782/manage-who-can-contact-you-on-linkedin?lang=en).
 
 Use the supplied [GitHub profile](https://github.com/SNurila) for reviewing work. Public issues and comments are unsuitable for private contact details. If a direct email route is later needed, the student can choose a separate professional mailbox/alias; no email address or new social account is invented here. Keep the personal email found in the resume out of the release.
 
@@ -65,7 +67,7 @@ The current privacy note in `locales/en.json`, `locales/ru.json` and `locales/kk
 Do not add blanket claims such as “no one processes visitor data,” “no cookies,” “100% secure,” a made-up retention period, or a legal-compliance certification. If the design later adds analytics, a form, an embed or another provider, revise the plan and statement to describe the actual processing before publishing that change.
 
 1. Match each proposed content item to its source and classification. Resolve factual conflicts with the student; use the latest supplied fact only within its approved disclosure scope.
-2. Confirm personal wording and all three translations. The school name is supplied; only its exact official localized spelling needs confirmation. Obtain missing activity facts and current future plans.
+2. Confirm personal wording and all three translations. The school name is supplied; only its exact official localized spelling needs confirmation. Activity facts and future plans were supplied on 5 December 2026.
 3. Review the asset register and project contribution/permission dependencies. Keep unknown rights and third-party private information out of the release.
 4. Build a public selection containing only approved Public content. Private/Omitted rows and editorial instructions never enter website JSON or downloads.
 5. Review public source/evidence copies and deployment files separately. Sanitize private values from documentation before public GitHub/submission sharing; do not upload the raw resume or local working files.
@@ -79,7 +81,7 @@ If someone requests a correction or removal through the selected professional ro
 | --- | --- | --- |
 | Personal facts and public wording | Source-based inventory and local public pages prepared; student publication review remains pending | Content IDs, reviewer/date, corrections and final classification |
 | Three-language consistency | Three JSON locales and technical parity checks exist; human review remains pending | Reviewer/date, terminology corrections and final approval for each locale |
-| Project contribution and source privacy | Four project summaries appear locally; source links and contribution/permission claims have not been audited | Public-link result, contribution statement and permission reference where needed |
+| Project contribution and source privacy | Three featured project summaries, five console summaries and eight project names (garden shed and stack services) appear locally; the onlineurok.kz and effy.kz entries were removed on 5 Dec 2026. Source links and contribution/permission claims have not been audited | Public-link result, contribution statement and permission reference where needed |
 | Account protection | Recommendations documented; no account settings changed or verified | Student confirmation of controls, with no credentials or recovery codes |
 | Hosting/privacy behavior | Local implementation and footer wording exist; garden state is memory-only; no public deployment is recorded | Observed requests/storage, provider policy review and final statement |
 | Teacher feedback and third-party consent | No feedback or consent evidence supplied | Actual feedback/consent only when received; private records kept outside public artifacts |

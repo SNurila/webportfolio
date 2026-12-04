@@ -41,12 +41,17 @@ test("all three locale files provide matching translations for the single page",
   for (const locale of localeCodes) {
     assert.equal(sameShape(locales[locale], baseline), true, `${locale} locale schema differs from English`);
     assert.equal(validateLocaleMessages(locales[locale], requiredPathsFromHtml(html), baseline), true, `${locale} has missing page messages`);
-    assert.equal(locales[locale].stack.categories.length, 9, `${locale} stack catalog should omit the CRM category`);
-    for (const category of locales[locale].stack.categories) {
-      assert.ok(category.title.trim());
-      assert.equal(Object.hasOwn(category, "description"), false, `${locale} stack cards should contain skill names only`);
-      assert.ok(category.tools.length > 0);
-      assert.ok(category.tools.every((tool) => typeof tool === "string" && tool.trim()));
+    const { layers, services } = locales[locale].stack.architecture;
+    assert.deepEqual(layers.map((layer) => layer.id), ["frontend", "backend", "data", "devops"]);
+    const tools = new Set(layers.flatMap((layer) => layer.tools));
+    for (const layer of layers) {
+      assert.ok(layer.title.trim());
+      assert.ok(layer.tools.length > 0);
+      assert.ok(layer.tools.every((tool) => typeof tool === "string" && tool.trim()));
+    }
+    for (const service of services) {
+      assert.ok(service.project === "site" || locales[locale].garden.projects[service.project], `${locale} service ${service.project} has no project`);
+      assert.ok(service.tools.every((tool) => tools.has(tool)), `${locale} service ${service.project} uses a tool outside the layers`);
     }
   }
 });
@@ -58,7 +63,7 @@ test("the pixel garden map, technologies, projects and locale keys stay in sync"
   const technologies = stackMap.objects.filter((item) => item.type === "technology");
   assert.equal(technologies.length, 20);
   assert.equal(new Set(technologies.map((item) => item.id)).size, 20);
-  assert.equal(stackMap.projects.length, 10);
+  assert.equal(stackMap.projects.length, 8);
   const technologyIds = new Set(technologies.map((item) => item.id));
   const zoneIds = new Set(stackMap.zones.map((zone) => zone.id));
   assert.ok(technologyIds.has("java"));
@@ -211,10 +216,10 @@ test("student-supplied public education, subjects, projects, stack and hobbies a
     }
     assert.equal(locales[locale].terminal.responses.courses.length, 6);
     assert.equal(locales[locale].terminal.responses.projects.length, 5);
-    assert.equal(locales[locale].stack.categories.length, 9);
+    const architecture = locales[locale].stack.architecture;
+    assert.equal(architecture.layers.flatMap((layer) => layer.tools).length + architecture.learning.length, 45);
     assert.ok(locales[locale].terminal.responses.education.length > 20);
     assert.ok(locales[locale].terminal.responses.hobbies.length > 20);
-    assert.ok(!locales[locale].stack.categories[0].tools.includes("amo_webhook.php"));
     assert.match(locales[locale].terminal.responses.about, /Almaty|Алматы/);
     assert.match(locales[locale].terminal.responses.about, /Kazakh|казах|қазақ/i);
   }
@@ -223,16 +228,16 @@ test("student-supplied public education, subjects, projects, stack and hobbies a
     assert.ok(englishContent.includes(token), `stack catalog is missing ${token}`);
   }
   for (const locale of localeCodes) {
-    const stack = JSON.stringify(locales[locale].stack.categories);
+    const stack = JSON.stringify(locales[locale].stack.architecture);
     assert.doesNotMatch(stack, /Plesk|hoster\.kz|unittest/i);
     assert.match(stack, /Vercel/);
   }
-  assert.match(html, /id="stack-grid"/);
+  assert.match(html, /id="stack-layers"/);
   assert.match(html, /id="interactive-console"/);
   assert.doesNotMatch(html, /data-command="stack"|data-i18n="terminal\.commandStack"/);
-  assert.doesNotMatch(JSON.stringify(locales.en.stack.categories[0]), /amo_webhook\.php/);
+  assert.doesNotMatch(JSON.stringify(locales.en.stack.architecture), /amo_webhook\.php/);
   for (const locale of localeCodes) {
-    assert.doesNotMatch(JSON.stringify(locales[locale].stack.categories), /CRM|amoCRM|Yandex Metrica|Google Tag Manager|yclid/i);
+    assert.doesNotMatch(JSON.stringify(locales[locale].stack.architecture), /CRM|amoCRM|Yandex Metrica|Google Tag Manager|yclid/i);
   }
   assert.doesNotMatch(JSON.stringify(stackMap.projects), /CRM|amoCRM/i);
 });
@@ -393,7 +398,8 @@ test("runtime files exclude private academic results and do not implement tracki
     html, styles, mainSource, i18nSource, gardenSource, await read("data/stack.json"),
     await read("locales/en.json"), await read("locales/ru.json"), await read("locales/kk.json")
   ].join("\n");
-  assert.doesNotMatch(runtime, /\b(?:IELTS|UNT|GPA)\b/i);
+  // The owner approved publishing IELTS 6.5 and UNT 135 on 5 Dec 2026; GPA and other records stay private.
+  assert.doesNotMatch(runtime, /\bGPA\b/i);
   assert.doesNotMatch(runtime, /mailto:|type="email"/i);
   assert.doesNotMatch(runtime, /document\.cookie|gtag\s*\(|googletagmanager\.com|mc\.yandex|yclid=|utm_[a-z]+\s*=/i);
   assert.doesNotMatch(runtime, /type="password"|api[_-]?key\s*[:=]/i);
@@ -573,4 +579,49 @@ test("404 page is a standalone, translated, non-indexed lost-garden page", async
     assert.ok(keys.includes(key), `missing notFound.${key}`);
   }
   assert.match(await read("css/not-found.css"), /prefers-reduced-motion: reduce/);
+});
+
+test("education shows commits, achievement tags, completed subjects and a roadmap board, and the stack is a layered system, in every locale", async () => {
+  const sectionsSource = await read("js/portfolio-sections.js");
+  assert.match(html, /<section class="journey-section" id="journey"/);
+  assert.match(html, /href="#journey"[^>]*data-i18n="nav\.journey"/);
+  for (const id of ["git-log", "subjects-grid", "subjects-summary", "roadmap-board", "stack-layers", "architecture-layers", "architecture-service-list", "contacts", "neofetch-packages"]) {
+    assert.match(html, new RegExp(`id="${id}"`), `missing #${id}`);
+  }
+  assert.doesNotMatch(html, /full-stack-details|id="stack-grid"|stack-manifest|git-branches|skill-detail|skill-tree|stack-roadmap/);
+  assert.match(html, /href="#journey"[^>]*>Education</);
+  assert.doesNotMatch(sectionsSource, /innerHTML|\beval\s*\(|new Function|localStorage|sessionStorage/);
+  assert.match(mainSource, /renderArchitecture/);
+  assert.match(mainSource, /renderSubjects/);
+  // Contacts: only the two public profiles, opened safely in a new tab.
+  const contacts = html.slice(html.indexOf('id="contacts"'), html.indexOf("</section>", html.indexOf('id="contacts"')));
+  assert.equal((contacts.match(/class="contact-card"/g) ?? []).length, 2);
+  for (const link of contacts.match(/<a [^>]*>/g)) assert.match(link, /target="_blank" rel="noopener noreferrer"/);
+  assert.doesNotMatch(contacts, /mailto:|tel:/);
+  for (const locale of localeCodes) {
+    const { journey } = locales[locale];
+    assert.equal(journey.commits.length, 6);
+    assert.deepEqual(journey.commits.map((commit) => commit.refs.join()), locales.en.journey.commits.map((commit) => commit.refs.join()));
+    assert.equal(Object.hasOwn(journey, "branches"), false);
+    assert.deepEqual(journey.columns.map((column) => column.id), ["achievement", "extracurricular", "plan"]);
+    assert.deepEqual(journey.columns.map((column) => column.cards.length), [3, 3, 3]);
+    const achievements = JSON.stringify(journey.columns[0]);
+    assert.match(achievements, /IELTS · 6\.5/);
+    assert.match(achievements, /135/);
+    // Scores appear only in the path, never in the console or the stack.
+    const elsewhere = JSON.stringify({ ...locales[locale], journey: null });
+    assert.doesNotMatch(elsewhere, /IELTS|\bUNT\b|ЕНТ|ҰБТ/);
+    assert.match(locales[locale].neofetch.fields.packages.value, /\{count\}/);
+    // Completed subjects: names only, no codes, credits or grades.
+    assert.deepEqual(journey.subjects.terms.map((term) => term.subjects.length), [6, 5, 5, 6]);
+    assert.match(journey.subjects.summary, /\{count\}/);
+    assert.doesNotMatch(JSON.stringify(journey.subjects), /\b[A-Z]{3,4}\s?\d{3,4}\b|\bGPA\b|\b[A-F][+-]?\s*\(|\b\d{2,3}(?:\.\d+)?\s*%|credits?|кредит/i);
+  }
+  const englishLayers = locales.en.stack.architecture.layers.map((layer) => layer.tools.length);
+  const englishServices = locales.en.stack.architecture.services.map((service) => `${service.project}:${service.tools.length}`);
+  for (const locale of localeCodes) {
+    assert.deepEqual(locales[locale].stack.architecture.layers.map((layer) => layer.tools.length), englishLayers, `${locale} layers differ`);
+    assert.deepEqual(locales[locale].stack.architecture.services.map((service) => `${service.project}:${service.tools.length}`), englishServices, `${locale} services differ`);
+  }
+  assert.deepEqual(locales.en.projects.items.map((item) => item.id), ["parkinson", "mlBatch", "stockApi"]);
 });

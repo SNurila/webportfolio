@@ -2,14 +2,14 @@
 
 ## Scope and current state
 
-This is a single-page static portfolio for a KBTU Information Systems student. Keep it deployable to Vercel as a static site with semantic HTML5, CSS3, vanilla JavaScript and local JSON translations. Use the Vercel Hobby plan only for personal, non-commercial use and do not enable paid features. The page contains a home introduction, local fixed-command console, interactive pixel garden for 20 technologies, semantic garden text alternative, full categorized stack, local contact command, privacy statement and a viewport-wide pixel-art footer with falling snow. The visual system uses #FFA5AB, #DA627D, #A53860 and #450920 with sharp system monospace typography and outlined panels. The garden is drawn from original canvas rectangles and local JSON; it uses no borrowed game art or sounds. The footer foreground is original art; its library background has a separate license record. Snow falls over the footer scene. On 4 December 2026 the owner asked for snow to accumulate: a thin snow layer builds up on the floor and on the Christmas tree while the footer is on screen (static under reduced motion); do not add separate snow-pile drifts.
+This is a single-page static portfolio for a KBTU Information Systems student. Keep it deployable to Vercel as a static site with semantic HTML5, CSS3, vanilla JavaScript and local JSON translations. Use the Vercel Hobby plan only for personal, non-commercial use and do not enable paid features. The page contains a home introduction with a `neofetch` profile card, local fixed-command console, featured projects, an Education section (a `git log` of the education path with achievements as release tags, a completed-subjects test run listing subject names per semester, plus a Done / In progress / Backlog roadmap board of achievements, extracurricular activities and future plans), interactive pixel garden for 20 technologies, semantic garden text alternative, a pixel "Tech stack" heading over the full 45-tool stack drawn as an architecture diagram (Frontend / Backend / Data & ML / DevOps layers plus a "learning next" line; the student's projects are services, and selecting one highlights its tools and the connections between the layers it touches), a Contacts window with the GitHub and LinkedIn profile links under the stack (requested 5 December 2026), local contact command, privacy statement and a viewport-wide pixel-art footer with falling snow. The visual system uses #FFA5AB, #DA627D, #A53860 and #450920 with sharp system monospace typography and outlined panels. The garden is drawn from original canvas rectangles and local JSON; it uses no borrowed game art or sounds. The footer foreground is original art; its library background has a separate license record. Snow falls over the footer scene. On 4 December 2026 the owner asked for snow to accumulate: a thin snow layer builds up on the floor and on the Christmas tree while the footer is on screen (static under reduced motion); do not add separate snow-pile drifts.
 
 The owner explicitly changed the site structure to one page. Do not restore the Projects, Learning, About or Education HTML routes; expose those details through the console instead. Do not add a cube, 3D/WebGL interaction, backend, login, database, visitor analytics/tracking, paid API, framework, package dependency or build requirement. Technology references to analytics, CRM integrations or cookie capture describe student-provided work context only; never implement those integrations on this portfolio. Vercel deployment is not recorded as complete. The original TSIS brief specifies InfinityFree, so document that Vercel is a student-requested host change and instructor acceptance must be confirmed before submission.
 
 ## Content and privacy rules
 
 - Publish only facts supplied by the student. Do not infer proficiency levels, dates, awards, experience, outcomes, career commitments or third-party consent.
-- Never put academic scores, student IDs, personal email, home address, phone, credentials, transcript details or unreviewed documents in website files, public commits, reports or screenshots.
+- On 5 December 2026 the owner approved publishing two results: IELTS 6.5 and UNT 135 (ЕНТ/ҰБТ). They appear only in the Education section. The owner also supplied completed subject names from the transcript on 5 December 2026: publish subject names only, never grades, GPA, course codes or credits. Never put any other academic score (including GPA), student IDs, personal email, home address, phone, credentials, transcript details or unreviewed documents in website files, public commits, reports or screenshots.
 - Do not publish information about another person or any source data from health-related projects.
 - Keep unresolved personal details in ignored local `docs/private-todos.md`. Keep `docs/content-inventory.md` local and out of Git/deployment. A hidden UI element is not private.
 - Use original assets or assets whose source and license/permission are recorded in `docs/asset-licenses.md`. Ordinary external links are not permission to copy content.
@@ -22,7 +22,7 @@ The owner explicitly changed the site structure to one page. Do not restore the 
 - Use lowercase filenames, UTF-8 and relative internal paths.
 - Use semantic landmarks, one `h1`, ordered headings, descriptive links, keyboard-visible focus and controls with at least 44 px target size where practical.
 - Keep styles in `css/styles.css`, behavior in focused ES modules under `js/`, and all interface copy in all three locale files.
-- Keep localized console content and stack categories separate from presentation in `locales/*.json`. Keep the garden map/project relationships in `data/stack.json` and its translated copy in the matching locale files.
+- Keep localized console content, Education content and the stack architecture (layers and services) separate from presentation in `locales/*.json`. Keep the garden map/project relationships in `data/stack.json` and its translated copy in the matching locale files.
 - Build translated content with DOM APIs and `textContent`; do not inject locale data through `innerHTML`.
 - Validate all locale structures before switching. If a locale is missing or incomplete, keep the last complete language active.
 - Store only the selected locale (`portfolio.locale`) in `localStorage`. Keep garden discoveries in memory only; do not persist progress. Guard storage access and keep navigation usable if storage is disabled.
@@ -36,6 +36,7 @@ The owner explicitly changed the site structure to one page. Do not restore the 
 python3 -m http.server 8000
 npm test
 node --check js/main.js
+node --check js/portfolio-sections.js
 node --check js/i18n.js
 node --check js/garden.js
 ```

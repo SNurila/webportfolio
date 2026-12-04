@@ -2,6 +2,7 @@ import { getActiveMessages, getMessage, initializeI18n, setLanguage } from "./i1
 import { initializeGarden } from "./garden.js";
 import { initializePetAnimation } from "./pet-animation.js";
 import { initializePixelHeadings } from "./pixel-title.js";
+import { renderArchitecture, renderGitLog, renderRoadmap, renderSubjects } from "./portfolio-sections.js";
 import { initializeSakura } from "./sakura.js";
 import { initializeTheme } from "./theme.js";
 import { HIDDEN_COMMANDS, TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "./terminal.js";
@@ -13,7 +14,7 @@ const terminalLog = document.querySelector("#terminal-log");
 const terminalInput = document.querySelector("#terminal-input");
 const terminalWindow = document.querySelector(".terminal-window");
 const terminalFeedback = document.querySelector("#terminal-feedback");
-const stackGrid = document.querySelector("#stack-grid");
+const neofetchPackages = document.querySelector("#neofetch-packages");
 const featuredProjectGrid = document.querySelector("#featured-project-grid");
 const petScene = document.querySelector("#pixel-scene");
 const petPlayButton = document.querySelector("#pet-play-button");
@@ -63,42 +64,21 @@ function activeCopy(path) {
   return getMessage(getActiveMessages(), path);
 }
 
-function renderStack() {
-  if (!stackGrid) return;
-  const categories = activeCopy("stack.categories");
-  if (!Array.isArray(categories)) return;
-
-  const fragment = document.createDocumentFragment();
-  categories.forEach((category) => {
-    if (!category || typeof category.title !== "string" || !Array.isArray(category.tools)) return;
-
-    const card = document.createElement("article");
-    card.className = "stack-category";
-
-    const heading = document.createElement("h3");
-    heading.textContent = category.title;
-    card.append(heading);
-
-    const tools = document.createElement("ul");
-    tools.className = "stack-items";
-    category.tools.forEach((tool) => {
-      if (typeof tool !== "string") return;
-      const item = document.createElement("li");
-      item.className = "stack-item";
-      const symbol = document.createElement("span");
-      symbol.className = "stack-glyph";
-      symbol.setAttribute("aria-hidden", "true");
-      symbol.textContent = "›";
-      const label = document.createElement("span");
-      label.textContent = tool;
-      item.append(symbol, label);
-      tools.append(item);
-    });
-    card.append(tools);
-    fragment.append(card);
+// The Education section (git log, subjects, roadmap board) and the stack layers, re-rendered on every language change.
+function renderPortfolioSections() {
+  const messages = getActiveMessages();
+  if (!messages) return;
+  renderGitLog(messages, { log: document.querySelector("#git-log") });
+  renderRoadmap(messages, { board: document.querySelector("#roadmap-board") });
+  renderSubjects(messages, { grid: document.querySelector("#subjects-grid"), summary: document.querySelector("#subjects-summary") });
+  const packageCount = renderArchitecture(messages, {
+    services: document.querySelector("#architecture-service-list"),
+    layers: document.querySelector("#architecture-layers"),
+    trace: document.querySelector("#architecture-trace"),
+    learning: document.querySelector("#architecture-learning")
   });
-
-  stackGrid.replaceChildren(fragment);
+  const packagesLabel = activeCopy("neofetch.fields.packages.value");
+  if (neofetchPackages && typeof packagesLabel === "string") neofetchPackages.textContent = packagesLabel.replace("{count}", String(packageCount));
 }
 
 function renderFeaturedProjects() {
@@ -112,6 +92,7 @@ function renderFeaturedProjects() {
 
     const card = document.createElement("article");
     card.className = "featured-project-card";
+    if (typeof project.id === "string" && project.id) card.id = `project-${project.id}`;
     const number = document.createElement("p");
     number.className = "project-number";
     const label = activeCopy("projects.projectNumber");
@@ -299,8 +280,8 @@ if (languagePicker) {
       if (!changed) return;
       languagePicker.open = false;
       languagePicker.querySelector("summary")?.focus({ preventScroll: true });
-      renderStack();
       renderFeaturedProjects();
+      renderPortfolioSections();
       refreshTerminal();
       gardenController?.updateLocale();
       petController?.updateLocale();
@@ -320,8 +301,8 @@ if (languagePicker) {
 }
 
 const languageState = await initializeI18n();
-if (languageState.loaded) renderStack();
 if (languageState.loaded) renderFeaturedProjects();
+if (languageState.loaded) renderPortfolioSections();
 if (terminalLog && languageState.loaded) {
   terminalEntries.push({ entered: "help", command: "help", responseKey: "help" });
   renderTerminal();
@@ -348,7 +329,7 @@ function initializeScrollReveals() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("IntersectionObserver" in window)) return;
 
-  const revealTargets = document.querySelectorAll(".projects-section, .stack-section, .site-footer .footer-inner");
+  const revealTargets = document.querySelectorAll(".projects-section, .journey-section, .stack-section, .site-footer .footer-inner");
   revealTargets.forEach((target) => target.setAttribute("data-reveal", ""));
   document.documentElement.classList.add("motion-ready");
 
@@ -364,7 +345,7 @@ function initializeScrollReveals() {
 }
 
 initializeScrollReveals();
-initializePixelHeadings(["home-title", "projects-title", "stack-title", "privacy-title", "garden-journal-title"].map((id) => document.getElementById(id)));
+initializePixelHeadings(["home-title", "projects-title", "journey-title", "stack-title", "stack-layers-title", "privacy-title", "garden-journal-title"].map((id) => document.getElementById(id)));
 initializeTheme({ button: document.getElementById("theme-toggle") });
 initializeSakura();
 // The footer tree twinkles and its snow builds up only while the footer scene is on screen.

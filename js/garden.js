@@ -1340,13 +1340,16 @@ export async function initializeGarden({
     }, 3500);
   }
 
-  // Hint messages appear in a bubble over the map, where the cat is.
-  function showMapMessage(message) {
+  // Hint messages appear in a slim strip docked to the map edge farther from the cat's route,
+  // so the strip never covers the cat. `focusY` is the tile row the visitor should be watching.
+  function showMapMessage(message, focusY = player.y) {
     if (!mapMessage) {
       showGardenMessage(message);
       return;
     }
     windowRef.clearTimeout(mapMessageTimer);
+    const rows = (canvas?.height ?? 448) / TILE;
+    mapMessage.classList.toggle("is-bottom", focusY < rows / 2);
     mapMessage.textContent = message;
     mapMessage.hidden = false;
     mapMessageTimer = windowRef.setTimeout(() => { mapMessage.hidden = true; }, 4500);
@@ -1362,7 +1365,8 @@ export async function initializeGarden({
     const zone = data.zones.find((item) => item.id === result.target?.zoneId);
     const walkTime = (result.points.length - 1) * HINT_STEP_MS;
     hintCat = { points: result.points, startedAt: reducedMotion ? now - walkTime : now };
-    showMapMessage(format("garden.hintAnnounce", { zone: text(zone?.labelKey ?? "garden.zones.backend") }));
+    const destinationY = result.points[result.points.length - 1].y;
+    showMapMessage(format("garden.hintAnnounce", { zone: text(zone?.labelKey ?? "garden.zones.backend") }), destinationY);
     windowRef.clearTimeout(hintTimer);
     hintTimer = windowRef.setTimeout(() => {
       hintCat = null;

@@ -12,10 +12,12 @@ actor "Keyboard / touch input" as Input
 actor "Screen reader" as ScreenReader
 
 rectangle "Single-page static portfolio" {
-  usecase "Read name and student role;\nrequest About details in console\nFR-01" as UC_Home
-  usecase "Navigate Home, Projects\nand Tech Stack anchors\nFR-11" as UC_Navigation
+  usecase "Read name and neofetch profile card;\nrequest About details in console\nFR-01" as UC_Home
+  usecase "Navigate Home, Projects,\nEducation and Tech stack anchors\nFR-11" as UC_Navigation
+  usecase "Read the Education git log,\ncompleted subjects and roadmap board\nFR-02, FR-03, FR-05, FR-06" as UC_Education
   usecase "Request projects, courses,\neducation or hobbies\nwith local console commands" as UC_Content
-  usecase "Review grouped stack\ncatalog and project context\nFR-04" as UC_Stack
+  usecase "Review the architecture-layer stack\nFR-04" as UC_Stack
+  usecase "Select a project service to\ntrace its tools through the layers" as UC_Trace
   usecase "Explore 20 technologies\nin the tile garden\nFR-13" as UC_Garden
   usecase "Walk, avoid obstacles\nand discover plants\nAC-26–AC-27" as UC_Walk
   usecase "Inspect a plant\n(name, zone, status) or shed\n(project names and tools)\nAC-27" as UC_Inspect
@@ -23,7 +25,7 @@ rectangle "Single-page static portfolio" {
   usecase "Change English, Russian\nor Kazakh\nFR-08–FR-10" as UC_Language
   usecase "Read privacy statement\nand pixel-art footer\nFR-07" as UC_Privacy
   usecase "Activate localized throw\ncontrol to play the original\ngirl-and-cat fetch scene\nFR-15, AC-32" as UC_PetPlay
-  usecase "Use local contact command\nto open supplied profiles\nFR-07, FR-12" as UC_Contact
+  usecase "Open GitHub or LinkedIn from the\nContacts window or contact command\nFR-07, FR-12" as UC_Contact
   usecase "Switch Day / Night theme\n(not stored; follows system\npreference on load)" as UC_Theme
   usecase "Ask the Cat hint to lead\nto an undiscovered plant" as UC_Hint
   usecase "Pet the footer cat and\nwatch its idle life\n(girl reads while it naps)" as UC_PetCat
@@ -35,7 +37,9 @@ rectangle "Single-page static portfolio" {
 Visitor --> UC_Home
 Visitor --> UC_Navigation
 Visitor --> UC_Content
+Visitor --> UC_Education
 Visitor --> UC_Stack
+UC_Stack .> UC_Trace : <<extend>>
 Visitor --> UC_Garden
 Visitor --> UC_List
 ScreenReader --> UC_List
@@ -73,7 +77,9 @@ legend bottom
   → IDLE once; it never autoplays. The cat catches the ball and returns.
   Decorative snow falls and slowly accumulates on the floor and a
   Christmas tree while the footer is visible. Play is not persisted.
-  No footer contact block; contact links appear on explicit request.
+  No footer contact block or form; GitHub and LinkedIn are in the Contacts window
+  under the stack and in the console contact command.
+  Education shows subject names only: no grades, GPA, course codes or credits.
   No account, backend, tracking, reused foreground game asset, sound or external runtime dependency.
   One locally stored MIT-licensed library background is recorded in the asset register.
 endlegend

@@ -22,6 +22,7 @@
             <ul class="nav-list">
               <li><a href="#home" aria-current="page" data-section-link="home" data-i18n="nav.home">Home</a></li>
               <li><a href="#featured-projects" data-section-link="featured-projects" data-i18n="nav.projects">Projects</a></li>
+              <li><a href="#journey" data-section-link="journey" data-i18n="nav.journey">Education</a></li>
               <li><a href="#tech-stack" data-section-link="tech-stack" data-i18n="nav.stack">Tech stack</a></li>
             </ul>
           </nav>
@@ -46,12 +47,29 @@
         <div class="hero-branch" aria-hidden="true"><img src="./assets/sakura-branch.svg" width="800" height="220" alt="" decoding="async"><span class="hero-petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="hero-copy">
           <h1 id="home-title" data-i18n="home.name">Salamat Nurila</h1>
-          <p class="hero-subtitle" data-i18n="home.role">Information Systems student · SWE</p>
-          <p class="hero-statement" data-i18n="home.tagline">Building software and exploring technology.</p>
-          <div class="hero-links">
-            <a class="editorial-link" href="#featured-projects"><span data-i18n="home.projectsLink">View projects</span><span class="icon-arrow" aria-hidden="true">↗</span></a>
-            <a class="quiet-link" href="https://github.com/SNurila" target="_blank" rel="noopener noreferrer" data-i18n="home.githubLink">GitHub</a>
+        </div>
+        <div class="code-window code-window--light neofetch" role="group" aria-label="Profile summary" data-i18n-aria-label="neofetch.label">
+          <div class="code-window-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><p class="code-window-title"><span aria-hidden="true">$ </span><span data-i18n="neofetch.command">neofetch</span></p></div>
+          <div class="neofetch-body">
+            <span class="neofetch-logo" aria-hidden="true"></span>
+            <div class="neofetch-info">
+              <p class="neofetch-user" data-i18n="neofetch.userHost">nurila@kbtu</p>
+              <dl class="neofetch-fields">
+                <div><dt data-i18n="neofetch.fields.os.key">OS</dt><dd data-i18n="neofetch.fields.os.value">KBTU · Information Systems</dd></div>
+                <div><dt data-i18n="neofetch.fields.host.key">Host</dt><dd data-i18n="neofetch.fields.host.value">Almaty, Kazakhstan</dd></div>
+                <div><dt data-i18n="neofetch.fields.uptime.key">Uptime</dt><dd data-i18n="neofetch.fields.uptime.value">3rd year</dd></div>
+                <div><dt data-i18n="neofetch.fields.shell.key">Shell</dt><dd data-i18n="neofetch.fields.shell.value">Python</dd></div>
+                <div><dt data-i18n="neofetch.fields.track.key">Track</dt><dd data-i18n="neofetch.fields.track.value">Software engineering (SWE)</dd></div>
+                <div><dt data-i18n="neofetch.fields.locale.key">Locale</dt><dd data-i18n="neofetch.fields.locale.value">kk / ru / en</dd></div>
+                <div><dt data-i18n="neofetch.fields.packages.key">Packages</dt><dd><a href="#stack-layers" id="neofetch-packages">tech stack</a></dd></div>
+              </dl>
+              <span class="neofetch-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
           </div>
+        </div>
+        <div class="hero-links">
+          <a class="editorial-link" href="#featured-projects"><span data-i18n="home.projectsLink">View projects</span><span class="icon-arrow" aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="https://github.com/SNurila" target="_blank" rel="noopener noreferrer" data-i18n="home.githubLink">GitHub</a>
         </div>
 
         <section class="terminal-section" id="interactive-console" aria-labelledby="terminal-title">
@@ -82,6 +100,37 @@
           <p data-i18n="projects.description">A few projects from my coursework and independent practice.</p>
         </div>
         <div class="featured-project-grid" id="featured-project-grid"></div>
+      </section>
+
+      <section class="journey-section" id="journey" aria-labelledby="journey-title" data-reveal>
+        <div class="projects-heading">
+          <div>
+            <p class="section-kicker" data-i18n="journey.eyebrow">git log --graph</p>
+            <h2 id="journey-title" data-i18n="journey.title">Education</h2>
+          </div>
+          <p data-i18n="journey.description">My story so far, written as commits: every achievement is a release tag on the way to where I am now.</p>
+        </div>
+        <div class="journey-layout">
+          <section class="code-window git-window" aria-labelledby="git-history-title">
+            <div class="code-window-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="code-window-title" id="git-history-title" data-i18n="journey.historyTitle">~/education</h3></div>
+            <div class="code-window-body">
+              <p class="code-prompt"><span aria-hidden="true">$ </span><span data-i18n="journey.logCommand">git log --oneline --graph</span></p>
+              <ol class="git-log" id="git-log"></ol>
+            </div>
+          </section>
+          <section class="code-window subjects-window" aria-labelledby="subjects-title">
+            <div class="code-window-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="code-window-title" id="subjects-title" data-i18n="journey.subjects.title">completed subjects</h3></div>
+            <div class="code-window-body">
+              <p class="code-prompt"><span aria-hidden="true">$ </span><span data-i18n="journey.subjects.command">npm test -- completed-subjects</span></p>
+              <div class="subjects-grid" id="subjects-grid"></div>
+              <p class="subjects-summary" id="subjects-summary"></p>
+            </div>
+          </section>
+          <section class="roadmap" aria-labelledby="roadmap-title">
+            <h3 class="roadmap-title" id="roadmap-title" data-i18n="journey.boardTitle">Roadmap board</h3>
+            <div class="roadmap-board" id="roadmap-board" tabindex="0" role="region" aria-labelledby="roadmap-title"></div>
+          </section>
+        </div>
       </section>
 
       <section class="stack-section" id="tech-stack" aria-labelledby="stack-title" data-reveal>
@@ -151,10 +200,27 @@
             <div id="garden-list-content"></div>
           </section>
         </section>
-        <details class="full-stack-details">
-          <summary data-i18n="stack.fullCatalog">Full categorized stack</summary>
-          <div class="stack-grid" id="stack-grid" data-stack-catalog="stack.categories" aria-label="Technology categories" data-i18n-aria-label="stack.catalogLabel"></div>
-        </details>
+        <section class="architecture" id="stack-layers" aria-labelledby="stack-layers-title">
+          <h3 class="architecture-title" id="stack-layers-title" data-i18n="stack.architecture.heading">Tech stack</h3>
+          <p class="architecture-hint" data-i18n="stack.architecture.hint">Four layers, one system. Select a service to trace the tools it uses through the layers.</p>
+          <div class="architecture-services" role="group" aria-labelledby="architecture-services-label">
+            <span class="architecture-services-label" id="architecture-services-label" data-i18n="stack.architecture.servicesLabel">services</span>
+            <div class="architecture-service-list" id="architecture-service-list"></div>
+          </div>
+          <p class="architecture-trace" id="architecture-trace" role="status" aria-live="polite"></p>
+          <ol class="architecture-layers" id="architecture-layers"></ol>
+          <p class="architecture-learning" id="architecture-learning"></p>
+        </section>
+        <section class="code-window contacts-window" id="contacts" aria-labelledby="contacts-title">
+          <div class="code-window-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="code-window-title" id="contacts-title" data-i18n="contact.title">Contacts</h3></div>
+          <div class="code-window-body">
+            <p class="code-prompt"><span aria-hidden="true">$ </span><span data-i18n="contact.command">open --profiles</span></p>
+            <ul class="contacts-list">
+              <li><a class="contact-card" href="https://github.com/SNurila" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile in a new tab" data-i18n-aria-label="terminal.github"><span class="contact-name">GitHub</span><span class="contact-handle">github.com/SNurila</span><span class="icon-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="contact-card" href="https://www.linkedin.com/in/nurila-salamat-277689340/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile in a new tab" data-i18n-aria-label="terminal.linkedin"><span class="contact-name">LinkedIn</span><span class="contact-handle">linkedin.com/in/nurila-salamat</span><span class="icon-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </section>
       </section>
     </main>
 
