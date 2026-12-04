@@ -27,6 +27,7 @@
           </nav>
         </details>
         <div class="language-control">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Night mode" data-i18n-aria-label="ui.nightMode"><span class="theme-icon" aria-hidden="true"></span></button>
           <span class="language-label" id="language-label" data-i18n="ui.languageLabel">Language</span>
           <details class="language-picker" id="language-picker">
             <summary aria-labelledby="language-label language-current"><span id="language-current">English</span></summary>
@@ -42,8 +43,8 @@
 
     <main id="main-content" class="page-main">
       <section class="home-hero" id="home" aria-labelledby="home-title">
+        <div class="hero-branch" aria-hidden="true"><img src="./assets/sakura-branch.svg" width="800" height="220" alt="" decoding="async"><span class="hero-petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span><span data-i18n="home.eyebrow">KBTU · Information Systems</span></p>
           <h1 id="home-title" data-i18n="home.name">Salamat Nurila</h1>
           <p class="hero-subtitle" data-i18n="home.role">Information Systems student · SWE</p>
           <p class="hero-statement" data-i18n="home.tagline">Building software and exploring technology.</p>
@@ -54,11 +55,7 @@
         </div>
 
         <section class="terminal-section" id="interactive-console" aria-labelledby="terminal-title">
-          <div class="terminal-intro">
-            <p class="section-kicker" data-i18n="terminal.eyebrow">Interactive portfolio</p>
-            <h2 id="terminal-title" data-i18n="terminal.title">Explore my work from the console.</h2>
-            <p data-i18n="terminal.description">Explore by choosing a command or typing one below.</p>
-          </div>
+          <h2 id="terminal-title" class="visually-hidden" data-i18n="terminal.title">Explore my work from the console.</h2>
           <div class="terminal-window">
             <div class="terminal-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="terminal.windowLabel">nurila@portfolio:~</span><span class="terminal-live"><span class="status-indicator" aria-hidden="true"></span><span data-i18n="terminal.localBadge">LOCAL</span></span></div>
             <div class="terminal-console">
@@ -94,11 +91,7 @@
         </div>
         <section class="garden-shell" aria-labelledby="garden-title">
           <div class="garden-heading">
-            <div>
-              <p class="garden-eyebrow" data-i18n="garden.eyebrow">A walkable pixel garden</p>
-              <h3 id="garden-title" data-i18n="garden.instructionsTitle">How to explore</h3>
-              <p data-i18n="garden.description">Explore the garden to discover 20 technologies. Walk with arrow keys or WASD, use the on-screen pad, or tap a tile. Stand beside a plant and press E, tap it, or use Inspect. Progress resets when you leave.</p>
-            </div>
+            <h3 id="garden-title" class="visually-hidden" data-i18n="garden.eyebrow">A walkable pixel garden</h3>
             <div class="garden-progress">
               <p id="garden-counter" class="garden-counter" role="status" aria-live="polite" aria-atomic="true" data-i18n="garden.counter">Discovered {found} of {total}</p>
               <div class="garden-progress-track" id="garden-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Garden discoveries" data-i18n-aria-label="garden.progressLabel"><span id="garden-progress-fill"></span></div>
@@ -112,9 +105,20 @@
           <div class="garden-layout" id="garden-game" hidden>
             <div class="garden-world-column">
               <div class="garden-canvas-frame">
+                <p class="garden-map-message" id="garden-map-message" role="status" aria-live="polite" hidden></p>
                 <canvas id="garden-canvas" width="768" height="448" tabindex="0" aria-label="Top-down pixel garden with flower beds and bookish study zones" aria-describedby="garden-controls-copy" data-i18n-aria-label="garden.mapLabel"></canvas>
-                <span class="garden-interaction-hint" id="garden-interaction-hint" hidden data-i18n="garden.interactionHint">E — Inspect</span>
               </div>
+            </div>
+            <div class="garden-side">
+              <aside class="garden-panel" id="garden-panel" aria-live="polite" aria-atomic="true" aria-labelledby="garden-panel-title">
+                <p class="garden-panel-kicker" data-i18n="garden.panelKicker">Garden notes</p>
+                <div class="garden-panel-stamp" id="garden-panel-stamp" aria-hidden="true">✿</div>
+                <h4 id="garden-panel-title" data-i18n="garden.panelInitialTitle">Choose a plant to inspect</h4>
+                <p class="garden-panel-meta" id="garden-panel-meta"></p>
+                <p id="garden-panel-description" data-i18n="garden.panelInitialDescription">Walk next to a plant and press E, tap a plant, or visit the tool shed.</p>
+                <div id="garden-panel-projects"></div>
+              </aside>
+              <button type="button" class="garden-hint-button" id="garden-hint-button"><span class="garden-hint-cat" aria-hidden="true"></span><span data-i18n="garden.hintButton">Cat hint</span></button>
               <div class="garden-controls-wrap">
                 <p id="garden-controls-copy" class="visually-hidden" data-i18n="garden.controlsInstructions">Use arrow keys or WASD, or the directional buttons, to move. Approach a plant and press E, or tap it. Tap an open tile to walk there.</p>
                 <div class="garden-controls" aria-label="Garden controls" data-i18n-aria-label="garden.controlsLabel">
@@ -128,16 +132,9 @@
                   </div>
                   <button type="button" class="garden-inspect" id="garden-inspect" aria-label="Inspect nearby plant or shed" data-i18n-aria-label="garden.controls.inspect"><span data-i18n="garden.inspectButton">Inspect</span><kbd aria-hidden="true">E</kbd></button>
                 </div>
+                <span class="garden-interaction-hint" id="garden-interaction-hint" aria-hidden="true" hidden data-i18n="garden.interactionHint">E — Inspect</span>
               </div>
             </div>
-            <aside class="garden-panel" id="garden-panel" aria-live="polite" aria-atomic="true" aria-labelledby="garden-panel-title">
-              <p class="garden-panel-kicker" data-i18n="garden.panelKicker">Garden notes</p>
-              <div class="garden-panel-stamp" id="garden-panel-stamp" aria-hidden="true">✿</div>
-              <h4 id="garden-panel-title" data-i18n="garden.panelInitialTitle">Choose a plant to inspect</h4>
-              <p class="garden-panel-meta" id="garden-panel-meta"></p>
-              <p id="garden-panel-description" data-i18n="garden.panelInitialDescription">Walk next to a plant and press E, tap a plant, or visit the tool shed.</p>
-              <div id="garden-panel-projects"></div>
-            </aside>
           </div>
           <dialog class="garden-journal" id="garden-journal" aria-labelledby="garden-journal-title">
             <div class="garden-journal-header">
@@ -163,18 +160,23 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="privacy-note" aria-labelledby="privacy-title">
-          <p class="privacy-label" data-i18n="privacy.label">Privacy</p><h3 id="privacy-title" data-i18n="privacy.heading">A small, local preference</h3>
-          <p data-i18n="privacy.body">This portfolio remembers only the selected language when browser storage is available. It does not load analytics or tracking scripts, set tracking cookies, or collect contact submissions. LinkedIn and GitHub follow their own privacy practices.</p>
+        <div class="footer-top">
+          <div class="privacy-note" aria-labelledby="privacy-title">
+            <p class="privacy-label" data-i18n="privacy.label">Privacy</p><h3 id="privacy-title" data-i18n="privacy.heading">A small, local preference</h3>
+            <p data-i18n="privacy.body">This portfolio remembers only the selected language when browser storage is available. It does not load analytics or tracking scripts, set tracking cookies, or collect contact submissions. LinkedIn and GitHub follow their own privacy practices.</p>
+          </div>
+          <div class="footer-bottom"><a class="footer-home" href="#home" data-i18n="footer.home">Back to top</a><p data-i18n="footer.signature">Salamat Nurila · KBTU Information Systems</p></div>
         </div>
-        <div class="footer-bottom"><a class="footer-home" href="#home" data-i18n="footer.home">Back to top</a><p data-i18n="footer.signature">Salamat Nurila · KBTU Information Systems</p></div>
         <figure class="footer-art">
           <img class="library-backdrop" src="./assets/library-background.png" width="2048" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">
+          <svg class="footer-xmas-tree" viewBox="0 4 60 80" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2f6b46" d="M29 14h2v1h-2zM28 15h4v1h-4zM28 16h4v1h-4zM27 17h6v1h-6zM26 18h8v1h-8zM25 19h10v1h-10zM24 20h12v1h-12zM23 21h14v1h-14zM22 22h16v1h-16zM22 23h16v1h-16zM21 24h18v1h-18zM20 25h20v1h-20zM29 24h2v1h-2zM28 25h4v1h-4zM27 26h6v1h-6zM25 27h10v1h-10zM24 28h12v1h-12zM23 29h14v1h-14zM22 30h16v1h-16zM21 31h18v1h-18zM20 32h20v1h-20zM19 33h22v1h-22zM17 34h26v1h-26zM16 35h28v1h-28zM15 36h30v1h-30zM14 37h32v1h-32zM29 36h2v1h-2zM27 37h6v1h-6zM26 38h8v1h-8zM24 39h12v1h-12zM23 40h14v1h-14zM22 41h16v1h-16zM20 42h20v1h-20zM19 43h22v1h-22zM18 44h24v1h-24zM16 45h28v1h-28zM15 46h30v1h-30zM14 47h32v1h-32zM12 48h36v1h-36zM11 49h38v1h-38zM9 50h42v1h-42zM8 51h44v1h-44zM28 50h4v1h-4zM27 51h6v1h-6zM25 52h10v1h-10zM24 53h12v1h-12zM22 54h16v1h-16zM21 55h18v1h-18zM19 56h22v1h-22zM18 57h24v1h-24zM16 58h28v1h-28zM14 59h32v1h-32zM13 60h34v1h-34zM11 61h38v1h-38zM10 62h40v1h-40zM8 63h44v1h-44zM7 64h46v1h-46zM5 65h50v1h-50zM4 66h52v1h-52zM2 67h56v1h-56z"/><path fill="#4f8f5f" d="M29 15h2v1h-2zM27 18h2v1h-2zM24 21h2v1h-2zM22 24h2v1h-2zM29 25h2v1h-2zM25 28h2v1h-2zM22 31h2v1h-2zM18 34h2v1h-2zM15 37h2v1h-2zM28 37h2v1h-2zM24 40h2v1h-2zM20 43h2v1h-2zM16 46h2v1h-2zM12 49h2v1h-2zM28 51h2v1h-2zM23 54h2v1h-2zM19 57h2v1h-2zM14 60h2v1h-2zM9 63h2v1h-2zM5 66h2v1h-2z"/><path fill="#1f4d33" d="M30 21h7v1h-7zM30 22h8v1h-8zM30 23h8v1h-8zM30 24h9v1h-9zM30 25h10v1h-10zM30 32h10v1h-10zM30 33h11v1h-11zM30 34h13v1h-13zM30 35h14v1h-14zM30 36h15v1h-15zM30 37h16v1h-16zM30 45h14v1h-14zM30 46h15v1h-15zM30 47h16v1h-16zM30 48h18v1h-18zM30 49h19v1h-19zM30 50h21v1h-21zM30 51h22v1h-22zM30 60h17v1h-17zM30 61h19v1h-19zM30 62h20v1h-20zM30 63h22v1h-22zM30 64h23v1h-23zM30 65h25v1h-25zM30 66h26v1h-26zM30 67h28v1h-28z"/><path class="xt-snow" fill="#F4F7FF" d="M28 14h4v1h-4zM28 16h3v1h-3zM28 17h3v1h-3zM25 19h3v1h-3zM31 20h3v1h-3zM22 22h3v1h-3zM34 23h3v1h-3zM20 25h3v1h-3zM36 26h3v1h-3zM28 24h4v1h-4zM27 26h3v1h-3zM29 27h3v1h-3zM23 29h3v1h-3zM33 30h3v1h-3zM20 32h3v1h-3zM36 33h3v1h-3zM16 35h3v1h-3zM40 36h3v1h-3zM28 36h4v1h-4zM26 38h3v1h-3zM30 39h3v1h-3zM22 41h3v1h-3zM34 42h3v1h-3zM18 44h3v1h-3zM38 45h3v1h-3zM14 47h3v1h-3zM42 48h3v1h-3zM9 50h3v1h-3zM47 51h3v1h-3zM28 50h4v1h-4zM25 52h3v1h-3zM31 53h3v1h-3zM21 55h3v1h-3zM35 56h3v1h-3zM16 58h3v1h-3zM40 59h3v1h-3zM11 61h3v1h-3zM45 62h3v1h-3zM7 64h3v1h-3zM49 65h3v1h-3zM2 67h3v1h-3zM54 68h3v1h-3z"/><path fill="#5b3523" d="M27 68h6v8h-6z"/><path fill="#3f2418" d="M30 68h3v8h-3z"/><path fill="#A53860" d="M22 74h16v9h-16zM55 79h1v4h-1z"/><path fill="#DA627D" d="M22 74h16v2h-16zM6 74h12v9h-12z"/><path fill="#7a2947" d="M22 81h16v2h-16z"/><path class="xt-star" fill="#FFD86B" d="M29 6h2v6h-2zM27 8h6v2h-6z"/><path class="xt-star" fill="#FFF3B8" d="M29 8h2v2h-2z"/><path fill="#E8B94A" d="M23 22h2v1h-2zM25 23h2v1h-2zM27 22h2v1h-2zM29 23h2v1h-2zM31 22h2v1h-2zM33 23h2v1h-2zM35 22h2v1h-2zM18 34h2v1h-2zM20 35h2v1h-2zM22 34h2v1h-2zM24 35h2v1h-2zM26 34h2v1h-2zM28 35h2v1h-2zM30 34h2v1h-2zM32 35h2v1h-2zM34 34h2v1h-2zM36 35h2v1h-2zM38 34h2v1h-2zM40 35h2v1h-2zM13 49h2v1h-2zM15 48h2v1h-2zM17 49h2v1h-2zM19 48h2v1h-2zM21 49h2v1h-2zM23 48h2v1h-2zM25 49h2v1h-2zM27 48h2v1h-2zM29 49h2v1h-2zM31 48h2v1h-2zM33 49h2v1h-2zM35 48h2v1h-2zM37 49h2v1h-2zM39 48h2v1h-2zM41 49h2v1h-2zM43 48h2v1h-2zM45 49h2v1h-2zM8 65h2v1h-2zM10 64h2v1h-2zM12 65h2v1h-2zM14 64h2v1h-2zM16 65h2v1h-2zM18 64h2v1h-2zM20 65h2v1h-2zM22 64h2v1h-2zM24 65h2v1h-2zM26 64h2v1h-2zM28 65h2v1h-2zM30 64h2v1h-2zM32 65h2v1h-2zM34 64h2v1h-2zM36 65h2v1h-2zM38 64h2v1h-2zM40 65h2v1h-2zM42 64h2v1h-2zM44 65h2v1h-2zM46 64h2v1h-2zM48 65h2v1h-2zM50 64h2v1h-2z"/><path class="xt-light xt-light-1" fill="#FF6B8A" d="M29 17h2v2h-2zM35 21h2v2h-2zM23 31h2v2h-2zM18 35h2v2h-2zM33 35h2v2h-2zM31 39h2v2h-2zM31 43h2v2h-2zM21 47h2v2h-2zM36 47h2v2h-2zM31 53h2v2h-2zM30 57h2v2h-2zM13 61h2v2h-2zM28 61h2v2h-2zM43 61h2v2h-2zM17 65h2v2h-2zM32 65h2v2h-2zM47 65h2v2h-2z"/><path class="xt-light xt-light-2" fill="#FFE27A" d="M25 21h2v2h-2zM27 27h2v2h-2zM28 31h2v2h-2zM23 35h2v2h-2zM38 35h2v2h-2zM21 43h2v2h-2zM36 43h2v2h-2zM26 47h2v2h-2zM41 47h2v2h-2zM20 57h2v2h-2zM35 57h2v2h-2zM18 61h2v2h-2zM33 61h2v2h-2zM7 65h2v2h-2zM22 65h2v2h-2zM37 65h2v2h-2zM52 65h2v2h-2z"/><path class="xt-light xt-light-3" fill="#8FD3FF" d="M30 21h2v2h-2zM32 27h2v2h-2zM33 31h2v2h-2zM28 35h2v2h-2zM26 39h2v2h-2zM26 43h2v2h-2zM16 47h2v2h-2zM31 47h2v2h-2zM26 53h2v2h-2zM25 57h2v2h-2zM40 57h2v2h-2zM23 61h2v2h-2zM38 61h2v2h-2zM12 65h2v2h-2zM27 65h2v2h-2zM42 65h2v2h-2z"/><path fill="#FFF1EB" d="M11 74h2v9h-2zM6 77h12v2h-12zM9 71h3v3h-3zM13 71h3v3h-3zM46 77h2v6h-2z"/><path fill="#8FD3FF" d="M42 77h10v6h-10z"/><path fill="#FFD86B" d="M52 79h7v4h-7z"/></svg>
+          <div class="footer-snow-cover" aria-hidden="true"><svg viewBox="0 0 200 14" preserveAspectRatio="none" shape-rendering="crispEdges"><path fill="#F4F7FF" d="M0 7h2v7h-2zM2 7h2v7h-2zM4 6h2v8h-2zM6 7h2v7h-2zM8 8h2v6h-2zM10 9h2v5h-2zM12 9h2v5h-2zM14 10h2v4h-2zM16 10h2v4h-2zM18 10h2v4h-2zM20 10h2v4h-2zM22 9h2v5h-2zM24 8h2v6h-2zM26 9h2v5h-2zM28 9h2v5h-2zM30 10h2v4h-2zM32 9h2v5h-2zM34 10h2v4h-2zM36 10h2v4h-2zM38 10h2v4h-2zM40 10h2v4h-2zM42 9h2v5h-2zM44 10h2v4h-2zM46 10h2v4h-2zM48 10h2v4h-2zM50 10h2v4h-2zM52 10h2v4h-2zM54 9h2v5h-2zM56 9h2v5h-2zM58 10h2v4h-2zM60 10h2v4h-2zM62 10h2v4h-2zM64 10h2v4h-2zM66 10h2v4h-2zM68 10h2v4h-2zM70 10h2v4h-2zM72 10h2v4h-2zM74 10h2v4h-2zM76 10h2v4h-2zM78 9h2v5h-2zM80 8h2v6h-2zM82 8h2v6h-2zM84 7h2v7h-2zM86 6h2v8h-2zM88 6h2v8h-2zM90 6h2v8h-2zM92 6h2v8h-2zM94 6h2v8h-2zM96 6h2v8h-2zM98 7h2v7h-2zM100 7h2v7h-2zM102 6h2v8h-2zM104 6h2v8h-2zM106 5h2v9h-2zM108 5h2v9h-2zM110 6h2v8h-2zM112 7h2v7h-2zM114 6h2v8h-2zM116 6h2v8h-2zM118 6h2v8h-2zM120 6h2v8h-2zM122 5h2v9h-2zM124 4h2v10h-2zM126 5h2v9h-2zM128 6h2v8h-2zM130 6h2v8h-2zM132 6h2v8h-2zM134 6h2v8h-2zM136 5h2v9h-2zM138 4h2v10h-2zM140 5h2v9h-2zM142 6h2v8h-2zM144 6h2v8h-2zM146 5h2v9h-2zM148 6h2v8h-2zM150 7h2v7h-2zM152 7h2v7h-2zM154 6h2v8h-2zM156 6h2v8h-2zM158 5h2v9h-2zM160 5h2v9h-2zM162 6h2v8h-2zM164 5h2v9h-2zM166 5h2v9h-2zM168 5h2v9h-2zM170 6h2v8h-2zM172 5h2v9h-2zM174 6h2v8h-2zM176 6h2v8h-2zM178 6h2v8h-2zM180 6h2v8h-2zM182 6h2v8h-2zM184 5h2v9h-2zM186 4h2v10h-2zM188 3h2v11h-2zM190 4h2v10h-2zM192 4h2v10h-2zM194 3h2v11h-2zM196 3h2v11h-2zM198 3h2v11h-2z"/><path fill="#D6E2F2" d="M0 12h2v2h-2zM2 12h2v2h-2zM4 11h2v3h-2zM6 12h2v2h-2zM8 13h2v1h-2zM10 13h2v1h-2zM12 13h2v1h-2zM14 13h2v1h-2zM16 13h2v1h-2zM18 13h2v1h-2zM20 13h2v1h-2zM22 13h2v1h-2zM24 13h2v1h-2zM26 13h2v1h-2zM28 13h2v1h-2zM30 13h2v1h-2zM32 13h2v1h-2zM34 13h2v1h-2zM36 13h2v1h-2zM38 13h2v1h-2zM40 13h2v1h-2zM42 13h2v1h-2zM44 13h2v1h-2zM46 13h2v1h-2zM48 13h2v1h-2zM50 13h2v1h-2zM52 13h2v1h-2zM54 13h2v1h-2zM56 13h2v1h-2zM58 13h2v1h-2zM60 13h2v1h-2zM62 13h2v1h-2zM64 13h2v1h-2zM66 13h2v1h-2zM68 13h2v1h-2zM70 13h2v1h-2zM72 13h2v1h-2zM74 13h2v1h-2zM76 13h2v1h-2zM78 13h2v1h-2zM80 13h2v1h-2zM82 13h2v1h-2zM84 12h2v2h-2zM86 11h2v3h-2zM88 11h2v3h-2zM90 11h2v3h-2zM92 11h2v3h-2zM94 11h2v3h-2zM96 11h2v3h-2zM98 12h2v2h-2zM100 12h2v2h-2zM102 11h2v3h-2zM104 11h2v3h-2zM106 10h2v4h-2zM108 10h2v4h-2zM110 11h2v3h-2zM112 12h2v2h-2zM114 11h2v3h-2zM116 11h2v3h-2zM118 11h2v3h-2zM120 11h2v3h-2zM122 10h2v4h-2zM124 9h2v5h-2zM126 10h2v4h-2zM128 11h2v3h-2zM130 11h2v3h-2zM132 11h2v3h-2zM134 11h2v3h-2zM136 10h2v4h-2zM138 9h2v5h-2zM140 10h2v4h-2zM142 11h2v3h-2zM144 11h2v3h-2zM146 10h2v4h-2zM148 11h2v3h-2zM150 12h2v2h-2zM152 12h2v2h-2zM154 11h2v3h-2zM156 11h2v3h-2zM158 10h2v4h-2zM160 10h2v4h-2zM162 11h2v3h-2zM164 10h2v4h-2zM166 10h2v4h-2zM168 10h2v4h-2zM170 11h2v3h-2zM172 10h2v4h-2zM174 11h2v3h-2zM176 11h2v3h-2zM178 11h2v3h-2zM180 11h2v3h-2zM182 11h2v3h-2zM184 10h2v4h-2zM186 9h2v5h-2zM188 8h2v6h-2zM190 9h2v5h-2zM192 9h2v5h-2zM194 8h2v6h-2zM196 8h2v6h-2zM198 8h2v6h-2z"/><path fill="#FFFFFF" d="M6 7h1v1h-1zM20 10h1v1h-1zM34 10h1v1h-1zM48 10h1v1h-1zM62 10h1v1h-1zM76 10h1v1h-1zM90 6h1v1h-1zM104 6h1v1h-1zM118 6h1v1h-1zM132 6h1v1h-1zM146 5h1v1h-1zM160 5h1v1h-1zM174 6h1v1h-1zM188 3h1v1h-1z"/></svg></div>
           <div class="footer-snowfall" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
           <object class="pixel-scene" id="pixel-scene" data="./assets/pixel-play.svg" type="image/svg+xml" width="2048" height="512" role="img" aria-label="A pixel-art girl holds a ball while an orange cat waits in a library" data-i18n-aria-label="footer.animationAlt">A pixel-art girl holds a ball while an orange cat waits in a library.</object>
+          <button class="pet-cat-button" id="pet-cat-button" type="button" aria-label="Pet the cat" data-i18n-aria-label="footer.petCat"></button>
           <button class="pet-play-button" id="pet-play-button" type="button"><span class="pet-toy-mark" aria-hidden="true"></span><span data-i18n="footer.playButton">Throw the ball</span></button>
           <span id="pet-play-caption" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
         </figure>

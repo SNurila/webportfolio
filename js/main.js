@@ -1,7 +1,10 @@
 import { getActiveMessages, getMessage, initializeI18n, setLanguage } from "./i18n.js";
 import { initializeGarden } from "./garden.js";
 import { initializePetAnimation } from "./pet-animation.js";
-import { TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "./terminal.js";
+import { initializePixelHeadings } from "./pixel-title.js";
+import { initializeSakura } from "./sakura.js";
+import { initializeTheme } from "./theme.js";
+import { HIDDEN_COMMANDS, TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "./terminal.js";
 
 const menu = document.querySelector("#primary-menu");
 const languagePicker = document.querySelector("#language-picker");
@@ -202,6 +205,10 @@ function renderTerminal(scrollToEnd = false) {
     appendTerminalLine(entry, "terminal-command-line", `${typeof prompt === "string" ? prompt : "$"} ${entered}`);
     appendTerminalResponse(entry, terminalCopy(responseKey));
     if (command === "help") appendTerminalHelp(entry);
+    if (command === "about") {
+      const tip = activeCopy("terminal.siteHint");
+      if (typeof tip === "string") appendTerminalLine(entry, "terminal-response terminal-tip", tip);
+    }
     if (command === "contact") appendContactLinks(entry);
     fragment.append(entry);
   });
@@ -226,7 +233,8 @@ function runTerminalCommand(rawCommand) {
     terminalEntries.length = 0;
     renderTerminal();
   } else {
-    let responseKey = TERMINAL_COMMANDS.includes(command) ? command : "unknown";
+    const known = TERMINAL_COMMANDS.includes(command) || HIDDEN_COMMANDS.includes(command);
+    let responseKey = known ? command : "unknown";
     if (command === "theme") {
       terminalTheme = terminalTheme === "dark" ? "rose" : "dark";
       terminalWindow.dataset.consoleTheme = terminalTheme;
@@ -325,6 +333,7 @@ if (petScene && petPlayButton && petPlayCaption) {
       svgDocument: petScene.contentDocument,
       figure: petScene.closest(".footer-art"),
       button: petPlayButton,
+      catButton: document.getElementById("pet-cat-button"),
       caption: petPlayCaption,
       messagesProvider: getActiveMessages,
       reducedMotionQuery: window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -355,3 +364,11 @@ function initializeScrollReveals() {
 }
 
 initializeScrollReveals();
+initializePixelHeadings(["home-title", "projects-title", "stack-title", "privacy-title", "garden-journal-title"].map((id) => document.getElementById(id)));
+initializeTheme({ button: document.getElementById("theme-toggle") });
+initializeSakura();
+// The footer tree twinkles and its snow builds up only while the footer scene is on screen.
+const footerArt = document.querySelector(".footer-art");
+if (footerArt && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => footerArt.classList.toggle("is-in-view", entry.isIntersecting)).observe(footerArt);
+} else footerArt?.classList.add("is-in-view");

@@ -6,7 +6,7 @@ import test from "node:test";
 import { getPreferredLocale, initializeI18n, setLanguage, validateLocaleMessages } from "../js/i18n.js";
 import { PET_STATES, PetFetchMachine } from "../js/pet-animation.js";
 import { GardenProgress, findGardenPath, isWalkableCell } from "../js/garden-state.js";
-import { TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "../js/terminal.js";
+import { HIDDEN_COMMANDS, TERMINAL_COMMANDS, TerminalInputHistory, completeCommand, resolveCommand } from "../js/terminal.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => readFile(path.join(root, relativePath), "utf8");
@@ -41,7 +41,7 @@ test("all three locale files provide matching translations for the single page",
   for (const locale of localeCodes) {
     assert.equal(sameShape(locales[locale], baseline), true, `${locale} locale schema differs from English`);
     assert.equal(validateLocaleMessages(locales[locale], requiredPathsFromHtml(html), baseline), true, `${locale} has missing page messages`);
-    assert.equal(locales[locale].stack.categories.length, 7, `${locale} stack catalog should omit the CRM category`);
+    assert.equal(locales[locale].stack.categories.length, 9, `${locale} stack catalog should omit the CRM category`);
     for (const category of locales[locale].stack.categories) {
       assert.ok(category.title.trim());
       assert.equal(Object.hasOwn(category, "description"), false, `${locale} stack cards should contain skill names only`);
@@ -135,6 +135,9 @@ test("the garden provides walking, discovery, projects and an accessible text fa
   assert.match(styles, /@keyframes footer-snow-fall/);
   assert.match(styles, /\.footer-snowfall i \{[^}]*animation: footer-snow-fall/s);
   assert.doesNotMatch(html, /footer-snowdrift/);
+  // Owner request (4 Dec 2026): snow slowly builds up on the floor and the Christmas tree while the footer is on screen.
+  assert.match(html, /class="footer-snow-cover" aria-hidden="true"/);
+  assert.match(styles, /@keyframes snow-build-up/);
   assert.doesNotMatch(styles, /footer-snowdrift/);
   assert.match(styles, /\.footer-snowfall i \{ top: var\(--rest-y, 35%\); translate: none; opacity: \.55; animation: none; \}/);
 });
@@ -175,7 +178,7 @@ test("garden discoveries, category rewards, journal progress and reset remain in
 
 test("the portfolio has one page route and anchor-based navigation", async () => {
   const htmlFiles = (await readdir(root)).filter((file) => file.endsWith(".html")).sort();
-  assert.deepEqual(htmlFiles, ["index.html"]);
+  assert.deepEqual(htmlFiles, ["404.html", "index.html"]);
   assert.match(html, /<header\b/);
   assert.match(html, /<main\b[^>]*id="main-content"/);
   assert.match(html, /<footer\b/);
@@ -208,7 +211,7 @@ test("student-supplied public education, subjects, projects, stack and hobbies a
     }
     assert.equal(locales[locale].terminal.responses.courses.length, 6);
     assert.equal(locales[locale].terminal.responses.projects.length, 5);
-    assert.equal(locales[locale].stack.categories.length, 7);
+    assert.equal(locales[locale].stack.categories.length, 9);
     assert.ok(locales[locale].terminal.responses.education.length > 20);
     assert.ok(locales[locale].terminal.responses.hobbies.length > 20);
     assert.ok(!locales[locale].stack.categories[0].tools.includes("amo_webhook.php"));
@@ -541,4 +544,33 @@ test("terminal command completion and in-memory history follow keyboard expectat
   assert.equal(history.next(), "contact");
   assert.equal(history.next(), "draft");
   assert.equal(history.next(), null);
+});
+
+test("about --site explains the build in every locale and stays out of help", () => {
+  assert.deepEqual(HIDDEN_COMMANDS, ["site"]);
+  assert.equal(resolveCommand("  About   --SITE "), "site");
+  assert.ok(!TERMINAL_COMMANDS.includes("site"));
+  for (const locale of ["en", "ru", "kk"]) {
+    assert.equal(locales[locale].terminal.responses.site.length, 7);
+    assert.match(locales[locale].terminal.siteHint, /about --site/);
+  }
+});
+
+test("404 page is a standalone, translated, non-indexed lost-garden page", async () => {
+  const notFound = await read("404.html");
+  const script = await read("js/not-found.js");
+  assert.match(notFound, /<meta name="robots" content="noindex">/);
+  assert.match(notFound, /href="\/css\/not-found\.css"/);
+  assert.match(notFound, /src="\/assets\/lost-garden\.svg"[^>]*alt=""/);
+  assert.match(notFound, /href="\/"/);
+  assert.doesNotMatch(html, /404\.html/);
+  assert.doesNotMatch(script, /localStorage|sessionStorage|\.innerHTML\s*=|\beval\s*\(/);
+  const keys = ["title", "heading", "command", "error", "body", "home", "stack"];
+  for (const locale of ["en", "ru", "kk"]) {
+    assert.deepEqual(Object.keys(locales[locale].notFound), keys);
+  }
+  for (const key of new Set([...notFound.matchAll(/data-nf="([^"]+)"/g)].map((match) => match[1]))) {
+    assert.ok(keys.includes(key), `missing notFound.${key}`);
+  }
+  assert.match(await read("css/not-found.css"), /prefers-reduced-motion: reduce/);
 });

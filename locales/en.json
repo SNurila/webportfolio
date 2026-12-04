@@ -11,6 +11,7 @@
     "skipLink": "Skip to main content",
     "menu": "Menu",
     "languageLabel": "Language",
+    "nightMode": "Night mode",
     "languageReady": "English content is active.",
     "languageError": "That language could not be loaded. The previous language is still active."
   },
@@ -122,10 +123,20 @@
       "themeRose": "Console colors switched to rose.",
       "themeDark": "Console colors switched to plum.",
       "secret": "The library cat is waiting for someone to throw the ball.",
-      "unknown": "Command not found. Type help to see the available commands."
+      "unknown": "Command not found. Type help to see the available commands.",
+      "site": [
+        "How this website is built:",
+        "• One static page: semantic HTML, CSS and vanilla JavaScript modules. No framework, no build step, no dependencies.",
+        "• All text lives in three JSON locale files (EN/RU/KK). The chosen language is the only thing stored in your browser.",
+        "• The garden is a canvas game on a 48×28 tile map from data/stack.json; clicking a tile finds a route with breadth-first search.",
+        "• The footer cat runs on a finite-state machine: IDLE → THROWING → CHASING → CATCHING → RETURNING.",
+        "• Background animations share one requestAnimationFrame loop, pause when hidden and stop for reduced motion.",
+        "• This console is an allowlist: nothing you type is executed or sent anywhere."
+      ]
     },
     "linkedin": "Open LinkedIn profile in a new tab",
-    "github": "Open GitHub profile in a new tab"
+    "github": "Open GitHub profile in a new tab",
+    "siteHint": "Tip: type about --site to see how this website is built."
   },
   "stack": {
     "eyebrow": "Tools & practice",
@@ -162,7 +173,6 @@
           "Vite",
           "Tailwind CSS",
           "Vitest",
-          "Bolt",
           "WordPress",
           "Custom WordPress themes",
           "Elementor",
@@ -179,7 +189,12 @@
           "Random Forest",
           "SVM",
           "Gradient Boosting",
-          "Hugging Face Transformers",
+          "Hugging Face Transformers"
+        ]
+      },
+      {
+        "title": "LLM APIs",
+        "tools": [
           "Anthropic",
           "Gemini",
           "Groq",
@@ -199,7 +214,13 @@
           "Docker",
           "Docker Compose",
           "Git",
-          "GitHub",
+          "GitHub"
+        ]
+      },
+      {
+        "title": "AI and deployment tools",
+        "tools": [
+          "Bolt",
           "Vercel"
         ]
       },
@@ -220,6 +241,8 @@
     "signature": "Salamat Nurila · KBTU Information Systems",
     "animationAlt": "A pixel-art girl holds a ball while an orange cat waits in a library. Activate Throw the ball to play.",
     "playButton": "Throw the ball",
+    "petCat": "Pet the cat",
+    "petReaction": "The cat hops up and purrs.",
     "states": {
       "IDLE": "The girl is holding the ball. The cat is waiting.",
       "THROWING": "The girl is throwing the ball.",
@@ -246,6 +269,11 @@
     "achievementCount": "Achievements: {count}",
     "journalButton": "Discovery journal",
     "resetButton": "Reset progress",
+    "hintButton": "Cat hint",
+    "hintAnnounce": "The cat is trotting to an undiscovered plant in the {zone}.",
+    "hintDone": "Every plant is discovered. The cat is taking a nap.",
+    "usedIn": "Projects using it: {count}",
+    "secretUnlocked": "Every plant found! Type secret in the console for a note.",
     "resetConfirm": "Reset all garden discoveries and achievements for this visit?",
     "journalEyebrow": "Field notes",
     "journalTitle": "Discovery journal",
@@ -404,5 +432,14 @@
     "noNearbyTitle": "Nothing nearby yet",
     "noNearby": "Move next to a plant or the project shed, then inspect it.",
     "controlsInstructions": "Use arrow keys or WASD, or the directional buttons, to move. Approach a plant and press E, or tap it. Tap an open tile to walk there."
+  },
+  "notFound": {
+    "title": "Page not found — Salamat Nurila",
+    "heading": "This path isn't in the garden",
+    "command": "cd",
+    "error": "no such file or directory",
+    "body": "The page you were looking for has wandered off. The cat checked under every bush.",
+    "home": "Back to the garden",
+    "stack": "Explore the tech stack"
   }
 }

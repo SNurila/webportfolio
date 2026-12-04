@@ -2,7 +2,11 @@ export const TERMINAL_COMMANDS = Object.freeze([
   "help", "about", "projects", "courses", "education", "hobbies", "contact", "theme", "secret", "clear"
 ]);
 
+// Commands that work but are not listed in help (the about response points to "about --site").
+export const HIDDEN_COMMANDS = Object.freeze(["site"]);
+
 export const commandAliases = Object.freeze({
+  "about --site": "site",
   whoami: "about",
   learning: "courses",
   subjects: "courses",
@@ -10,7 +14,7 @@ export const commandAliases = Object.freeze({
 });
 
 export function resolveCommand(value) {
-  const entered = value.trim().toLowerCase();
+  const entered = value.trim().toLowerCase().replace(/\s+/g, " ");
   return commandAliases[entered] ?? entered;
 }
 

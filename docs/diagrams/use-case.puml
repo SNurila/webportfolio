@@ -24,6 +24,11 @@ rectangle "Single-page static portfolio" {
   usecase "Read privacy statement\nand pixel-art footer\nFR-07" as UC_Privacy
   usecase "Activate localized throw\ncontrol to play the original\ngirl-and-cat fetch scene\nFR-15, AC-32" as UC_PetPlay
   usecase "Use local contact command\nto open supplied profiles\nFR-07, FR-12" as UC_Contact
+  usecase "Switch Day / Night theme\n(not stored; follows system\npreference on load)" as UC_Theme
+  usecase "Ask the Cat hint to lead\nto an undiscovered plant" as UC_Hint
+  usecase "Pet the footer cat and\nwatch its idle life\n(girl reads while it naps)" as UC_PetCat
+  usecase "Type about --site to read\nhow the website is built" as UC_Site
+  usecase "Land on a missing URL and\nfind the way back (404)" as UC_404
   usecase "Move one tile per input\nwith reduced motion\nNFR-14" as UC_Reduced
 }
 
@@ -40,6 +45,12 @@ Visitor --> UC_PetPlay
 Input --> UC_PetPlay
 Visitor --> UC_Contact
 Visitor --> UC_Reduced
+Visitor --> UC_Theme
+Visitor --> UC_PetCat
+Visitor --> UC_Site
+Visitor --> UC_404
+Input --> UC_PetCat
+UC_Garden .> UC_Hint : <<extend>>
 Input --> UC_Walk
 Input --> UC_Inspect
 UC_Garden .> UC_Walk : <<include>>
@@ -60,7 +71,8 @@ legend bottom
   full-width 4:1 library background. Clicking or keyboard-activating
   the button triggers IDLE → THROWING → CHASING → CATCHING → RETURNING
   → IDLE once; it never autoplays. The cat catches the ball and returns.
-  Decorative snow falls, with no snow piles or drifts. Play is not persisted.
+  Decorative snow falls and slowly accumulates on the floor and a
+  Christmas tree while the footer is visible. Play is not persisted.
   No footer contact block; contact links appear on explicit request.
   No account, backend, tracking, reused foreground game asset, sound or external runtime dependency.
   One locally stored MIT-licensed library background is recorded in the asset register.

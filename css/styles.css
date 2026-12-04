@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   --page: #FFA5AB;
+  --cream: #FFF1EB;
   --surface: #FFC1C6;
   --surface-raised: #FFB6BD;
   --ink: #450920;
@@ -128,9 +129,8 @@ li { text-wrap: pretty; }
   top: 0;
   padding: 12px 0 0;
   border-bottom: 1px solid rgb(69 9 32 / 12%);
-  background: rgb(255 165 171 / 94%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  /* Solid instead of backdrop blur: blurring the animated background every frame was the costliest effect. */
+  background: rgb(255 165 171 / 97%);
 }
 
 .header-inner {
@@ -165,7 +165,7 @@ li { text-wrap: pretty; }
   height: 38px;
   flex: 0 0 auto;
   place-items: center;
-  color: #fff1f2;
+  color: var(--cream);
   border: 1px solid var(--accent-deep);
   border-radius: 3px;
   background: var(--accent-deep);
@@ -200,7 +200,7 @@ li { text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  color: #fff1f2;
+  color: var(--cream);
   border: 1px solid transparent;
   border-radius: 3px;
   font: 12px var(--font-mono);
@@ -209,7 +209,7 @@ li { text-wrap: pretty; }
 }
 .nav-list a:hover,
 .nav-list a[aria-current="page"] {
-  color: #fff1f2;
+  color: var(--cream);
   border-color: var(--accent-bright);
   background: var(--accent-deep);
 }
@@ -348,7 +348,6 @@ li { text-wrap: pretty; }
   max-width: 12ch;
   margin: 0 0 15px;
   color: var(--ink);
-  font-size: clamp(58px, 7.3vw, 106px);
   font-weight: 730;
   letter-spacing: 0;
   line-height: 0.95;
@@ -382,7 +381,7 @@ li { text-wrap: pretty; }
   border: 1px solid var(--accent);
   border-radius: 3px;
   background: var(--accent);
-  color: #fff1f2;
+  color: var(--cream);
   font: 600 13px var(--font-mono);
   text-decoration: none;
   transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out, translate 160ms ease-out;
@@ -390,7 +389,7 @@ li { text-wrap: pretty; }
 .editorial-link:hover {
   border-color: var(--accent-bright);
   background: var(--accent-bright);
-  color: #fff1f2;
+  color: var(--cream);
   translate: 0 -2px;
 }
 .quiet-link {
@@ -431,7 +430,7 @@ li { text-wrap: pretty; }
   line-height: 1.7;
 }
 .terminal-window {
-  --ink: #fff1f2;
+  --ink: #FFF1F2;
   --muted: #ffd3d8;
   --quiet: #ffa5ab;
   --accent-bright: #ffa5ab;
@@ -502,7 +501,7 @@ li { text-wrap: pretty; }
 }
 .terminal-entry { display: grid; gap: 8px; }
 .terminal-log p { max-width: 72ch; margin: 0; }
-.terminal-command-line { color: #fff1f2; font-weight: 700; }
+.terminal-command-line { color: var(--cream); font-weight: 700; }
 .terminal-response { color: var(--muted); }
 .terminal-help-list { display: grid; gap: 0; margin: 4px 0 0; }
 .terminal-help-list > div { display: grid; grid-template-columns: minmax(9ch, 10ch) minmax(0, 1fr); align-items: center; gap: 8px; }
@@ -513,7 +512,7 @@ li { text-wrap: pretty; }
   padding: 4px 0;
   border: 0;
   background: transparent;
-  color: #fff1f2;
+  color: var(--cream);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -573,12 +572,12 @@ li { text-wrap: pretty; }
   border: 1px solid #450920;
   border-radius: 2px;
   background: #450920;
-  color: #fff1f2;
+  color: var(--cream);
   font: 13px var(--font-mono);
   cursor: pointer;
   transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out, scale 150ms ease-out;
 }
-.terminal-submit:hover { border-color: #A53860; background: #A53860; color: #fff1f2; }
+.terminal-submit:hover { border-color: #A53860; background: #A53860; color: var(--cream); }
 .terminal-hint {
   display: flex;
   flex-wrap: wrap;
@@ -657,7 +656,7 @@ li { text-wrap: pretty; }
   align-items: center;
   gap: 8px;
   padding: 7px 9px;
-  color: #fff1f2;
+  color: var(--cream);
   border: 1px solid #450920;
   background: #450920;
   box-shadow: 2px 2px 0 rgb(69 9 32 / 18%);
@@ -668,7 +667,7 @@ li { text-wrap: pretty; }
 .stack-item:hover {
   border-color: var(--accent-bright);
   background: #A53860;
-  color: #fff1f2;
+  color: var(--cream);
   translate: 0 -1px;
 }
 .stack-glyph { flex: 0 0 auto; color: var(--accent); font-size: 15px; }
@@ -724,7 +723,7 @@ li { text-wrap: pretty; }
   padding: 0 15px;
   border: 2px solid var(--button-face);
   background: var(--button-face);
-  color: #fff1f2;
+  color: var(--cream);
   font: 700 14px var(--font-mono);
   cursor: pointer;
   transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, scale 140ms ease-out;
@@ -747,7 +746,7 @@ li { text-wrap: pretty; }
   background: #83ad72;
   box-shadow: 5px 5px 0 rgb(69 9 32 / 22%);
 }
-.garden-interaction-hint { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 6px 10px; border: 2px solid #450920; background: #fff1eb; color: #450920; font: 700 14px/1.2 var(--font-mono); pointer-events: none; }
+.garden-interaction-hint { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 6px 10px; border: 2px solid #450920; background: var(--cream); color: #450920; font: 700 14px/1.2 var(--font-mono); pointer-events: none; }
 .garden-interaction-hint[hidden] { display: none; }
 #garden-canvas {
   display: block;
@@ -756,8 +755,9 @@ li { text-wrap: pretty; }
   aspect-ratio: 1.75;
   image-rendering: pixelated;
   touch-action: manipulation;
-  cursor: crosshair;
+  cursor: default;
 }
+#garden-canvas.is-over-object { cursor: pointer; }
 #garden-canvas:focus-visible { outline-offset: -5px; }
 .garden-controls-wrap {
   display: flex;
@@ -802,7 +802,7 @@ li { text-wrap: pretty; }
 .garden-project-list span,
 .garden-shed-projects p { display: block; margin: 4px 0 0; color: #450920; font-size: 14px; line-height: 1.6; }
 .garden-tool-tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; margin: 6px 0 0; list-style: none; }
-.garden-tool-tags li { padding: 4px 7px; background: #450920; color: #FFF1F2; font: 12px/1.45 var(--font-mono); }
+.garden-tool-tags li { padding: 4px 7px; background: #450920; color: var(--cream); font: 12px/1.45 var(--font-mono); }
 .garden-list {
   padding: 18px 0 0;
   border-top: 1px solid rgb(69 9 32 / 18%);
@@ -821,8 +821,8 @@ li { text-wrap: pretty; }
 .journal-items li { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--accent-deep); font: 14px/1.35 var(--font-mono); }
 .journal-items li:not(.is-found) { opacity: .72; }
 .journal-icon { display: grid; flex: 0 0 26px; width: 26px; height: 26px; place-items: center; border: 1px solid var(--accent-deep); background: var(--surface); color: var(--accent-deep); font-weight: 700; }
-.journal-items .is-found .journal-icon { background: #DA627D; color: #fff1eb; }
-.garden-achievement-toast { position: fixed; right: 18px; bottom: 18px; z-index: 1100; max-width: min(420px, calc(100vw - 36px)); padding: 14px 18px; border: 3px solid #450920; background: #fff1eb; color: #450920; box-shadow: 6px 6px 0 #A53860; font: 700 15px/1.45 var(--font-mono); }
+.journal-items .is-found .journal-icon { background: #DA627D; color: var(--cream); }
+.garden-achievement-toast { position: fixed; right: 18px; bottom: 18px; z-index: 1100; max-width: min(420px, calc(100vw - 36px)); padding: 14px 18px; border: 3px solid #450920; background: var(--cream); color: #450920; box-shadow: 6px 6px 0 #A53860; font: 700 15px/1.45 var(--font-mono); }
 .garden-achievement-toast[hidden] { display: none; }
 .garden-achievement-toast.is-appearing { animation: garden-toast-pop 320ms steps(4, end) both; }
 .garden-achievement-toast.is-master { border-color: #d7ad4f; box-shadow: 6px 6px 0 #A53860, 0 0 0 5px #fff1b3; }
@@ -846,7 +846,7 @@ li { text-wrap: pretty; }
   padding: 0 15px;
   border: 2px solid #450920;
   background: #450920;
-  color: #fff1f2;
+  color: var(--cream);
   font: 700 12px var(--font-mono);
   cursor: pointer;
   list-style: none;
@@ -936,7 +936,7 @@ li { text-wrap: pretty; }
   left: var(--flake-x);
   width: var(--flake-size, 4px);
   height: var(--flake-size, 4px);
-  background: #fff1f2;
+  background: var(--cream);
   box-shadow: 3px 3px 0 rgb(255 241 242 / 48%);
   opacity: 0;
   image-rendering: pixelated;
@@ -995,7 +995,6 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   .nav-list a { padding-inline: 10px; font-size: 11px; }
   .brand-name { font-size: 12px; }
   .home-hero { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.98fr); gap: 30px; }
-  .hero-copy h1 { font-size: clamp(54px, 7.5vw, 82px); }
   .terminal-form { grid-template-columns: auto minmax(70px, 1fr) auto; }
   .garden-layout { grid-template-columns: minmax(0, 1fr); }
   .garden-world-column { width: 100%; }
@@ -1047,7 +1046,7 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   .nav-list a { width: 100%; min-height: 44px; padding: 0 7px; border-radius: 2px; font-size: 11px; text-align: center; }
   .page-main { width: min(100% - (2 * var(--page-gutter)), var(--content-width)); padding: 34px 28px 52px; margin-top: 15px; border-radius: 5px; }
   .home-hero { min-height: 0; grid-template-columns: 1fr; gap: 39px; padding: 22px 0 63px; }
-  .hero-copy h1 { max-width: 11ch; font-size: clamp(58px, 12vw, 88px); }
+  .hero-copy h1 { max-width: 11ch; }
   .terminal-intro h2 { max-width: 24ch; }
   .stack-section { padding-top: 6px; }
   .stack-grid { grid-template-columns: 1fr; }
@@ -1067,7 +1066,6 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   .language-picker > summary { min-width: 88px; gap: 10px; padding-inline: 8px; font-size: 12px; }
   .page-main { padding: 28px 19px 42px; }
   .home-hero { gap: 34px; padding-top: 18px; }
-  .hero-copy h1 { font-size: clamp(52px, 13vw, 72px); }
   .hero-subtitle { font-size: 19px; }
   .hero-links { align-items: stretch; flex-direction: column; }
   .editorial-link,
@@ -1282,7 +1280,6 @@ select,
 
 .hero-copy h1 {
   max-width: 9ch;
-  font-size: clamp(60px, 7.4vw, 104px);
   line-height: 0.98;
 }
 
@@ -1320,7 +1317,7 @@ select,
   max-height: 430px;
   padding: 6px 5px 14px;
 }
-.terminal-response { color: #FFE0E3; }
+.terminal-response { color: #FFD3D8; }
 .terminal-form { margin-top: 12px; }
 .terminal-form label,
 .terminal-hint { font-size: 11px; }
@@ -1423,14 +1420,13 @@ select,
 
 @media (max-width: 1040px) {
   .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 24px; }
-  .hero-copy h1 { font-size: clamp(54px, 6.4vw, 78px); }
   .projects-heading { align-items: start; }
 }
 
 @media (max-width: 760px) {
   .page-main { padding: 12px; }
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 22px 16px; }
-  .hero-copy h1 { max-width: 10ch; font-size: clamp(56px, 13vw, 82px); }
+  .hero-copy h1 { max-width: 10ch; }
   .projects-section { padding-top: 32px; }
   .projects-heading { display: block; }
   .projects-heading > p { margin-top: 8px; }
@@ -1440,7 +1436,6 @@ select,
 
 @media (max-width: 520px) {
   .home-hero { padding: 20px 13px; }
-  .hero-copy h1 { font-size: clamp(52px, 14vw, 68px); }
   .hero-links { align-items: stretch; }
   .editorial-link,
   .quiet-link { flex: 1 1 auto; }
@@ -1454,3 +1449,738 @@ select,
   .featured-project-card:hover,
   .pet-play-button:hover { translate: none; }
 }
+
+/* Design polish P0 (4 Dec 2026): fixes for broken layouts on phones and long translations. */
+h1,
+h2,
+h3 { overflow-wrap: anywhere; hyphens: auto; }
+
+@media (max-width: 560px) {
+  /* A taller, closer garden view on phones: tiles stay tappable and the camera follows the player. */
+  #garden-canvas { aspect-ratio: 1 / 1; max-height: 70svh; }
+}
+
+@media (max-width: 520px) {
+  .section-heading h2 { font-size: clamp(26px, 7.4vw, 37px); }
+}
+
+@media (max-width: 760px) {
+  /* The 4:1 scene stays whole; the play button moves below it at a readable, tappable size. */
+  .footer-art { overflow: visible; margin-bottom: 64px; }
+  .footer-art .library-backdrop,
+  .footer-art .pixel-scene,
+  .footer-art .footer-snowfall { overflow: hidden; }
+  .pet-play-button {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: auto;
+    left: 50%;
+    min-height: 44px;
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: 13px;
+    transform: translateX(-50%);
+  }
+  .pet-play-button::before { content: none; }
+  .pet-toy-mark { width: 9px; height: 9px; }
+}
+/* Long translations of "Inspect nearby" (KK/RU) wrap inside the garden frame instead of overflowing it. */
+.garden-controls { min-width: 0; max-width: 100%; }
+.garden-inspect { min-width: 0; flex: 1 1 auto; justify-content: center; text-align: center; }
+
+/* ==========================================================================
+   Design polish P1 (4 Dec 2026): one type scale, one spacing scale, calmer
+   effects and shared hover/focus states. Same palette, copy and layout.
+   ========================================================================== */
+:root {
+  /* Type scale: 6 steps. */
+  --fs-xs: 12px;     /* labels, kickers, tags, hints */
+  --fs-sm: 14px;     /* secondary text, buttons, console */
+  --fs-md: 16px;     /* body */
+  --fs-lg: 20px;     /* card and panel titles */
+  --fs-xl: clamp(28px, 3.4vw, 42px);   /* section titles */
+  --fs-display: clamp(56px, 7.2vw, 100px);
+  /* Spacing scale. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --section-gap: clamp(48px, 6vw, 72px);
+  /* Small accent text needs more contrast than #A53860 gives on the pink surfaces. */
+  --accent-text: #7a2947;
+}
+
+/* Calmer surfaces: lighter background grid, no scanlines, one border fewer. */
+body::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgb(255 193 198 / 40%), transparent 100%),
+    linear-gradient(90deg, rgb(69 9 32 / 2.5%) 1px, transparent 1px),
+    linear-gradient(rgb(69 9 32 / 2.5%) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+h2,
+h3 { text-shadow: none; }
+.hero-subtitle { text-shadow: none; }
+.home-hero { border-color: transparent; }
+
+/* Type scale applied. */
+.hero-copy h1 { font-size: var(--fs-display); }
+.hero-subtitle { font-size: var(--fs-lg); }
+.hero-statement { font-size: var(--fs-md); }
+.terminal-intro h2,
+.projects-heading h2,
+.section-heading h2 { font-size: var(--fs-xl); line-height: 1.1; }
+.garden-heading h3,
+.garden-journal h3 { font-size: clamp(22px, 2.4vw, 28px); }
+.featured-project-card h3,
+.garden-panel h4,
+.privacy-note h3 { font-size: var(--fs-lg); }
+.stack-category h3,
+.garden-journal h4,
+.garden-fallback-list h4 { font-size: var(--fs-md); }
+.terminal-intro > p:last-child,
+.projects-heading > p,
+.section-heading > p:last-child,
+.project-description,
+.terminal-log,
+.garden-panel > p:not(.garden-panel-kicker),
+.garden-shed-projects strong,
+.journal-items li,
+.stack-item { font-size: var(--fs-sm); }
+.nav-list a,
+.language-picker > summary,
+.language-option,
+.editorial-link,
+.quiet-link,
+.terminal-submit,
+.garden-top-actions button,
+.garden-journal button,
+.garden-inspect,
+.pet-play-button,
+.full-stack-details > summary { font-size: var(--fs-sm); }
+.eyebrow,
+.section-kicker,
+.privacy-label,
+.garden-eyebrow,
+.garden-panel-kicker,
+.terminal-bar,
+.terminal-live,
+.terminal-hint,
+.terminal-form label,
+.project-technology-list li,
+.garden-tool-tags li,
+.footer-home,
+.footer-bottom p,
+.garden-achievement-count { font-size: var(--fs-xs); }
+.garden-counter { font-size: var(--fs-md); }
+.project-number { min-height: 48px; font-size: var(--fs-xs); }
+.eyebrow,
+.section-kicker,
+.privacy-note .privacy-label { color: var(--accent-text); }
+
+/* Spacing: the same rhythm between every section. */
+.home-hero { align-items: start; }
+.hero-copy { padding-top: var(--space-3); }
+.projects-section { padding: var(--section-gap) 0 0; }
+.projects-heading { margin-bottom: var(--space-5); }
+.stack-section { padding: var(--section-gap) 0 var(--space-5); }
+.section-heading { margin-bottom: var(--space-5); }
+.section-heading h2 { margin-bottom: 0; }
+.garden-heading { margin-bottom: var(--space-5); }
+.full-stack-details { margin-top: var(--space-5); }
+
+/* One button behaviour: colour swap plus a 1 px lift on hover, a small press on click. */
+.nav-list a,
+.language-picker > summary,
+.language-option,
+.editorial-link,
+.quiet-link,
+.terminal-submit,
+.garden-top-actions button,
+.garden-journal button,
+.garden-controls button,
+.garden-inspect,
+.pet-play-button,
+.full-stack-details > summary {
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, translate 150ms ease-out, scale 120ms ease-out;
+}
+.editorial-link:hover,
+.quiet-link:hover,
+.terminal-submit:hover,
+.garden-top-actions button:hover,
+.garden-journal button:hover,
+.garden-controls button:hover,
+.garden-inspect:hover,
+.pet-play-button:hover,
+.full-stack-details > summary:hover { translate: 0 -1px; }
+.garden-top-actions button:active,
+.garden-journal button:active,
+.full-stack-details > summary:active,
+.pet-play-button:active { scale: 0.97; }
+.quiet-link:hover { border-color: var(--button-face); background: rgb(165 56 96 / 14%); }
+.footer-home { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.24em; transition: text-decoration-color 150ms ease-out, color 150ms ease-out; }
+.footer-home:hover { color: var(--ink); text-decoration-color: currentColor; }
+.terminal-result-link:hover { text-decoration-thickness: 2px; }
+
+/* One focus ring everywhere, including the canvas, console log, dialog and summaries. */
+:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
+#garden-canvas:focus-visible,
+.terminal-log:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: -4px; }
+.terminal-window :focus-visible { outline-color: #FFA5AB; }
+.footer-art :focus-visible { outline-color: var(--cream); }
+
+/* Long paragraphs wrap normally; "pretty" made the last lines of the privacy note look ragged. */
+.privacy-note > p:last-child,
+.garden-heading p:last-child { text-wrap: wrap; }
+.privacy-note > p:last-child { max-width: 65ch; }
+
+/* Garden: the notes panel scrolls inside the map's height instead of stretching the layout. */
+.garden-layout { align-items: stretch; }
+.garden-panel { height: 0; min-height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-color: rgb(165 56 96 / 50%) transparent; }
+/* Reserve room for the longer "found" message so the map does not jump when a plant is discovered. */
+.garden-progress { width: min(100%, 360px); }
+.garden-counter { min-height: 2.7em; text-align: right; }
+/* The inspect hint now lives in the controls row and keeps its space when hidden. */
+.garden-interaction-hint { position: static; display: inline-block; padding: 6px 10px; font-size: var(--fs-sm); }
+.garden-interaction-hint[hidden] { display: inline-block; visibility: hidden; }
+
+@media (max-width: 1040px) {
+  .garden-panel { height: auto; min-height: 170px; max-height: 26rem; }
+}
+@media (max-width: 760px) {
+  .garden-progress { width: 100%; }
+  .garden-counter { min-height: 0; text-align: left; }
+  .garden-interaction-hint { order: -1; }
+}
+@media (max-width: 520px) {
+  .section-heading h2 { font-size: clamp(26px, 7.4vw, 34px); }
+  .hero-subtitle { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link:hover,
+  .quiet-link:hover,
+  .terminal-submit:hover,
+  .garden-top-actions button:hover,
+  .garden-journal button:hover,
+  .garden-controls button:hover,
+  .garden-inspect:hover,
+  .pet-play-button:hover,
+  .full-stack-details > summary:hover { translate: none; }
+}
+.hero-subtitle { max-width: 36ch; }
+@media (max-width: 760px) {
+  .garden-interaction-hint[hidden] { display: none; }
+}
+
+/* Design polish P2: soft afternoon light over the garden (warm top-left, gentle vignette). */
+.garden-canvas-frame { position: relative; }
+.garden-canvas-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 22% 12%, rgb(255 236 190 / 16%), transparent 70%),
+    radial-gradient(ellipse 120% 110% at 50% 45%, transparent 62%, rgb(69 9 32 / 16%) 100%);
+}
+
+/* Design polish P2-3: custom cursor, a pixel cat paw everywhere and a pixel flower on things you can click.
+   Fine pointers only; the system cursor is the fallback, and text fields keep the I-beam. */
+@media (pointer: fine) {
+  :root {
+    --cursor-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='2' y='6' width='4' height='7' fill='%23450920'/%3E%3Crect x='1' y='7' width='6' height='5' fill='%23450920'/%3E%3Crect x='2' y='7' width='4' height='5' fill='%23FFF1C8'/%3E%3Crect x='7' y='1' width='4' height='7' fill='%23450920'/%3E%3Crect x='6' y='2' width='6' height='5' fill='%23450920'/%3E%3Crect x='7' y='2' width='4' height='5' fill='%23FFF1C8'/%3E%3Crect x='13' y='1' width='4' height='7' fill='%23450920'/%3E%3Crect x='12' y='2' width='6' height='5' fill='%23450920'/%3E%3Crect x='13' y='2' width='4' height='5' fill='%23FFF1C8'/%3E%3Crect x='18' y='6' width='4' height='7' fill='%23450920'/%3E%3Crect x='17' y='7' width='6' height='5' fill='%23450920'/%3E%3Crect x='18' y='7' width='4' height='5' fill='%23FFF1C8'/%3E%3Crect x='6' y='11' width='12' height='12' fill='%23450920'/%3E%3Crect x='5' y='12' width='14' height='10' fill='%23450920'/%3E%3Crect x='6' y='12' width='12' height='10' fill='%23FFF1C8'/%3E%3Crect x='3' y='9' width='2' height='2' fill='%23FFA5AB'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%23FFA5AB'/%3E%3Crect x='14' y='4' width='2' height='2' fill='%23FFA5AB'/%3E%3Crect x='19' y='9' width='2' height='2' fill='%23FFA5AB'/%3E%3Crect x='8' y='15' width='8' height='5' fill='%23FFA5AB'/%3E%3Crect x='10' y='14' width='4' height='1' fill='%23FFA5AB'/%3E%3C/svg%3E") 9 3, auto;
+    --cursor-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='11' y='14' width='2' height='9' fill='%23450920'/%3E%3Crect x='13' y='17' width='5' height='3' fill='%23450920'/%3E%3Crect x='14' y='18' width='3' height='1' fill='%237fae5f'/%3E%3Crect x='9' y='0' width='6' height='8' fill='%23450920'/%3E%3Crect x='8' y='1' width='8' height='6' fill='%23450920'/%3E%3Crect x='9' y='1' width='6' height='6' fill='%23DA627D'/%3E%3Crect x='2' y='5' width='6' height='8' fill='%23450920'/%3E%3Crect x='1' y='6' width='8' height='6' fill='%23450920'/%3E%3Crect x='2' y='6' width='6' height='6' fill='%23DA627D'/%3E%3Crect x='16' y='5' width='6' height='8' fill='%23450920'/%3E%3Crect x='15' y='6' width='8' height='6' fill='%23450920'/%3E%3Crect x='16' y='6' width='6' height='6' fill='%23DA627D'/%3E%3Crect x='5' y='10' width='5' height='6' fill='%23450920'/%3E%3Crect x='4' y='11' width='7' height='4' fill='%23450920'/%3E%3Crect x='5' y='11' width='5' height='4' fill='%23A53860'/%3E%3Crect x='14' y='10' width='5' height='6' fill='%23450920'/%3E%3Crect x='13' y='11' width='7' height='4' fill='%23450920'/%3E%3Crect x='14' y='11' width='5' height='4' fill='%23A53860'/%3E%3Crect x='9' y='5' width='6' height='8' fill='%23450920'/%3E%3Crect x='8' y='6' width='8' height='6' fill='%23450920'/%3E%3Crect x='9' y='6' width='6' height='6' fill='%23FFF1C8'/%3E%3Crect x='10' y='7' width='4' height='4' fill='%23E8C870'/%3E%3C/svg%3E") 12 9, pointer;
+  }
+  html, body, #garden-canvas { cursor: var(--cursor-paw); }
+  a[href], button:not(:disabled), summary, label[for], select, [role="button"], .language-option,
+  #garden-canvas.is-over-object, .footer-art object, .pet-play-button:not(:disabled) { cursor: var(--cursor-flower); }
+  input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"]), textarea { cursor: text; }
+}
+
+/* Design polish P2-2: invisible button over the footer cat (moved by js/pet-animation.js), at least 44 px. */
+.pet-cat-button {
+  position: absolute;
+  z-index: 3;
+  left: 67.8%;
+  top: 70%;
+  width: max(44px, 8%);
+  height: max(44px, 24%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pet-cat-button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+/* Design polish P2-4: journal and achievement toast on the shared type scale and tokens. */
+.garden-journal { box-shadow: 6px 6px 0 var(--accent-deep); }
+.garden-journal > p { color: var(--accent-text); font-size: var(--fs-sm); }
+.garden-journal button { font-size: var(--fs-sm); }
+.garden-achievement-toast { border-color: var(--accent-deep); color: var(--accent-deep); box-shadow: 5px 5px 0 var(--button-face); font-size: var(--fs-sm); }
+
+/* ==========================================================================
+   Round 2 (4 Dec 2026): pixel name, compact console, sakura petals,
+   slimmer garden header and notes.
+   ========================================================================== */
+
+/* Pixel-lettered name. js/pixel-title.js draws it as an SVG background; the real text stays for screen readers,
+   search and copy. Without JS the normal heading shows. */
+.hero-copy h1.is-pixel {
+  width: min(100%, 560px);
+  max-width: none;
+  aspect-ratio: var(--pixel-ratio, 2.6);
+  margin-bottom: 18px;
+  overflow: hidden;
+  color: transparent;
+  background: var(--pixel-name) left top / contain no-repeat;
+  font-size: 0;
+  line-height: 0;
+  text-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Compact console: shorter log, tighter rows, help list in two columns on wide screens. */
+.home-hero { align-items: center; }
+.terminal-bar { min-height: 36px; }
+.terminal-console { padding: 10px 13px 12px; }
+.terminal-log { min-height: 0; height: clamp(200px, 30vh, 260px); max-height: none; gap: 10px; padding: 4px 4px 8px; font-size: 13px; line-height: 1.45; }
+.terminal-help-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+.terminal-help-list > div { grid-template-columns: minmax(8ch, 9ch) minmax(0, 1fr); gap: 6px; }
+.terminal-form { margin-top: 8px; }
+.terminal-hint { margin-top: 6px; }
+@media (max-width: 760px) {
+  .terminal-log { height: 240px; min-height: 0; max-height: none; }
+  .terminal-help-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Garden header is now one slim bar: counter + progress on the left, buttons on the right. */
+.garden-heading { align-items: center; margin-bottom: var(--space-4); }
+.garden-progress { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 16px; }
+.garden-counter { min-height: 0; margin: 0; text-align: left; }
+.garden-progress-track { flex: 1 1 160px; max-width: 280px; }
+.garden-achievement-count { margin: 0; }
+.garden-top-actions { margin-left: auto; }
+
+/* Smaller garden notes: narrower column, smaller type, compact stamp. */
+.garden-layout { grid-template-columns: minmax(0, 1fr) minmax(200px, 250px); gap: 14px; }
+.garden-panel { padding: 12px 14px; }
+.garden-panel h4 { margin-bottom: 6px; font-size: 17px; }
+.garden-panel-stamp { width: 32px; height: 32px; margin: 0 0 6px 8px; font-size: 20px; }
+.garden-panel > p:not(.garden-panel-kicker),
+.garden-panel .garden-panel-meta,
+.garden-shed-projects p { font-size: 13px; line-height: 1.5; }
+.garden-shed-projects strong { font-size: 13px; }
+.garden-projects-heading { margin: 12px 0 6px; font-size: 13px; }
+@media (max-width: 1040px) {
+  .garden-layout { grid-template-columns: minmax(0, 1fr); }
+  .garden-panel { min-height: 0; max-height: 16rem; }
+}
+
+/* Sakura petals drifting behind the page (js/sakura.js); decorative, behind all content. */
+.sakura-layer { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.terminal-help-list > div { grid-template-columns: minmax(10ch, 10.5ch) minmax(0, 1fr); }
+/* Notes fit their content instead of stretching to the map height; long lists scroll. */
+.garden-panel { height: auto; min-height: 0; max-height: 440px; align-self: start; }
+
+/* ==========================================================================
+   Round 3: pixel headings, hero air, theme colours for pixel text.
+   ========================================================================== */
+:root { --pixel-face: #450920; --pixel-shadow: #DA627D; }
+.pixel-heading { text-shadow: none; letter-spacing: 0; }
+.pixel-word {
+  display: inline-block;
+  width: calc(var(--cells) * 0.1em);
+  height: 0.9em;
+  margin: 0 0.3em 0.12em 0;
+  vertical-align: top;
+  filter: drop-shadow(0.03em 0.03em 0 var(--pixel-shadow));
+}
+.pixel-ink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--pixel-face);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* Sizes are whole multiples of 10 px so every font pixel lands on whole screen pixels. */
+.hero-copy h1.pixel-heading { max-width: 7.5em; margin-bottom: 0.25em; font-size: 70px; font-size: round(down, clamp(50px, 6.4vw, 90px), 10px); line-height: 1; }
+.projects-heading h2.pixel-heading,
+.section-heading h2.pixel-heading { font-size: 40px; font-size: round(down, clamp(30px, 3.6vw, 50px), 10px); line-height: 1; }
+.privacy-note h3.pixel-heading,
+.garden-journal h3.pixel-heading { font-size: 30px; font-size: round(down, clamp(20px, 2.4vw, 30px), 10px); line-height: 1; }
+/* A little more air above and below the first screen. */
+.home-hero { padding-block: clamp(40px, 6vw, 84px); margin-bottom: clamp(16px, 3vw, 40px); }
+
+/* Garden side column: notes, then Cat hint, then the keys and Inspect, all beside the map. */
+.garden-side { display: flex; min-width: 0; flex-direction: column; gap: 12px; align-self: start; }
+.garden-side .garden-panel { align-self: stretch; }
+.garden-side .garden-controls-wrap { margin: 0; }
+.garden-side .garden-controls { flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+.garden-side .garden-inspect { flex: 1 1 140px; }
+.garden-side .garden-interaction-hint { display: none; }
+.garden-hint-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 2px solid var(--accent-deep);
+  background: #FF9F43;
+  color: #450920;
+  font: 700 var(--fs-sm)/1.2 var(--font-mono);
+  box-shadow: 3px 3px 0 var(--accent-deep);
+  cursor: pointer;
+  transition: translate 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+.garden-hint-button:hover { background: #FFB766; translate: 0 -1px; box-shadow: 4px 4px 0 var(--accent-deep); }
+.garden-hint-button:active { translate: 1px 1px; box-shadow: 1px 1px 0 var(--accent-deep); }
+/* Tiny pixel cat face on the hint button. */
+.garden-hint-cat {
+  width: 18px;
+  height: 14px;
+  background:
+    linear-gradient(#450920 0 0) 5px 7px / 2px 2px,
+    linear-gradient(#450920 0 0) 11px 7px / 2px 2px,
+    linear-gradient(#DA627D 0 0) 8px 10px / 2px 2px,
+    linear-gradient(#fff1eb 0 0) 3px 4px / 12px 10px,
+    linear-gradient(#c8641f 0 0) 0 0 / 4px 4px,
+    linear-gradient(#c8641f 0 0) 14px 0 / 4px 4px,
+    linear-gradient(#c8641f 0 0) 0 2px / 18px 12px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+/* Hint and status bubble at the top of the map. */
+.garden-map-message {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid #450920;
+  background: #fff1eb;
+  color: #450920;
+  font: 700 var(--fs-sm)/1.35 var(--font-mono);
+  box-shadow: 3px 3px 0 #A53860;
+  text-align: center;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.garden-map-message[hidden] { display: none; }
+@media (max-width: 1040px) {
+  .garden-layout { grid-template-columns: minmax(0, 1fr); }
+  .garden-side { display: grid; grid-template-columns: minmax(0, 1fr); }
+  /* On small screens the keys sit right under the map, then the hint, then the notes. */
+  .garden-side .garden-controls-wrap { order: -2; }
+  .garden-side .garden-hint-button { order: -1; }
+}
+
+/* Day / night toggle in the header (theme is not stored; it follows the system preference on load). */
+.theme-toggle {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-right: 8px;
+  border: 2px solid var(--button-face);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.theme-toggle:hover { background: rgb(165 56 96 / 14%); }
+.theme-icon {
+  width: 20px;
+  height: 20px;
+  /* Pixel sun. */
+  background:
+    linear-gradient(#A53860 0 0) 8px 0 / 4px 3px,
+    linear-gradient(#A53860 0 0) 8px 17px / 4px 3px,
+    linear-gradient(#A53860 0 0) 0 8px / 3px 4px,
+    linear-gradient(#A53860 0 0) 17px 8px / 3px 4px,
+    linear-gradient(#DA627D 0 0) 5px 5px / 10px 10px;
+  background-repeat: no-repeat;
+}
+[data-theme="night"] .theme-icon {
+  /* Pixel moon. */
+  background:
+    linear-gradient(#2d1420 0 0) 9px 1px / 9px 11px,
+    linear-gradient(#FFE3A3 0 0) 3px 2px / 12px 16px,
+    linear-gradient(#FFE3A3 0 0) 1px 5px / 16px 10px;
+  background-repeat: no-repeat;
+}
+
+/* ===== Night theme: deep plum surfaces, light pink text, same accents. Contrast ≥ 4.5:1. ===== */
+html[data-theme="night"] {
+  color-scheme: dark;
+  --page: #170911;
+  --cream: #2d1420;
+  --surface: #221019;
+  --surface-raised: #2b1420;
+  --ink: #FFE3E7;
+  --muted: #F5C6CE;
+  --quiet: #EBB0BC;
+  --line: rgb(255 165 171 / 18%);
+  --line-strong: rgb(255 165 171 / 36%);
+  --accent: #DA627D;
+  --accent-bright: #FF8FA3;
+  --accent-deep: #FFC1C9;
+  --accent-text: #FFA5AB;
+  --pixel-face: #FFE3E7;
+  --pixel-shadow: #A53860;
+  --shadow-panel: 3px 3px 0 rgb(0 0 0 / 35%);
+}
+html[data-theme="night"] body { background: var(--page); color: var(--ink); }
+html[data-theme="night"] body::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgb(165 56 96 / 22%), transparent 100%),
+    linear-gradient(90deg, rgb(255 165 171 / 3.5%) 1px, transparent 1px),
+    linear-gradient(rgb(255 165 171 / 3.5%) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+html[data-theme="night"] .site-header .header-inner,
+html[data-theme="night"] .page-main,
+html[data-theme="night"] .home-hero { background-color: var(--surface); border-color: var(--line-strong); }
+html[data-theme="night"] .home-hero { background-color: var(--surface-raised); }
+html[data-theme="night"] .brand-name,
+html[data-theme="night"] .language-label,
+html[data-theme="night"] .hero-statement,
+html[data-theme="night"] .projects-heading p,
+html[data-theme="night"] .footer-bottom,
+html[data-theme="night"] .footer-home,
+html[data-theme="night"] .privacy-note p { color: var(--ink); }
+html[data-theme="night"] .hero-subtitle { color: #FFA5AB; }
+html[data-theme="night"] .quiet-link { border-color: var(--accent); background: transparent; color: var(--ink); }
+html[data-theme="night"] .theme-toggle { border-color: #FFA5AB; }
+html[data-theme="night"] .featured-project-card { border-color: rgb(255 165 171 / 30%); background: rgb(255 241 235 / 5%); }
+html[data-theme="night"] .featured-project-card:hover { border-color: #FFA5AB; box-shadow: 4px 4px 0 rgb(0 0 0 / 35%); }
+html[data-theme="night"] .project-number { border-color: rgb(255 165 171 / 25%); background: #3a1a2a; color: var(--ink); }
+html[data-theme="night"] .featured-project-card:nth-child(2) .project-number { background: #33213f; }
+html[data-theme="night"] .featured-project-card:nth-child(3) .project-number { background: #3a301f; }
+html[data-theme="night"] .featured-project-card h3,
+html[data-theme="night"] .project-description { color: var(--ink); }
+html[data-theme="night"] .project-technology-list li,
+html[data-theme="night"] .stack-item { border-color: rgb(255 165 171 / 30%); background: #2d1420; color: var(--ink); }
+html[data-theme="night"] .stack-category { border-color: rgb(255 165 171 / 28%); background: #26111c; }
+html[data-theme="night"] .stack-category h3 { color: var(--ink); }
+html[data-theme="night"] .garden-shell { border-color: rgb(255 165 171 / 45%); background: var(--surface); box-shadow: 6px 6px 0 rgb(0 0 0 / 35%); }
+html[data-theme="night"] .garden-counter,
+html[data-theme="night"] .garden-achievement-count { color: var(--ink); }
+html[data-theme="night"] .garden-progress-track { border-color: #FFA5AB; background: transparent; }
+html[data-theme="night"] .garden-panel { border-color: #DA627D; background: #2b1420; color: var(--ink); }
+html[data-theme="night"] .garden-panel h4,
+html[data-theme="night"] .garden-panel > p:not(.garden-panel-kicker),
+html[data-theme="night"] .garden-shed-projects strong,
+html[data-theme="night"] .garden-shed-projects p,
+html[data-theme="night"] .garden-projects-heading { color: var(--ink); }
+html[data-theme="night"] .garden-panel .garden-panel-meta,
+html[data-theme="night"] .garden-panel-kicker { color: #FFA5AB; }
+html[data-theme="night"] .garden-panel-stamp { border-color: #FFA5AB; background: #3a1a2a; color: #FFA5AB; }
+html[data-theme="night"] .garden-canvas-frame { border-color: #FFC1C9; box-shadow: 5px 5px 0 rgb(0 0 0 / 40%); }
+html[data-theme="night"] .garden-hint-button { border-color: #FFC1C9; box-shadow: 3px 3px 0 #000; }
+html[data-theme="night"] .garden-journal { background: #221019; color: var(--ink); border-color: #FFC1C9; box-shadow: 6px 6px 0 #000; }
+html[data-theme="night"] .garden-journal h4,
+html[data-theme="night"] .journal-items li { color: var(--ink); }
+html[data-theme="night"] .full-stack-details > summary { color: #FFF1F2; }
+html[data-theme="night"] .privacy-note { border-color: var(--line-strong); }
+html[data-theme="night"] .language-options { background: #2b1420; border-color: #FFA5AB; }
+html[data-theme="night"] .language-option { color: var(--ink); }
+/* Night garden: deep blue dusk over the map (fireflies are drawn by js/garden.js). */
+html[data-theme="night"] .garden-canvas-frame::after {
+  background:
+    radial-gradient(ellipse 60% 55% at 70% 20%, rgb(255 214 140 / 6%), transparent 70%),
+    linear-gradient(rgb(20 18 60 / 46%), rgb(20 18 60 / 46%)),
+    radial-gradient(ellipse 120% 110% at 50% 45%, transparent 55%, rgb(5 5 20 / 45%) 100%);
+}
+/* The night tint is drawn inside the garden canvas (so fireflies stay bright); the frame keeps only a vignette. */
+html[data-theme="night"] .garden-canvas-frame::after {
+  background: radial-gradient(ellipse 120% 110% at 50% 45%, transparent 55%, rgb(5 5 20 / 45%) 100%);
+}
+/* Slightly see-through page panels so the animated background shows behind them. */
+.page-main { background-color: rgb(255 193 198 / 74%); }
+.home-hero { background-color: rgb(255 182 189 / 62%); }
+html[data-theme="night"] .page-main { background-color: rgb(34 16 25 / 80%); }
+html[data-theme="night"] .home-hero { background-color: rgb(43 20 32 / 70%); }
+html[data-theme="night"] .site-header { border-bottom-color: rgb(255 165 171 / 14%); background: rgb(23 9 17 / 92%); }
+html[data-theme="night"] .header-inner { background: rgb(34 16 25 / 96%); }
+@media (max-width: 760px) { .theme-toggle { width: 40px; height: 40px; margin-right: 4px; } }
+/* The console is a dark panel in both themes; keep its own light text colours at night. */
+html[data-theme="night"] .terminal-section { --cream: #FFF1EB; --ink: #FFF1EB; }
+html[data-theme="night"] .terminal-section .terminal-response { color: #FFD3D8; }
+
+/* ==========================================================================
+   Round 4: visible background layers, hero branch, footer card, tree and snow.
+   ========================================================================== */
+.sakura-grid { z-index: -1; }
+/* Petals, leaves and fireflies float above the content (below the sticky header) so they are actually visible. */
+.sakura-air { z-index: 15; }
+.sakura-layer[hidden], .stack-sky[hidden] { display: none; }
+#tech-stack { position: relative; }
+#tech-stack > :not(.stack-sky) { position: relative; z-index: 1; }
+.stack-sky { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; pointer-events: none; }
+
+/* Hero sakura branch: one composited sway transform plus a few CSS petals. */
+.home-hero { position: relative; }
+.home-hero > .hero-copy,
+.home-hero > .terminal-section { position: relative; z-index: 1; }
+.hero-branch {
+  position: absolute;
+  /* No z-index of its own: the branch art sits behind the terminal, its petals fall in front. */
+  z-index: auto;
+  top: -22px;
+  right: 4px;
+  width: clamp(330px, 50vw, 760px);
+  pointer-events: none;
+}
+.hero-branch img { position: relative; z-index: 0; display: block; width: 100%; height: auto; }
+.hero-petals { z-index: 2; }
+/* The whole SVG sways as one composited layer (no repaint of the blossoms each frame). */
+.hero-branch img {
+  transform-origin: 100% 6%;
+  animation: hero-branch-sway 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-branch-sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(2.2deg); }
+}
+.hero-petals { position: absolute; inset: 20% 10% auto 5%; height: 0; }
+.hero-petals i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: 9px;
+  height: 11px;
+  border-radius: 80% 0 80% 0;
+  background: radial-gradient(circle at 30% 30%, #fff0f5, var(--c, #f9b8cc) 70%);
+  box-shadow: inset -1px -1px 0 rgb(214 95 128 / 35%);
+  opacity: 0;
+  animation: hero-petal-fall var(--t, 9s) cubic-bezier(.35, 0, .65, 1) var(--d, 0s) infinite;
+  will-change: transform, opacity;
+}
+.hero-petals i:nth-child(1) { --x: 20%; --t: 9s; --d: -1s; --dx: -70px; }
+.hero-petals i:nth-child(2) { --x: 38%; --t: 11s; --d: -5s; --dx: -40px; --c: #ffd0d8; }
+.hero-petals i:nth-child(3) { --x: 55%; --t: 8s; --d: -3s; --dx: -90px; }
+.hero-petals i:nth-child(4) { --x: 66%; --t: 12s; --d: -8s; --dx: -30px; --c: #f7a1b5; }
+.hero-petals i:nth-child(5) { --x: 76%; --t: 10s; --d: -2s; --dx: -60px; --c: #fff1eb; }
+.hero-petals i:nth-child(6) { --x: 30%; --t: 13s; --d: -10s; --dx: -50px; --c: #ffd0d8; }
+.hero-petals i:nth-child(7) { --x: 86%; --t: 9.5s; --d: -6s; --dx: -80px; --c: #f7a1b5; }
+@keyframes hero-petal-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  8% { opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * .5 + 18px), 140px) rotate(200deg); }
+  85% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--dx), 300px) rotate(420deg); }
+}
+@media (max-width: 760px) {
+  .hero-branch { top: -6px; right: -6px; width: 350px; }
+}
+
+/* Footer: the privacy note is a compact card beside "Back to top" and the signature. */
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  padding-bottom: 28px;
+}
+.footer-top .privacy-note {
+  padding: 16px 20px;
+  border: 1px solid var(--line-strong);
+  background: rgb(255 193 198 / 82%);
+  box-shadow: var(--shadow-panel);
+}
+.footer-top .footer-bottom { min-height: 0; flex-direction: column; align-items: flex-end; gap: 10px; padding: 0; }
+.footer-top .footer-home {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 16px;
+  border: 2px solid var(--button-face);
+  font-weight: 700;
+}
+.footer-top .footer-home:hover { background: rgb(165 56 96 / 12%); }
+html[data-theme="night"] .footer-top .privacy-note { background: rgb(43 20 32 / 85%); }
+@media (max-width: 760px) {
+  .footer-top { grid-template-columns: minmax(0, 1fr); }
+  .footer-top .footer-bottom { align-items: flex-start; }
+}
+
+/* Footer Christmas tree (twinkling lights) and snow that slowly builds up while the scene is on screen. */
+.footer-xmas-tree {
+  position: absolute;
+  z-index: 1;
+  left: 20.5%;
+  bottom: 15%;
+  width: 9%;
+  height: auto;
+  overflow: visible;
+}
+.footer-xmas-tree .xt-light { animation: xt-twinkle 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+.footer-xmas-tree .xt-light-2 { animation-delay: -.8s; }
+.footer-xmas-tree .xt-light-3 { animation-delay: -1.6s; }
+.footer-xmas-tree .xt-star { animation: xt-star 3s ease-in-out infinite alternate; animation-play-state: paused; }
+.footer-xmas-tree .xt-snow { opacity: 0; animation: snow-build-in 120s linear forwards; animation-play-state: paused; }
+@keyframes xt-twinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes xt-star { from { opacity: .75; } to { opacity: 1; } }
+@keyframes snow-build-in { from { opacity: 0; } 30% { opacity: .35; } to { opacity: 1; } }
+.footer-snow-cover {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.footer-snow-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateY(100%);
+  animation: snow-build-up 150s cubic-bezier(.2, 0, .4, 1) forwards;
+  animation-play-state: paused;
+}
+@keyframes snow-build-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.footer-art.is-in-view .xt-light,
+.footer-art.is-in-view .xt-star,
+.footer-art.is-in-view .xt-snow,
+.footer-art.is-in-view .footer-snow-cover svg { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-branch img, .hero-petals i { animation: none; }
+  .hero-petals { display: none; }
+  .footer-xmas-tree .xt-light, .footer-xmas-tree .xt-star { animation: none; }
+  .footer-xmas-tree .xt-snow { animation: none; opacity: 1; }
+  .footer-snow-cover svg { animation: none; transform: translateY(40%); }
+}
+/* The footer characters are an embedded SVG document (light colour scheme). If its frame inherits the night theme's
+   `color-scheme: dark`, Chrome paints an opaque white backdrop behind the mismatched document, hiding the library. */
+.footer-art .pixel-scene { color-scheme: light; }
+/* Room above the console for the sakura branch on wide screens. */
+@media (min-width: 1041px) {
+  .home-hero { padding-top: calc(clamp(40px, 6vw, 84px) + 64px); }
+}
+@media (max-width: 1040px) {
+  /* Narrow screens: the branch sits in its own band above the name. */
+  .home-hero { padding-top: calc(clamp(40px, 6vw, 84px) + min(18vw, 110px)); }
+  .hero-branch { width: min(92%, 560px); top: -6px; }
+}
+/* Medium widths: the console column is narrow, so the help list uses one column (no mid-word wrapping). */
+@media (max-width: 1100px) {
+  .terminal-help-list { grid-template-columns: minmax(0, 1fr); }
+}
+/* "about --site" tip under the about response. */
+.terminal-tip { margin-top: 6px; color: #FFA5AB; font-style: italic; }
