@@ -26,7 +26,7 @@ rectangle "Single-page static portfolio" {
   usecase "Read privacy statement\nand pixel-art footer\nFR-07" as UC_Privacy
   usecase "Activate localized throw\ncontrol to play the original\ngirl-and-cat fetch scene\nFR-15, AC-32" as UC_PetPlay
   usecase "Open GitHub or LinkedIn from the\nContacts window or contact command\nFR-07, FR-12" as UC_Contact
-  usecase "Switch Day / Night theme\n(not stored; follows system\npreference on load)" as UC_Theme
+  usecase "Switch Day / Night theme\n(not stored; every load\nstarts in day)" as UC_Theme
   usecase "Ask the Cat hint to lead\nto an undiscovered plant" as UC_Hint
   usecase "Pet the footer cat and\nwatch its idle life\n(girl reads while it naps)" as UC_PetCat
   usecase "Type about --site to read\nhow the website is built" as UC_Site

@@ -41,7 +41,7 @@ package "Visitor browser — local runtime" as Browser {
   component "Garden notes panel state\nplant: name · zone · discovery status\nshed: project names + tool tags" as Panel
   component "Semantic text alternative\nscreen reader + canvas-failure fallback" as List
   component "Neofetch profile card\nstatic markup, dark in both themes;\nPackages count from the stack" as Neofetch
-  component "Education renderers\ngit log with release tags ·\ncompleted-subjects test run (names only) ·\nDone / In progress / Backlog board" as Education
+  component "Education renderers\ngit log with release tags ·\ncompleted-subjects flower tree: semester\nflowers release a branch of names ·\nDone / In progress / Backlog board of\nnumbered issue cards" as Education
   component "Architecture layers\nFrontend · Backend · Data & ML · DevOps\n45 tools + learning line" as Stack
   component "Project services\nbuttons (aria-pressed); highlight used tools,\ntouched layers and connectors; live trace" as Services
   artifact "In-memory service selection" as ServiceState
@@ -50,7 +50,7 @@ package "Visitor browser — local runtime" as Browser {
   component "Pet fetch state machine\nIDLE → THROWING → CHASING → CATCHING\n→ RETURNING → IDLE" as PetFSM
   component "Decorative CSS snowfall + Christmas tree\nsnow slowly accumulates on floor and tree\nwhile on screen; reduced-motion: settled, static" as Snow
   component "Idle life\ncat wanders, grooms, naps, pounces;\ngirl sits and reads while the cat naps;\npet-the-cat heart" as IdleLife
-  component "Theme controller\nstarts from prefers-color-scheme;\nnot stored" as Theme
+  component "Theme controller\nevery load starts in day;\nnot stored" as Theme
   component "Animated background\npetals + leaves above content, living grid,\nclouds / tree / butterflies in Tech stack,\nfireflies + code glyphs at night" as Background
   component "Pixel headings\nmasked SVG words, real text kept\nfor assistive technology" as PixelHeadings
   component "Locale controller\nvalidated JSON and lang metadata" as LocaleController

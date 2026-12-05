@@ -1,8 +1,8 @@
 # Design polish — audit and plan
 
-Date: 4 December 2026 · Tool: Claude Code (claude-opus-5-5) · Status: approved by the owner on 4 Dec 2026 ("fix all of them"); in progress
+Date: 4 December 2026 · Tool: Claude Code (claude-opus-5-5) · Status: approved by the owner on 4 Dec 2026 ("fix all of them"); done through Round 5 · Session log: `docs/ai-transcripts/2026-12-04-design-polish.md` 
 
-Scope: visual polish only. Texts, sections, concept (rose palette, monospace pixel style, console, walkable garden, library footer) stay as they are. Nothing she is graded on for TSIS #01 is removed: KK/RU/EN parity, single page, accessibility, `npm test` assertions, documented FR/NFR/AC IDs, no dependencies or build step.
+Scope: visual polish only. Texts, sections, concept (rose palette, monospace pixel style, console, walkable garden, library footer) stay as they are. Nothing graded for TSIS #01 is removed: KK/RU/EN parity, single page, accessibility, `npm test` assertions, documented FR/NFR/AC IDs, no dependencies or build step.
 
 ## How it was checked
 
@@ -20,7 +20,7 @@ Scope: visual polish only. Texts, sections, concept (rose palette, monospace pix
 | P0-2 | **Shed shows the raw id "project-shed"** as the panel title. | desktop-08 | Use the existing `garden.projectShed` translation (already in all three locales). No new text. |
 | P0-3 | **Phone: the garden is 294×168 px**, tiles are about 6 px, so it's too small to tap plants accurately. | phone-04 | On ≤760 px, make the canvas taller (about 4:3) with a minimum tile size of about 12 px; the camera already follows the player. The d-pad stays. |
 | P0-4 | **Phone, Kazakh: the page scrolls sideways** (429 px on a 390 px screen). The one-word heading "Технологияларыммен" doesn't fit at its font size. | measured | Shrink the section headings on small screens (`clamp`) and add `overflow-wrap: anywhere` / `hyphens: auto` to h2. Then re-check all 3 languages at 360/390 px. |
-| P0-5 | **Phone footer: "Throw the ball" is 9 px text** and sits over the scene; the cat is about 30 px wide. | phone-05 | Move the button below the scene on phones (full-size 44 px target, 12–13 px text). The scene's 4:1 shape is pinned by a test and her README, so it stays. See the open question below. |
+| P0-5 | **Phone footer: "Throw the ball" is 9 px text** and sits over the scene; the cat is about 30 px wide. | phone-05 | Move the button below the scene on phones (full-size 44 px target, 12–13 px text). The scene's 4:1 shape is pinned by a test and the README, so it stays. See the open question below. |
 
 ## P1 — cluttered or inconsistent
 
@@ -32,7 +32,7 @@ Scope: visual polish only. Texts, sections, concept (rose palette, monospace pix
 | P1-4 | **"E — Inspect" label** sits on top of the bottom-left of the map and covers tiles. | Move it into the controls row beside "Inspect nearby", or as a small badge above the canvas frame. It stays a live hint. |
 | P1-5 | **Competing effects**: text shadow on every h1/h2/h3, a grid plus scanline background, and nested borders (page → main → hero → card) all at once. | Keep the pixel identity but tone it down: text shadow on h1 only, a lighter background grid, one border fewer around the hero. |
 | P1-6 | **Hover/focus states are uneven.** Some controls lift, some change colour, the canvas uses Chrome's default blue focus ring, and project cards lift on hover without being clickable. | One shared pattern: buttons get colour change + 2 px lift; links get an underline/colour; the focus ring is always the 3 px `--accent-bright` outline (including the canvas, journal, language options, d-pad, summary). Non-clickable cards don't lift. |
-| P1-7 | **Colour palette**: there are many slightly different pinks (#FFC1C6, #FFB6BD, #ffb4bd, #ffb3bd, #FFF1F2, #fff1eb…) plus project-card tints (lilac, beige). | Reduce to her 4 brand colours + 2 light surfaces + 1 cream, all as tokens. Card tints become light versions of the brand colours. Text contrast checked to at least 4.5:1. |
+| P1-7 | **Colour palette**: there are many slightly different pinks (#FFC1C6, #FFB6BD, #ffb4bd, #ffb3bd, #FFF1F2, #fff1eb…) plus project-card tints (lilac, beige). | Reduce to the site's 4 brand colours + 2 light surfaces + 1 cream, all as tokens. Card tints become light versions of the brand colours. Text contrast checked to at least 4.5:1. |
 | P1-8 | **Privacy text line breaks look ragged** (lines break before ~60 ch on desktop). | Use `text-wrap: pretty` and a consistent max-width of 65 ch; no copy change. |
 | P1-9 | **Walking feels slow** and has no target: a far click is 4+ seconds with no marker. | Keep the speed (it's game logic) but show a small target marker on the clicked tile and fade it on arrival. |
 
@@ -40,9 +40,9 @@ Scope: visual polish only. Texts, sections, concept (rose palette, monospace pix
 
 | # | Item | Plan |
 |---|---|---|
-| P2-1 | **Garden atmosphere** (requested). | Layered depth: a back row of tall hedges/trees along the top fence, the existing middle ground, and a front row of grass tufts along the bottom edge drawn above the player. More varied flowers (tulip, daisy, lavender, bell) in her palette. Soft warm light: a gentle radial tint and a short evening fade at the pond. Ambient life: swaying grass tufts, a few drifting petals, 3–4 butterflies, fireflies near the pond. Everything is drawn into a cached background layer, so only small sprites redraw. 10 fps scenery loop, only when visible (the existing IntersectionObserver + visibility checks), all off with reduced motion. |
+| P2-1 | **Garden atmosphere** (requested). | Layered depth: a back row of tall hedges/trees along the top fence, the existing middle ground, and a front row of grass tufts along the bottom edge drawn above the player. More varied flowers (tulip, daisy, lavender, bell) in the site palette. Soft warm light: a gentle radial tint and a short evening fade at the pond. Ambient life: swaying grass tufts, a few drifting petals, 3–4 butterflies, fireflies near the pond. Everything is drawn into a cached background layer, so only small sprites redraw. 10 fps scenery loop, only when visible (the existing IntersectionObserver + visibility checks), all off with reduced motion. |
 | P2-2 | **Cat comes alive** (requested). | JS-driven poses on the existing SVG parts (no CSS animation in the SVG, as the test requires). Random idle behaviours between fetches: wander back and forth, stretch, sit and groom (paw lick), nap with a "z", chase a small butterfly, pounce. The next behaviour is picked with weights and doesn't repeat back to back. Click/tap the cat → small jump, heart/"mrrp" bubble and tail flick. The cat stays in the floor band of the scene, so it never covers footer text or the button. **"Throw the ball" stays exactly as is**: idle play pauses, the FSM runs, then idle resumes. Reduced motion: the cat sits calmly, and a tap gives only a static heart. Runs only when the footer is visible and the tab is visible. The cat gets an accessible button name; idle animation is `aria-hidden`. |
-| P2-3 | **Custom cursor** (Nurila's request). | Two tiny pixel SVG cursors in her palette, inline as data URIs (no files to load): **default = a cat paw** (#450920 pad outline, #FFA5AB beans), **pointer on clickable things = a 5-petal pixel flower** (#DA627D petals, cream centre). Text fields keep the normal text I-beam. Each has the browser's own cursor as a fallback. No effect on touch devices. Mock-up below. |
+| P2-3 | **Custom cursor** (owner's request). | Two tiny pixel SVG cursors in the site palette, inline as data URIs (no files to load): **default = a cat paw** (#450920 pad outline, #FFA5AB beans), **pointer on clickable things = a 5-petal pixel flower** (#DA627D petals, cream centre). Text fields keep the normal text I-beam. Each has the browser's own cursor as a fallback. No effect on touch devices. Mock-up below. |
 | P2-4 | Garden journal/achievement toast. | Same tokens and focus/hover rules; the toast slides in from the top of the canvas frame. |
 
 ### Cursor mock-up (16×16 pixels, scaled up)
@@ -63,7 +63,7 @@ default (cat paw)          pointer (flower)
 
 ## Open question for the owner
 
-- **Footer on phones.** Her README and a test pin the footer scene at 4:1 so the whole library background stays visible. On a 390 px phone that makes the scene 98 px tall, so the cat is small. My plan keeps 4:1 and moves the button out of the scene. The alternative is a taller 2:1 crop on phones only, which needs a one-line README/test update. **Default: keep 4:1.**
+- **Footer on phones.** The README and a test pin the footer scene at 4:1 so the whole library background stays visible. On a 390 px phone that makes the scene 98 px tall, so the cat is small. My plan keeps 4:1 and moves the button out of the scene. The alternative is a taller 2:1 crop on phones only, which needs a one-line README/test update. **Default: keep 4:1.**
 
 ## Rules applied to every change
 
@@ -113,7 +113,7 @@ default (cat paw)          pointer (flower)
 
 ## Round 2 (requested 4 Dec 2026, after P0–P2)
 
-Requested by the owner, with ideas from the site's author.
+Requested by the owner.
 
 - **Pixel name.** "Salamat Nurila" is drawn in an original 5×7 pixel font (`js/pixel-title.js`): dark `#450920` pixels with a pink `#DA627D` quarter-pixel drop shadow. The `<h1>` keeps its text for screen readers, search and copy, and the normal text heading shows without JS or for any missing glyph.
 - **Removed from view:** the "KBTU · Information Systems" eyebrow (deleted) and the console intro ("Interactive portfolio / Explore my work from the console / Explore by choosing…"). The console's h2 is kept as a visually hidden heading so the heading order and the section label still work. The garden intro ("A walkable pixel garden / How to explore / Discover 20 technologies…") is hidden the same way; the keyboard and tap instructions remain in the canvas's hidden description.
@@ -130,8 +130,8 @@ Requested by the owner, with ideas from the site's author.
   - **Plants:** four distinct flower shapes in the beds, so plants differ by shape and not only colour, and a "bloomed" look once discovered.
   - **Readability:** signposts show their zone name on hover.
   - **Performance:** static ground and the foreground are cached in offscreen canvases.
-- **Author's ideas implemented:**
-  - Drifting pixel petals (her top pick).
+- **Owner's ideas implemented:**
+  - Drifting pixel petals (the owner's top pick).
   - "Cat hint": an orange cat trots from the player to the nearest undiscovered plant and sits beside it with a "!", and the zone is announced in the toast.
   - The completion moment: finding all 20 plants adds "Type secret in the console" to the master achievement.
   - Growth stages: plants used in 2 or more featured projects are taller or carry more fruit, and the notes say "Projects using it: N". It is a count, so it reads as usage, not skill level (AC-04); the plant notes still show no project list, as the tests require.
@@ -162,7 +162,7 @@ Requests, and what changed:
 | More detailed girl and cat in the game | Girl: rounded head, long hair, bow, eye shines, blinking, blush, collar, belt and hem dots, swinging arms. Hint cat: outline, stripes, ears, muzzle, collar and bell, and a sitting pose with a swishing tail. |
 | Animated background | `js/sakura.js`: petals, a "living graph paper" grid lit near the cursor plus a scan line every 12 s, clouds and two cursor-shy butterflies behind the Tech stack. Page panels are slightly see-through so it shows. |
 | Stack ideas, point 1 | Nine categories: "LLM APIs" (Anthropic, Gemini, Groq, Llama 3.3 70B) and "AI and deployment tools" (Bolt, Vercel) in all three locales. The tests now expect 9, and `docs/design.md` was updated. |
-| Day and Night, with fireflies | A header toggle (`js/theme.js`, labelled in EN/RU/KK) starts from the system colour preference and is not stored. Night: plum surfaces, light text, fireflies and faint code glyphs in the background, and a dusk tint, lantern glow and fireflies in the garden. The terminal keeps its own colours. |
+| Day and Night, with fireflies | A header toggle (`js/theme.js`, labelled in EN/RU/KK) starts from the system colour preference and is not stored (changed on 5 Dec 2026: every load now starts in day). Night: plum surfaces, light text, fireflies and faint code glyphs in the background, and a dusk tint, lantern glow and fireflies in the garden. The terminal keeps its own colours. |
 
 Checks:
 - No console errors.
