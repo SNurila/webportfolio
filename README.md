@@ -2,7 +2,7 @@
 
 A static, single-page portfolio for a KBTU Information Systems student. The site uses semantic HTML, CSS, vanilla JavaScript modules and three local JSON locale files. Its rose palette, unchanged fixed-width system typography, responsive hero (pixel name, `neofetch` profile card and console), selected project cards, an IT-themed Education section, an explorable 20-technology garden, a tech-stack architecture diagram, a Contacts window and a screen-wide library scene frame the portfolio. The girl's ball toss starts only when visitors activate its button; between tosses the cat has quiet idle behaviours and reacts when petted. There is no build step, runtime dependency, backend, authentication, database, analytics or tracking code. The current student-requested deployment target is Vercel static hosting.
 
-**Project state:** the local implementation is available at the repository root. Vercel deployment, translation review and final content-owner review have not been recorded. The supplied TSIS assignment brief specifies InfinityFree; using Vercel is a host change requested by the student and should be confirmed with the instructor before submission.
+**Project state:** the site is live on Vercel Hobby at [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/). On 5 December 2026 the owner checked all three languages, the console commands, the links, the phone layout and the full list of deployed files on the live URL. Translation review and final content-owner review have not been recorded. The supplied TSIS assignment brief specifies InfinityFree; using Vercel is a host change requested by the student and should be confirmed with the instructor before submission.
 
 ## Run locally
 
@@ -63,7 +63,7 @@ On 5 December 2026, `npm test` passed 23 tests, including garden reachability, c
 
 ## Deploy to Vercel
 
-Deployment is a target, not a completed step. This static HTML/CSS/JavaScript site needs no build step and has no application dependencies. The root `package.json` exists only to run local tests and declares no dependencies; Vercel may still detect an install command from it, which is not needed by the site. Use the Vercel Hobby plan only while the site is personal and non-commercial; review current plan terms and avoid enabling paid features. The Vercel Hobby plan is described for personal, non-commercial use in [Vercel's plan documentation](https://vercel.com/docs/plans/hobby).
+The site is deployed at [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/). This static HTML/CSS/JavaScript site needs no build step and has no application dependencies. The root `package.json` exists only to run local tests and declares no dependencies; Vercel may still detect an install command from it, which is not needed by the site. Use the Vercel Hobby plan only while the site is personal and non-commercial; review current plan terms and avoid enabling paid features. The Vercel Hobby plan is described for personal, non-commercial use in [Vercel's plan documentation](https://vercel.com/docs/plans/hobby).
 
 1. Review the public repository contents and confirm no private inventory, TODO, resume, credentials or unsupported claims are tracked.
 2. In the Vercel dashboard, create a project and import the GitHub repository `SNurila/webportfolio`.
@@ -71,7 +71,11 @@ Deployment is a target, not a completed step. This static HTML/CSS/JavaScript si
 4. Create a preview deployment and check its URL. Verify it contains the runtime site files (`index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`), including `assets/licenses/vscode-pets-MIT-LICENSE.txt`, and excludes `docs/`, tests, agent guidance and non-runtime license records as configured in [`.vercelignore`](.vercelignore). The ignore file filters deployment files; `.gitignore` alone is not a deployment privacy boundary. See [Vercel's `.vercelignore` documentation](https://vercel.com/docs/deployments/vercel-ignore).
 5. Confirm the production branch in Vercel, then push the reviewed change to that branch. Git-connected deployments create new deployments when commits are pushed; verify the resulting `vercel.app` HTTPS URL, all three locales, console commands, profile links, keyboard access, reduced-motion behavior and mobile layout. No custom domain or paid service is required.
 
-Vercel's [Privacy Notice](https://vercel.com/legal/privacy-notice) describes processing of website traffic and service-generated information. The portfolio itself does not install analytics, but its privacy statement must not imply that the hosting provider processes no technical request data. Review provider behavior and the notice before launch. Deployment and instructor acceptance of the host change remain outstanding.
+Vercel's [Privacy Notice](https://vercel.com/legal/privacy-notice) describes processing of website traffic and service-generated information. The portfolio itself does not install analytics, but its privacy statement must not imply that the hosting provider processes no technical request data. Review provider behavior and the notice. The owner completed the hosted launch checks in step 5 on 5 December 2026. Instructor acceptance of the host change remains outstanding.
+
+### Security headers
+
+[`vercel.json`](vercel.json) sends a strict Content-Security-Policy (same-origin only, with no inline scripts or styles), HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin` and a restrictive `Permissions-Policy`. Framing is same-origin rather than `none` because the footer's `<object>` SVG is treated as a frame. `npm test` checks the headers. After a deployment, confirm them on the live site with `curl -I https://nurilasalamat.vercel.app/` or the browser's network panel. See [`docs/design.md`](docs/design.md#security-headers) for the reasoning.
 
 ## Content and release limits
 

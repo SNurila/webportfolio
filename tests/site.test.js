@@ -644,3 +644,33 @@ test("education shows commits, achievement tags, completed subjects and a roadma
   }
   assert.deepEqual(locales.en.projects.items.map((item) => item.id), ["parkinson", "mlBatch", "stockApi"]);
 });
+
+test("vercel.json sends strict security headers that still allow the same-origin runtime", async () => {
+  const config = JSON.parse(await read("vercel.json"));
+  assert.equal(config.buildCommand, "");
+  assert.equal(config.outputDirectory, ".");
+  const rule = config.headers.find((entry) => entry.source === "/(.*)");
+  assert.ok(rule, "a catch-all header rule covers every path, including 404.html");
+  const headers = Object.fromEntries(rule.headers.map(({ key, value }) => [key.toLowerCase(), value]));
+  const csp = Object.fromEntries(headers["content-security-policy"].split(";").map((part) => part.trim().split(/\s+/)).map(([name, ...values]) => [name, values]));
+  assert.deepEqual(csp["default-src"], ["'self'"]);
+  assert.deepEqual(csp["script-src"], ["'self'"]);
+  assert.deepEqual(csp["style-src"], ["'self'"]);
+  assert.deepEqual(csp["connect-src"], ["'self'"]);
+  // The footer scene is an <object> SVG, which browsers treat as a same-origin frame.
+  assert.deepEqual(csp["object-src"], ["'self'"]);
+  assert.deepEqual(csp["frame-src"], ["'self'"]);
+  assert.deepEqual(csp["frame-ancestors"], ["'self'"]);
+  assert.deepEqual(csp["form-action"], ["'none'"]);
+  assert.ok("upgrade-insecure-requests" in csp);
+  assert.doesNotMatch(headers["content-security-policy"], /unsafe-inline|unsafe-eval|https?:|\*/);
+  assert.equal(headers["x-content-type-options"], "nosniff");
+  assert.equal(headers["x-frame-options"], "SAMEORIGIN");
+  assert.equal(headers["referrer-policy"], "strict-origin-when-cross-origin");
+  assert.equal(headers["cross-origin-opener-policy"], "same-origin");
+  assert.match(headers["strict-transport-security"], /max-age=\d{8,}/);
+  assert.match(headers["permissions-policy"], /camera=\(\).*geolocation=\(\).*microphone=\(\)/);
+  for (const page of [html, await read("404.html")]) {
+    assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)[^>]*>|<style\b|\sstyle="|\son[a-z]+="/, "pages stay compatible with the CSP: no inline scripts, styles or handlers");
+  }
+});

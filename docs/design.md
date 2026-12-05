@@ -2,7 +2,7 @@
 
 **Project:** KBTU Information Systems personal portfolio
 **Updated:** 5 December 2026
-**Status:** Single-page local implementation; Vercel deployment and final content/translation review are outstanding. The TSIS brief specifies InfinityFree, so instructor acceptance of the student-requested Vercel target is pending.
+**Status:** Single-page implementation, deployed by the student to Vercel Hobby at [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/) (live on 5 December 2026). The owner completed the hosted launch checks on 5 December 2026; final content/translation review is outstanding. The TSIS brief specifies InfinityFree, so instructor acceptance of the student-requested Vercel target is pending.
 
 ## Design direction
 
@@ -69,7 +69,19 @@ The GitHub repository is the source of truth; a Vercel project imports it and se
 
 The repository's [`.vercelignore`](../.vercelignore) keeps `docs/`, `tests/`, `.agents/`, repository instructions and non-runtime license records out of the Vercel deployment upload. The required MIT notice for the library background remains alongside that deployed asset at `assets/licenses/vscode-pets-MIT-LICENSE.txt`. Review the included-file list during preview before promoting a production deployment; `.gitignore` alone does not exclude static files from hosting. Vercel Hobby is the no-cost target only while the site is personal and non-commercial; do not enable paid features. Vercel's [Privacy Notice](https://vercel.com/legal/privacy-notice) describes website traffic and service-generated data, so deployment does not change the privacy note into a claim that no provider processes technical requests.
 
-Deployment has not been performed. The supplied assignment brief explicitly names InfinityFree. The Vercel target is a student-requested change, and instructor acceptance must be recorded before TSIS submission; if the instructor requires the originally specified host, deploy the same static files to InfinityFree.
+### Security headers
+
+[`vercel.json`](../vercel.json) applies one catch-all header rule to every path, including `404.html`:
+
+- **Content-Security-Policy:** everything is `'self'`. `script-src` and `style-src` have no `'unsafe-inline'` or `'unsafe-eval'`, because the pages have no inline scripts, styles, `style` attributes or event-handler attributes. `img-src` adds `data:` for the CSS and pixel-title SVG data URIs. `connect-src 'self'` covers the locale and `data/stack.json` fetches. `form-action 'none'` blocks real form submission, since the console form is handled locally. `upgrade-insecure-requests` is also set.
+- **Same-origin framing:** browsers treat the footer's `<object>` SVG scene as a frame. `object-src`, `frame-src` and `frame-ancestors` are therefore `'self'` and `X-Frame-Options` is `SAMEORIGIN`. Other sites still cannot frame the portfolio.
+- **Other headers:** `Strict-Transport-Security` (two years, matching Vercel's default), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, and a `Permissions-Policy` that disables camera, microphone, geolocation, sensors, payment, USB, autoplay, display capture and Topics.
+
+On 5 December 2026 these headers were reproduced on a local server and checked in headless Chrome: the English/Russian main page and the Kazakh 404 page loaded with no CSP violations, and the garden, pixel headings and footer scene rendered. `npm test` checks the header values and that the pages stay free of inline code. Any new external resource or inline script/style needs a deliberate CSP change.
+
+### Deployment status
+
+The student deployed the site to Vercel Hobby at [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/). On 5 December 2026 the production URL answered over HTTPS (HTTP 200, HSTS from Vercel), and `/docs/design.md` returned 404, which confirms the `.vercelignore` exclusion for that path. The security headers take effect after the commit that adds them is deployed; check them on the live URL afterwards. Hosted launch checks are complete: the owner checked all three languages, the console commands, the links, the phone layout and the full list of deployed files on the live URL (5 December 2026). Keyboard and reduced-motion behavior on the live site are not separately recorded. The supplied assignment brief explicitly names InfinityFree. The Vercel target is a student-requested change, and instructor acceptance must be recorded before TSIS submission; if the instructor requires the originally specified host, deploy the same static files to InfinityFree.
 
 ## Responsive and accessibility behavior
 
@@ -120,8 +132,8 @@ The markup includes a skip link, labelled language select, live console output a
 | NFR-13–NFR-15 game/accessibility/readability | Canvas renderer, screen-reader text alternative, larger high-contrast UI, flowers and reduced-motion movement | Original rectangles, keyboard and touch controls; browser/accessibility review remains open |
 | NFR-06 performance | No external runtime assets | Payload/LCP not measured |
 | NFR-07/NFR-09 locale maintainability | `locales/*.json`, `js/i18n.js` | Parallel locale schema, content separated from presentation |
-| NFR-08/NFR-10 browser/static behavior | One static route and relative assets | Local testing is required; no deployment claim |
-| NFR-11 free static hosting | Root-served HTML/CSS/JS/JSON and `.vercelignore` | Vercel Hobby static deployment is not recorded; instructor acceptance of the host change remains pending |
+| NFR-08/NFR-10 browser/static behavior | One static route and relative assets | Deployed to Vercel; on 5 Dec 2026 the owner checked locales, console, links, phone layout and the deployed file list on the live URL |
+| NFR-11 free static hosting | Root-served HTML/CSS/JS/JSON, `.vercelignore` and `vercel.json` security headers | Live on Vercel Hobby at https://nurilasalamat.vercel.app/; instructor acceptance of the host change remains pending |
 | NFR-12 source/rights | Content inventory and asset register | Claims are student-supplied; project contribution and translations still require review |
 
 ## Repository structure
@@ -138,7 +150,7 @@ docs/requirements.md, docs/backlog.md, docs/content-inventory.md
 docs/privacy-ethics.md, docs/asset-licenses.md, docs/design.md
 docs/diagrams/*.puml and low-fidelity SVG wireframes
 tests/site.test.js
-README.md, AGENTS.md, package.json, .gitignore, .vercelignore
+README.md, AGENTS.md, package.json, .gitignore, .vercelignore, vercel.json
 ```
 
 The content inventory and private TODO are local-only files ignored by Git and excluded from Vercel output. Deploy the root static site with `index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`; `data/stack.json` is required for the garden. The Vercel upload excludes `.agents/`, `.git/`, `tests/`, `docs/` and non-runtime licenses via `.vercelignore`, but retains the MIT notice shipped with the licensed library background; inspect the final deployment manifest.
