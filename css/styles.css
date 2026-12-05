@@ -1798,7 +1798,7 @@ h3 { text-shadow: none; }
   .garden-side .garden-hint-button { order: -1; }
 }
 
-/* Day / night toggle in the header (theme is not stored; it follows the system preference on load). */
+/* Day / night toggle in the header (theme is not stored; every load starts in the day theme). */
 .theme-toggle {
   display: inline-grid;
   width: 44px;
