@@ -194,7 +194,7 @@ Each criterion has a unique AC ID and uses Given/When/Then. A test method/result
 | **AC-30** | The visitor has enabled `prefers-reduced-motion` | The visitor moves the garden character or activates the footer play control | Garden movement advances one tile per input without interpolation; footer character and toy animations remain static. |
 | **AC-31** | The visitor explores technologies and changes locale | The visitor reloads or leaves the page | Only the selected locale may be saved as `portfolio.locale`; position and discoveries stay in page memory and are not transmitted or persisted. |
 | **AC-32** | Standard motion is enabled and the footer pet scene is available | The visitor activates the localized “Throw the ball” button by pointer, touch or keyboard | The girl throws a pixel ball, the smaller cat hops and catches it, then the local SVG sequence can be replayed; a polite translated status clears after the interaction, with no visible caption, saved visitor state or external request. |
-
+| **AC-33** | The garden is shown at desktop and phone widths | A visitor reads the garden labels and finds the player and the flowers | Labels are readable with at least 4.5:1 contrast, the player is larger than a 16×16 plant, and the decorative flowers are original drawings. |
 ## 11. Requirements-to-acceptance-criteria mapping
 
 | Requirement | Acceptance criterion(s) |

@@ -3013,3 +3013,6 @@ html[data-theme="night"] .architecture-link.is-active {
     linear-gradient(#83B996 0 0) 80% 0 / 4px 100%;
   background-repeat: no-repeat;
 }
+
+html[data-theme="night"] .nav-list a[aria-current="page"],
+html[data-theme="night"] .nav-list a:hover { color: #2a0614; }
