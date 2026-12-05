@@ -3,6 +3,7 @@
 **Status:** Student-approved requirements baseline with a student-requested deployment-target change to Vercel. The site is live at [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/) (5 December 2026). Teacher checkpoint feedback and acceptance of the host change have not been supplied. Implementation status is summarized in §13.
 **Project:** KBTU Software Engineering TSIS #01 — Vibe-Coded Personal Website
 **Product:** Original multilingual portfolio for an Information Systems student at KBTU
+**Repository:** [https://github.com/SNurila/webportfolio](https://github.com/SNurila/webportfolio), which is also the Vibe Coding Platform repository link: Claude Code worked directly in this repository, so there is no separate platform project. The code is all rights reserved (see `LICENSE`).
 
 ## 1. Source and interpretation
 

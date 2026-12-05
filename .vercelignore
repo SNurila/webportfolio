@@ -10,6 +10,7 @@ test-results/
 playwright-report/
 AGENTS.md
 README.md
+LICENSE
 package.json
 skills-lock.json
 assets/README.md

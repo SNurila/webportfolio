@@ -1,0 +1,22 @@
+Copyright (c) 2026 Salamat Nurila. All rights reserved.
+
+This copyright covers the original code, page structure, styles, text,
+translations, data files and original pixel art in this repository.
+
+No licence is granted to copy, modify, redistribute or reuse that material
+without the copyright holder's written permission. Anyone may view the public
+website and read this source code, including for course assessment. Publishing
+the repository on GitHub grants only the rights described in GitHub's Terms of
+Service, such as viewing and forking on GitHub.
+
+Third-party material keeps its own licence and is not covered by this notice:
+
+- assets/library-background.png is from VS Code Pets (MIT). Its licence is in
+  assets/licenses/vscode-pets-MIT-LICENSE.txt.
+- .agents/skills/frontend-design (MIT) and
+  .agents/skills/make-interfaces-feel-better (MIT) are development guidance
+  files, not part of the website. Their licence notices are in
+  .agents/skills/frontend-design/LICENSE.txt and
+  docs/licenses/jakubkrehel-make-interfaces-feel-better-LICENSE.txt.
+
+docs/asset-licenses.md records the source and licence of every asset.

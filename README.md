@@ -4,6 +4,12 @@ A static, single-page portfolio for a KBTU Information Systems student. The site
 
 **Project state:** the site is live on Vercel Hobby at [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/). On 5 December 2026 the owner checked all three languages, the console commands, the links, the phone layout and the full list of deployed files on the live URL. Translation review and final content-owner review have not been recorded. The supplied TSIS assignment brief specifies InfinityFree; using Vercel is a host change requested by the student and should be confirmed with the instructor before submission.
 
+## Links
+
+- **Live site:** [https://nurilasalamat.vercel.app/](https://nurilasalamat.vercel.app/)
+- **Source repository:** [https://github.com/SNurila/webportfolio](https://github.com/SNurila/webportfolio)
+- **Vibe Coding Platform repository link:** [https://github.com/SNurila/webportfolio](https://github.com/SNurila/webportfolio). Claude Code worked directly in this GitHub repository, so there is no separate platform project to link.
+
 ## Run locally
 
 Use Python 3 from the repository root. The locale JSON files and JavaScript modules need an HTTP origin; opening the HTML as a `file:` URL is not supported.
@@ -76,6 +82,10 @@ Vercel's [Privacy Notice](https://vercel.com/legal/privacy-notice) describes pro
 ### Security headers
 
 [`vercel.json`](vercel.json) sends a strict Content-Security-Policy (same-origin only, with no inline scripts or styles), HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin` and a restrictive `Permissions-Policy`. Framing is same-origin rather than `none` because the footer's `<object>` SVG is treated as a frame. `npm test` checks the headers. After a deployment, confirm them on the live site with `curl -I https://nurilasalamat.vercel.app/` or the browser's network panel. See [`docs/design.md`](docs/design.md#security-headers) for the reasoning.
+
+## License
+
+Copyright (c) 2026 Salamat Nurila. All rights reserved. See [`LICENSE`](LICENSE). The original code, text and pixel art may not be reused without written permission. Third-party material keeps its own licence: the VS Code Pets library background (MIT, [`assets/licenses/`](assets/licenses/)) and the MIT development guidance in `.agents/skills/`. [`docs/asset-licenses.md`](docs/asset-licenses.md) records every asset.
 
 ## Content and release limits
 

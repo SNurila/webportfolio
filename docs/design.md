@@ -150,7 +150,7 @@ docs/requirements.md, docs/backlog.md, docs/content-inventory.md
 docs/privacy-ethics.md, docs/asset-licenses.md, docs/design.md
 docs/diagrams/*.puml and low-fidelity SVG wireframes
 tests/site.test.js
-README.md, AGENTS.md, package.json, .gitignore, .vercelignore, vercel.json
+README.md, AGENTS.md, LICENSE, package.json, .gitignore, .vercelignore, vercel.json
 ```
 
 The content inventory and private TODO are local-only files ignored by Git and excluded from Vercel output. Deploy the root static site with `index.html`, `css/`, `js/`, `locales/`, `data/` and approved `assets/`; `data/stack.json` is required for the garden. The Vercel upload excludes `.agents/`, `.git/`, `tests/`, `docs/` and non-runtime licenses via `.vercelignore`, but retains the MIT notice shipped with the licensed library background; inspect the final deployment manifest.
