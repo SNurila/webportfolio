@@ -593,6 +593,8 @@ test("education shows commits, achievement tags, completed subjects and a roadma
   assert.doesNotMatch(sectionsSource, /innerHTML|\beval\s*\(|new Function|localStorage|sessionStorage/);
   assert.match(mainSource, /renderArchitecture/);
   assert.match(mainSource, /renderSubjects/);
+  assert.match(sectionsSource, /subjects-leaf-name/);
+  assert.match(sectionsSource, /subjects-leaf-description/);
   // Semesters are tree nodes: buttons that expand one horizontal branch of subjects. The progress stripe and
   // the branch release are decorative and still under reduced motion.
   assert.match(sectionsSource, /"button", "subjects-node"/);
@@ -620,10 +622,17 @@ test("education shows commits, achievement tags, completed subjects and a roadma
     const elsewhere = JSON.stringify({ ...locales[locale], journey: null });
     assert.doesNotMatch(elsewhere, /IELTS|\bUNT\b|ЕНТ|ҰБТ/);
     assert.match(locales[locale].neofetch.fields.packages.value, /\{count\}/);
-    // Completed subjects: names only, no codes, credits or grades.
+    // Completed subjects include their names and brief neutral summaries, with no codes, credits or grades.
     assert.deepEqual(journey.subjects.terms.map((term) => term.subjects.length), [6, 5, 5, 6]);
     assert.match(journey.subjects.summary, /\{count\}/);
     assert.match(journey.subjects.passed, /\{count\}/);
+    for (const term of journey.subjects.terms) {
+      for (const subject of term.subjects) {
+        assert.ok(typeof subject.name === "string" && subject.name.trim(), `${locale} subject needs a name`);
+        assert.ok(typeof subject.description === "string" && subject.description.trim(), `${locale} ${subject.name} needs a description`);
+        assert.ok(subject.description.length <= 140, `${locale} ${subject.name} description should stay concise`);
+      }
+    }
     for (const column of journey.columns) assert.ok(typeof column.stamp === "string" && column.stamp.trim(), `${locale} ${column.id} stamp`);
     assert.doesNotMatch(JSON.stringify(journey.subjects), /\b[A-Z]{3,4}\s?\d{3,4}\b|\bGPA\b|\b[A-F][+-]?\s*\(|\b\d{2,3}(?:\.\d+)?\s*%|credits?|кредит/i);
   }

@@ -104,7 +104,7 @@ The markup includes a skip link, labelled language select, live console output a
 | --- | --- | --- |
 | FR-01 introduction | Hero pixel name and `neofetch` card; console `about` | Student-supplied intro and KBTU identity |
 | FR-02 education | Education `git log` and console `education` | KBTU, Information Systems and Aktobe school are present |
-| FR-03 completed subjects | Completed-subjects flower tree and console `courses` | 22 subject names across four semesters from the student's transcript; no grades, GPA, codes or credits |
+| FR-03 completed subjects | Completed-subjects flower tree and console `courses` | 22 subject names across four semesters from the student's transcript, each with a concise general summary; no grades, GPA, codes or credits |
 | FR-04 skills/projects | Garden, text fallback, architecture layers with project services and console `projects` | Supplied tools and summaries; no proficiency levels, statistics or unreviewed project links |
 | FR-13 tech exploration | `js/garden.js`, `js/garden-state.js`, `data/stack.json`, translated list/panel | 20 plants, pathfinding, name/zone/discovery-only skill notes, journal, rewards, progress, signs, bloom-on-discovery and separate project shed; memory-only state |
 | FR-14 accessible alternative | Semantic garden list, visually hidden while canvas works and visible on canvas failure | Same 20 items are readable without a visible list toggle |

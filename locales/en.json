@@ -234,43 +234,43 @@
         {
           "term": "2024–2025 · Fall",
           "subjects": [
-            "Foreign Language: English (Advanced, C1)",
-            "Information and Communication Technologies",
-            "History of Kazakhstan",
-            "Calculus 1",
-            "Linear Algebra for Engineers",
-            "Principles of Programming I"
+            { "name": "Foreign Language: English (Advanced, C1)", "description": "Reading, writing, listening and speaking in advanced English." },
+            { "name": "Information and Communication Technologies", "description": "Using digital tools and information technologies." },
+            { "name": "History of Kazakhstan", "description": "Key periods and events in Kazakhstan’s history." },
+            { "name": "Calculus 1", "description": "Limits, derivatives and introductory integration." },
+            { "name": "Linear Algebra for Engineers", "description": "Vectors, matrices and linear systems." },
+            { "name": "Principles of Programming I", "description": "Programming basics, variables, control flow and functions." }
           ]
         },
         {
           "term": "2024–2025 · Spring",
           "subjects": [
-            "Discrete Structures",
-            "Foreign Language: English (Advanced, C1)",
-            "Calculus 2",
-            "Socio-Political Studies (political science, sociology, cultural studies, psychology)",
-            "Principles of Programming II"
+            { "name": "Discrete Structures", "description": "Logic, sets, relations and discrete reasoning." },
+            { "name": "Foreign Language: English (Advanced, C1)", "description": "Reading, writing, listening and speaking in advanced English." },
+            { "name": "Calculus 2", "description": "Further calculus methods and applications." },
+            { "name": "Socio-Political Studies (political science, sociology, cultural studies, psychology)", "description": "Introductory perspectives across political science, sociology, cultural studies and psychology." },
+            { "name": "Principles of Programming II", "description": "Applying programming concepts to larger problems." }
           ]
         },
         {
           "term": "2025–2026 · Fall",
           "subjects": [
-            "Algorithms and Data Structures",
-            "Computer Systems Architecture",
-            "Databases",
-            "Russian Language",
-            "Statistics"
+            { "name": "Algorithms and Data Structures", "description": "Common data structures and algorithmic problem-solving." },
+            { "name": "Computer Systems Architecture", "description": "How computer components are organized and interact." },
+            { "name": "Databases", "description": "Relational data, schemas and database queries." },
+            { "name": "Russian Language", "description": "Russian language study and communication." },
+            { "name": "Statistics", "description": "Describing data, probability and statistical analysis." }
           ]
         },
         {
           "term": "2025–2026 · Spring",
           "subjects": [
-            "Web Development",
-            "IT Infrastructure and Computer Networks",
-            "Machine Learning",
-            "Object-Oriented Programming and Design",
-            "Professional Kazakh (C2)",
-            "Physical Education"
+            { "name": "Web Development", "description": "Building websites with web technologies." },
+            { "name": "IT Infrastructure and Computer Networks", "description": "Network fundamentals, infrastructure and system connectivity." },
+            { "name": "Machine Learning", "description": "Core machine-learning concepts and model methods." },
+            { "name": "Object-Oriented Programming and Design", "description": "Object-oriented concepts and software design principles." },
+            { "name": "Professional Kazakh (C2)", "description": "Professional communication in advanced Kazakh." },
+            { "name": "Physical Education", "description": "Physical activity, fitness and movement." }
           ]
         }
       ]

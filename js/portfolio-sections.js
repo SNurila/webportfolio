@@ -87,7 +87,7 @@ function format(template, values) {
 // Completed subjects as a tree: the semesters are nodes on a horizontal rail. Selecting one releases a branch
 // with that semester's subjects as leaf nodes in a horizontal row; selecting it again folds the branch away.
 // The newest semester starts open. The choice lives in page memory only and survives a language switch.
-// Only subject names are published; codes, credits and grades stay off the site.
+// Subject names have short, neutral summaries; codes, credits and grades stay off the site.
 let activeSubjectTerm = null; // null = newest semester, -1 = all folded
 
 export function renderSubjects(messages, { grid, summary, documentRef = document } = {}) {
@@ -95,7 +95,12 @@ export function renderSubjects(messages, { grid, summary, documentRef = document
   if (!grid || !copy || !Array.isArray(copy.terms)) return;
   const terms = copy.terms
     .filter((term) => term && typeof term.term === "string" && Array.isArray(term.subjects))
-    .map((term) => ({ ...term, subjects: term.subjects.filter((subject) => typeof subject === "string" && subject.trim()) }));
+    .map((term) => ({
+      ...term,
+      subjects: term.subjects
+        .filter((subject) => subject && typeof subject.name === "string" && subject.name.trim() && typeof subject.description === "string" && subject.description.trim())
+        .map((subject) => ({ name: subject.name.trim(), description: subject.description.trim() }))
+    }));
   const count = terms.reduce((total, term) => total + term.subjects.length, 0);
   if (summary) summary.textContent = format(copy.summary, { count });
   if (!terms.length) return grid.replaceChildren();
@@ -143,7 +148,12 @@ export function renderSubjects(messages, { grid, summary, documentRef = document
     leaves.replaceChildren(...term.subjects.map((subject, index) => {
       const leaf = element(documentRef, "li", "subjects-leaf");
       leaf.style.setProperty("--i", String(index));
-      leaf.append(element(documentRef, "span", "subjects-leaf-card", subject));
+      const card = element(documentRef, "div", "subjects-leaf-card");
+      card.append(
+        element(documentRef, "span", "subjects-leaf-name", subject.name),
+        element(documentRef, "p", "subjects-leaf-description", subject.description)
+      );
+      leaf.append(card);
       return leaf;
     }));
   }

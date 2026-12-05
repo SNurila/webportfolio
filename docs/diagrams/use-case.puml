@@ -79,7 +79,7 @@ legend bottom
   Christmas tree while the footer is visible. Play is not persisted.
   No footer contact block or form; GitHub and LinkedIn are in the Contacts window
   under the stack and in the console contact command.
-  Education shows subject names only: no grades, GPA, course codes or credits.
+  Education shows subject names with concise, general summaries: no grades, GPA, course codes or credits.
   No account, backend, tracking, reused foreground game asset, sound or external runtime dependency.
   One locally stored MIT-licensed library background is recorded in the asset register.
 endlegend

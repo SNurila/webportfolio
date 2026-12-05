@@ -2743,15 +2743,27 @@ html[data-theme="night"] .primary-nav { box-shadow: 4px 4px 0 rgb(0 0 0 / 40%); 
 .subjects-leaf-card {
   position: relative;
   width: 100%;
+  min-height: 102px;
   padding: 10px 10px 10px 28px;
   border: 2px solid var(--line-strong);
   border-radius: 4px;
   background: transparent;
   color: var(--ink);
-  font-size: 13px;
   line-height: 1.45;
   overflow-wrap: break-word;
   hyphens: auto;
+}
+.subjects-leaf-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.subjects-leaf-description {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .subjects-leaf-card::before {
   position: absolute;
