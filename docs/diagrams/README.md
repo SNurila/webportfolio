@@ -4,7 +4,7 @@
 
 - Home/Projects/Education/Tech stack anchor navigation and the fixed local console (no stack command).
 - The hero `neofetch` profile card, dark in both themes, with View projects and GitHub links under it.
-- The Education renderers in `js/portfolio-sections.js`: a `git log` with achievements as release tags, a completed-subjects test run (subject names only) and a Done / In progress / Backlog roadmap board.
+- The Education renderers in `js/portfolio-sections.js`: a `git log` with achievements as release tags, a completed-subjects tree of pixel-flower semester nodes that release their subject names as a horizontal branch (names only) and a Done / In progress / Backlog roadmap board.
 - The canvas garden and its semantic screen-reader text alternative (no visible list toggle). A plant's Garden Notes state contains only the technology name, zone and discovery status; project names and tool tags appear only in the separate project shed.
 - The architecture-layer stack: four layers (Frontend, Backend, Data & ML, DevOps) with 45 tools and a “Learning next” line. The student's projects are services; selecting one highlights its tools and the connections between the layers it touches. The selection is kept in page memory only.
 - The Contacts window with the GitHub and LinkedIn cards, also reachable through the console `contact` command.

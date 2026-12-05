@@ -593,6 +593,14 @@ test("education shows commits, achievement tags, completed subjects and a roadma
   assert.doesNotMatch(sectionsSource, /innerHTML|\beval\s*\(|new Function|localStorage|sessionStorage/);
   assert.match(mainSource, /renderArchitecture/);
   assert.match(mainSource, /renderSubjects/);
+  // Semesters are tree nodes: buttons that expand one horizontal branch of subjects. The progress stripe and
+  // the branch release are decorative and still under reduced motion.
+  assert.match(sectionsSource, /"button", "subjects-node"/);
+  assert.match(sectionsSource, /aria-expanded/);
+  assert.match(sectionsSource, /aria-controls/);
+  const styles = await read("css/styles.css");
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[^@]*\.roadmap-progress \{ animation: none; \}/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[^@]*\.subjects-leaf \{ animation: none; \}/);
   // Contacts: only the two public profiles, opened safely in a new tab.
   const contacts = html.slice(html.indexOf('id="contacts"'), html.indexOf("</section>", html.indexOf('id="contacts"')));
   assert.equal((contacts.match(/class="contact-card"/g) ?? []).length, 2);
@@ -615,6 +623,8 @@ test("education shows commits, achievement tags, completed subjects and a roadma
     // Completed subjects: names only, no codes, credits or grades.
     assert.deepEqual(journey.subjects.terms.map((term) => term.subjects.length), [6, 5, 5, 6]);
     assert.match(journey.subjects.summary, /\{count\}/);
+    assert.match(journey.subjects.passed, /\{count\}/);
+    for (const column of journey.columns) assert.ok(typeof column.stamp === "string" && column.stamp.trim(), `${locale} ${column.id} stamp`);
     assert.doesNotMatch(JSON.stringify(journey.subjects), /\b[A-Z]{3,4}\s?\d{3,4}\b|\bGPA\b|\b[A-F][+-]?\s*\(|\b\d{2,3}(?:\.\d+)?\s*%|credits?|кредит/i);
   }
   const englishLayers = locales.en.stack.architecture.layers.map((layer) => layer.tools.length);

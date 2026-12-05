@@ -1265,7 +1265,7 @@ select,
 .featured-project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--space-5);
 }
 .featured-project-card {
   min-width: 0;
@@ -1426,7 +1426,7 @@ h3 { overflow-wrap: anywhere; hyphens: auto; }
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --section-gap: clamp(48px, 6vw, 72px);
+  --section-gap: clamp(80px, 10vw, 128px);
   /* Small accent text needs more contrast than #A53860 gives on the pink surfaces. */
   --accent-text: #7a2947;
 }
@@ -2238,8 +2238,8 @@ html[data-theme="night"] .footer-top .privacy-note { background: rgb(43 20 32 / 
 
 /* Path: git log + roadmap board. */
 .journey-section { padding: var(--section-gap) 0 0; }
-.journey-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-.roadmap { min-width: 0; }
+.journey-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+.roadmap { min-width: 0; margin-top: var(--space-3); }
 .git-log { padding: 0; margin: 0; list-style: none; }
 .git-commit {
   position: relative;
@@ -2364,6 +2364,15 @@ html[data-theme="night"] .footer-top .privacy-note { background: rgb(43 20 32 / 
 @media (prefers-reduced-motion: reduce) {
   .roadmap-card { transition: none; }
   .roadmap-card:hover { translate: none; }
+  .roadmap-progress { animation: none; }
+  .subjects-node-dot::before,
+  .subjects-node-dot::after,
+  .subjects-node-season,
+  .subjects-branch,
+  .subjects-branch::before { transition: none; }
+  .subjects-leaf,
+  .subjects-leaves.is-leaving .subjects-leaf { animation: none; }
+  .subjects-leaves { scroll-behavior: auto; }
 }
 
 /* Night: plum windows stay as they are. The neofetch card uses its deep plum look in both themes (owner request, 5 Dec 2026). */
@@ -2393,7 +2402,15 @@ html[data-theme="night"] .roadmap-card-title,
 html[data-theme="night"] .roadmap-column-title,
 html[data-theme="night"] .roadmap-title { color: var(--ink); }
 html[data-theme="night"] .roadmap-card-note { color: var(--muted); }
-html[data-theme="night"] .roadmap-card-ref { color: #FFA5AB; }
+html[data-theme="night"] .roadmap-card-ref--tag { color: #FFE27A; background: #3a301f; }
+html[data-theme="night"] .roadmap-card-ref--branch { color: #A8DDB9; background: #1f3328; }
+html[data-theme="night"] .roadmap-column--achievement .roadmap-card { background: #241019; }
+html[data-theme="night"] .roadmap-column--achievement .roadmap-stamp { color: #A8DDB9; }
+html[data-theme="night"] .roadmap-column--extracurricular { border-color: #DA627D; }
+html[data-theme="night"] .roadmap-column--extracurricular .roadmap-card { border-left-color: #DA627D; background: #331725; }
+html[data-theme="night"] .roadmap-column--extracurricular .roadmap-stamp { color: #FFA5AB; }
+html[data-theme="night"] .roadmap-column--plan .roadmap-card { background: transparent; }
+html[data-theme="night"] .roadmap-column--plan .roadmap-stamp { color: #F5C6CE; }
 html[data-theme="night"] .label-chip--achievement { border-color: #c9a227; background: #3a301f; color: #FFE27A; }
 html[data-theme="night"] .label-chip--extracurricular { border-color: #9d6fb0; background: #33213f; color: #E5C7F2; }
 html[data-theme="night"] .label-chip--plan { border-color: #4f8fb8; background: #1d2f3d; color: #BFE3F8; }
@@ -2555,55 +2572,262 @@ html[data-theme="night"] .primary-nav { box-shadow: 4px 4px 0 rgb(0 0 0 / 40%); 
 /* ==========================================================================
    Completed subjects, architecture layers and contacts (5 Dec 2026).
    ========================================================================== */
-/* Completed subjects: a passing test run, one block per semester. Names only. */
-.subjects-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px 18px;
-}
-.subjects-term { min-width: 0; }
-.subjects-term-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin: 0 0 6px;
-  color: var(--ink);
-  font: 700 var(--fs-xs)/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-shadow: none;
-}
-.subjects-pass {
-  padding: 0 6px;
-  border-radius: 3px;
-  background: #83B996;
-  color: #14301f;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-}
-.subjects-list { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; }
-.subjects-item {
-  position: relative;
-  padding-left: 20px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
+/* Completed subjects: a tree drawn straight on the page, no window. Semesters are nodes on a rail; the
+   selected one releases its subjects as a horizontal branch of leaf nodes. Names only. */
+.subjects { min-width: 0; }
+.subjects-prompt {
+  margin: 0 0 var(--space-4);
+  color: var(--accent-bright);
+  font: 700 13px/1.6 var(--font-mono);
   overflow-wrap: anywhere;
 }
-.subjects-item::before {
+.subjects-tree {
+  --u: 18px; /* one flower pixel; a flower is 3 × 3 units */
+  --petal: #DA627D;
+  --petal-open: #A53860;
+  --flower-heart: #FFD86B;
+  --n: 4;
+  --active: 0;
+  --tree-line: var(--accent);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: 4px;
+}
+.subjects-rail {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.subjects-rail-item { position: relative; display: flex; justify-content: center; min-width: 0; }
+/* The rail: one line through the centre of every node. */
+.subjects-rail-item::before {
   position: absolute;
-  left: 2px;
-  color: #83B996;
-  font-weight: 700;
-  content: "✓";
+  top: calc(var(--u) * 1.5 - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--tree-line);
+  content: "";
+}
+.subjects-rail-item:first-child::before { left: 50%; }
+.subjects-rail-item:last-child::before { right: 50%; }
+.subjects-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 0 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+/* Each semester is a pixel flower: a heart square carrying the subject count, four petals around it and
+   four smaller ones on the diagonals. Closed semesters are buds; the selected one blooms. */
+.subjects-node-dot {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  margin-bottom: 4px;
+  place-items: center;
+  color: #450920;
+  font: 700 12px/1 var(--font-mono);
+}
+.subjects-node-dot::before,
+.subjects-node-dot::after {
+  position: absolute;
+  top: var(--u);
+  left: var(--u);
+  z-index: -1;
+  width: var(--u);
+  height: var(--u);
+  border-radius: 4px;
+  content: "";
+}
+.subjects-node-dot::before {
+  --p: var(--petal);
+  box-shadow:
+    0 calc(var(--u) * -1) var(--p),
+    var(--u) 0 var(--p),
+    0 var(--u) var(--p),
+    calc(var(--u) * -1) 0 var(--p),
+    calc(var(--u) * 0.7) calc(var(--u) * -0.7) 0 -4px var(--p),
+    calc(var(--u) * 0.7) calc(var(--u) * 0.7) 0 -4px var(--p),
+    calc(var(--u) * -0.7) calc(var(--u) * 0.7) 0 -4px var(--p),
+    calc(var(--u) * -0.7) calc(var(--u) * -0.7) 0 -4px var(--p);
+  opacity: 0.8;
+  scale: 0.72;
+  transition: scale 520ms var(--ease-smooth), rotate 520ms var(--ease-smooth), opacity 300ms var(--ease-smooth), box-shadow 300ms var(--ease-smooth);
+}
+.subjects-node-dot::after { background: var(--flower-heart); transition: scale 520ms var(--ease-smooth); }
+.subjects-node-season { font: 700 var(--fs-sm)/1.25 var(--font-mono); overflow-wrap: anywhere; transition: color 300ms var(--ease-smooth); }
+.subjects-node-years { color: var(--muted); font: var(--fs-xs)/1.25 var(--font-mono); }
+.subjects-node:hover .subjects-node-dot::before { scale: 0.86; opacity: 1; }
+.subjects-node:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.subjects-node[aria-expanded="true"] .subjects-node-dot::before { --p: var(--petal-open); opacity: 1; scale: 1; rotate: 90deg; }
+.subjects-node[aria-expanded="true"] .subjects-node-dot::after { scale: 1.12; }
+.subjects-node[aria-expanded="true"] .subjects-node-season { color: var(--accent-bright); }
+/* The branch folds open in height; its connector glides to whichever node is selected. */
+.subjects-branch {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 22px;
+  transition: grid-template-rows 480ms var(--ease-smooth), margin-top 480ms var(--ease-smooth), opacity 360ms var(--ease-smooth);
+}
+.subjects-branch::before {
+  position: absolute;
+  top: -22px;
+  left: calc((var(--active) + 0.5) * 100% / var(--n) - 1px);
+  width: 2px;
+  height: 22px;
+  background: var(--tree-line);
+  content: "";
+  transition: left 480ms var(--ease-smooth);
+}
+.subjects-branch.is-folded { grid-template-rows: 0fr; margin-top: 0; opacity: 0; }
+.subjects-branch-inner { min-height: 0; overflow: hidden; }
+.subjects-leaves {
+  display: grid;
+  grid-auto-columns: minmax(150px, 1fr);
+  grid-auto-flow: column;
+  padding: 0 0 8px;
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--accent) transparent;
+  scrollbar-width: thin;
+}
+.subjects-leaf {
+  position: relative;
+  display: flex;
+  padding: 22px 6px 0;
+  scroll-snap-align: start;
+  animation: subjects-release 560ms var(--ease-smooth) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+/* The branch bus between the first and last leaf, and a stub down to each leaf. */
+.subjects-leaf::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--tree-line);
+  content: "";
+}
+.subjects-leaf::after {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 22px;
+  background: var(--tree-line);
+  content: "";
+}
+.subjects-leaf:first-child::before { left: 50%; }
+.subjects-leaf:last-child::before { right: 50%; }
+.subjects-leaves.is-leaving .subjects-leaf { animation: subjects-gather 220ms ease-in both; animation-delay: 0ms; }
+.subjects-leaf-card {
+  position: relative;
+  width: 100%;
+  padding: 10px 10px 10px 28px;
+  border: 2px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.subjects-leaf-card::before {
+  position: absolute;
+  top: 15px;
+  left: 14px;
+  width: 4px;
+  height: 4px;
+  background: var(--flower-heart);
+  box-shadow: 0 -4px var(--accent), 4px 0 var(--accent), 0 4px var(--accent), -4px 0 var(--accent);
+  content: "";
+}
+@keyframes subjects-release {
+  from { opacity: 0; translate: -20px -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes subjects-gather {
+  to { opacity: 0; translate: -12px -6px; }
 }
 .subjects-summary {
-  margin: 14px 0 0;
+  margin: var(--space-4) 0 0;
   padding-top: 10px;
-  border-top: 1px dashed rgb(255 165 171 / 30%);
-  color: #83B996;
+  border-top: 2px dashed var(--line-strong);
+  color: var(--accent-bright);
+  font: 700 13px/1.6 var(--font-mono);
+}
+html[data-theme="night"] .subjects-tree { --petal: #A53860; --petal-open: #FFA5AB; }
+
+/* Roadmap: each column has its own look, and cards read like issues on a board. */
+.roadmap-card { position: relative; }
+.roadmap-card-meta { display: flex; width: 100%; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.roadmap-issue { color: var(--muted); font: 700 var(--fs-xs)/1.4 var(--font-mono); }
+.roadmap-stamp {
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font: 700 11px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.roadmap-card-ref {
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
   font-weight: 700;
 }
+.roadmap-card-ref--tag { color: #8a6400; background: #FFF3C8; }
+.roadmap-card-ref--branch { color: #2f6b45; background: #E1F2E6; }
+.roadmap-card-ref--tag::before { content: "◆ "; }
+.roadmap-card-ref--branch::before { content: "⎇ "; }
+
+/* Done: solid, settled, stamped. */
+.roadmap-column--achievement { border-style: solid; }
+.roadmap-column--achievement .roadmap-card { border-color: rgb(165 56 96 / 28%); background: rgb(255 241 235 / 45%); }
+.roadmap-column--achievement .roadmap-stamp { color: #2f7a4b; rotate: -4deg; }
+.roadmap-column--achievement .roadmap-stamp::before { content: "✓ "; }
+
+/* In progress: the accent edge and a moving striped bar. */
+.roadmap-column--extracurricular { border-style: solid; border-color: #DA627D; }
+.roadmap-column--extracurricular .roadmap-card { border-left: 6px solid #DA627D; background: #FFF1EB; }
+.roadmap-column--extracurricular .roadmap-stamp { color: #A53860; }
+.roadmap-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 4px;
+  border: 2px solid #A53860;
+  background: repeating-linear-gradient(-45deg, #DA627D 0 6px, #FFA5AB 6px 12px);
+  background-size: 17px 17px;
+  animation: roadmap-stripes 900ms linear infinite;
+}
+@keyframes roadmap-stripes { to { background-position: 17px 0; } }
+
+/* Backlog: dashed outlines, not started yet. */
+.roadmap-column--plan .roadmap-card { border-style: dashed; background: rgb(255 241 235 / 30%); }
+.roadmap-column--plan .roadmap-stamp { color: #6d3550; border-style: dashed; }
 
 /* Architecture layers: the stack as a system diagram. Projects are services that cut through the layers. */
 .architecture {
@@ -2723,7 +2947,7 @@ html[data-theme="night"] .primary-nav { box-shadow: 4px 4px 0 rgb(0 0 0 / 40%); 
 .architecture-learning-title { color: var(--ink); }
 
 /* Contacts: GitHub and LinkedIn under the stack. */
-.contacts-window { position: relative; z-index: 1; max-width: 760px; margin-top: var(--space-6, 32px); }
+.contacts-window { position: relative; z-index: 1; max-width: 760px; margin-top: var(--space-8, 64px); }
 .contacts-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
 .contact-card {
   display: grid;
@@ -2744,9 +2968,6 @@ html[data-theme="night"] .primary-nav { box-shadow: 4px 4px 0 rgb(0 0 0 / 40%); 
 .contact-handle { grid-column: 1; color: var(--muted); font-size: var(--fs-xs); overflow-wrap: anywhere; }
 .contact-card .icon-arrow { grid-column: 2; grid-row: 1 / span 2; color: #FFA5AB; font-size: 20px; }
 
-@media (max-width: 1040px) {
-  .subjects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
   .architecture-layer { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .architecture-link { margin-inline: 24px; height: 20px; }
@@ -2755,7 +2976,10 @@ html[data-theme="night"] .primary-nav { box-shadow: 4px 4px 0 rgb(0 0 0 / 40%); 
   .contacts-window { max-width: none; }
 }
 @media (max-width: 520px) {
-  .subjects-grid { grid-template-columns: minmax(0, 1fr); }
+  .subjects-tree { --u: 15px; }
+  .subjects-node-season { font-size: 12px; }
+  .subjects-node-years { font-size: 10px; }
+  .subjects-leaves { grid-auto-columns: minmax(190px, 72%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .architecture-service,
